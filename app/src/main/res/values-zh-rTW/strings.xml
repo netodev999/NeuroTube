@@ -772,7 +772,6 @@
     <string name="export_data_section_subtitle">選擇要匯出的資料並儲存至裝置</string>
     <string name="export_app_data_desc">匯出你的訂閱內容、觀看記錄、播放清單和設定</string>
     <string name="error_no_internet_hint">請檢查 Wi-Fi 或行動數據連線，然後再試一次。</string>
-    <string name="content_settings_explore_region_picker_subtitle">在「探索」頁面的頂端列顯示地球圖示，以便立即變更熱門內容地區。</string>
     <string name="settings_categories_nav_tab_subtitle">在導覽列中新增「熱門趨勢與分類」分頁</string>
     <string name="persona_explorer_title">探索者</string>
     <string name="persona_explorer_description">混沌之美，萬象交融。</string>
@@ -901,7 +900,6 @@
     <string name="content_settings_disable_shorts_player_subtitle">在一般影片播放器中播放Shorts</string>
     <string name="content_settings_shorts_player_prompt_title">Shorts 播放器建議</string>
     <string name="content_settings_shorts_player_prompt_subtitle">將 2 分鐘以下的影片以 Shorts 開啟前先詢問</string>
-    <string name="content_settings_explore_region_picker_title">探索頁面的快速地區選擇器</string>
     <string name="content_settings_header_nav_tabs">導覽分頁</string>
     <string name="content_settings_comments_enabled_title">留言</string>
     <string name="content_settings_comments_enabled_subtitle">在影片下方顯示留言</string>
@@ -1110,8 +1108,6 @@
     <string name="settings_search_nav_tab_title">導覽列中的搜尋分頁</string>
     <string name="settings_search_nav_tab_subtitle">在導覽列中新增「搜尋」分頁</string>
     <string name="nav_search">搜尋</string>
-    <string name="settings_categories_nav_tab_title">導覽列中的探索分頁</string>
-    <string name="nav_explore">探索</string>
     <string name="nav_more">更多</string>
     <string name="categories_title">分類</string>
     <string name="categories_switch_to_grid">切換至網格檢視</string>

@@ -752,8 +752,6 @@
     <string name="content_settings_disable_shorts_player_subtitle">YouTube Shorts daxil olmaqla bütün videoları adi video pleyerində oxudun</string>
     <string name="content_settings_shorts_player_prompt_title">Shorts pleyeri təklifi</string>
     <string name="content_settings_shorts_player_prompt_subtitle">2 dəqiqədən qısa videoları Shorts pleyerinə keçirməzdən əvvəl soruşun</string>
-    <string name="content_settings_explore_region_picker_title">Kəşf bölməsində sürətli region seçicisi</string>
-    <string name="content_settings_explore_region_picker_subtitle">Trend regionunu dərhal dəyişmək üçün Kəşf ekranının yuxarı panelində qlobus nişanını göstərin.</string>
     <string name="categories_region_picker_desc">Trend regionunu dəyiş (cari: %1$s)</string>
     <string name="content_settings_header_nav_tabs">Naviqasiya tabları</string>
     <string name="settings_home_nav_tab_title">Əsas səhifə tabı</string>
@@ -785,9 +783,7 @@
     <string name="settings_search_nav_tab_title">Naviqasiyada Axtarış tabı</string>
     <string name="settings_search_nav_tab_subtitle">Alt naviqasiya panelində sürətli giriş üçün Axtarış tabını göstərin.</string>
     <string name="nav_search">Axtar</string>
-    <string name="settings_categories_nav_tab_title">Naviqasiyada Kəşf tabı</string>
     <string name="settings_categories_nav_tab_subtitle">Alt naviqasiya panelində Trendlər və Kateqoriyalar olan Kəşf tabını göstərin.</string>
-    <string name="nav_explore">Kəşf</string>
     <string name="nav_more">Daha çox</string>
     <string name="categories_title">Kateqoriyalar</string>
     <string name="categories_switch_to_grid">Tor görünüşünə keç</string>

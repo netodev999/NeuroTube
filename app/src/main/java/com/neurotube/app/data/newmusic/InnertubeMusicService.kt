@@ -20,7 +20,6 @@ import com.neurotube.app.innertube.models.YouTubeLocale
 import com.neurotube.app.innertube.pages.AlbumPage
 import com.neurotube.app.innertube.pages.ArtistSectionKind
 import com.neurotube.app.innertube.pages.ChartsPage
-import com.neurotube.app.innertube.pages.ExplorePage
 import com.neurotube.app.innertube.pages.MoodAndGenres
 import com.neurotube.app.innertube.pages.RelatedShelfType
 import com.neurotube.app.innertube.pages.SearchSummaryPage
@@ -53,16 +52,6 @@ object InnertubeMusicService {
             } catch (e: Exception) {
                 e.printStackTrace()
                 emptyList()
-            }
-        }
-
-    suspend fun fetchExplore(): ExplorePage? =
-        withContext(Dispatchers.IO) {
-            try {
-                YouTube.explore().getOrNull()
-            } catch (e: Exception) {
-                e.printStackTrace()
-                null
             }
         }
 

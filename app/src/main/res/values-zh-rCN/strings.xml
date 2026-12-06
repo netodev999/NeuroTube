@@ -752,8 +752,6 @@
     <string name="content_settings_disable_shorts_player_subtitle">在常规视频播放器中播放所有视频（包括YouTube Shorts）</string>
     <string name="content_settings_shorts_player_prompt_title">Shorts 播放器建议</string>
     <string name="content_settings_shorts_player_prompt_subtitle">将 2 分钟以下的视频切换到 Shorts 播放器之前先询问</string>
-    <string name="content_settings_explore_region_picker_title">探索中的快速区域选择器</string>
-    <string name="content_settings_explore_region_picker_subtitle">在探索屏幕顶部栏中显示地球图标以立即更改趋势区域。</string>
     <string name="categories_region_picker_desc">更改趋势区域（当前：%1$s）</string>
     <string name="content_settings_header_nav_tabs">导航选项卡</string>
     <string name="settings_home_nav_tab_title">主页选项卡</string>
@@ -785,9 +783,7 @@
     <string name="settings_search_nav_tab_title">导航中的搜索选项卡</string>
     <string name="settings_search_nav_tab_subtitle">在底部导航栏中显示快速访问“搜索”选项卡。</string>
     <string name="nav_search">搜索</string>
-    <string name="settings_categories_nav_tab_title">导航中的探索选项卡</string>
     <string name="settings_categories_nav_tab_subtitle">在底部导航栏中显示“趋势和类别”探索选项卡。</string>
-    <string name="nav_explore">探索</string>
     <string name="nav_more">更多</string>
     <string name="categories_title">类别</string>
     <string name="categories_switch_to_grid">切换到网格视图</string>

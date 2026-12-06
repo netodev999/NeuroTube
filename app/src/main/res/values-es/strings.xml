@@ -621,12 +621,10 @@
     <string name="content_settings_hide_watched_title">Ocultar vídeos vistos</string>
     <string name="content_settings_hide_watched_subtitle">Filtra videos que ya has visto desde tu feed de inicio y suscripciones</string>
     <string name="content_settings_disable_shorts_player_title">Desactivar reproductor de Shorts</string>
-    <string name="content_settings_explore_region_picker_title">Selector rápido de regiones en Explorar</string>
     <string name="content_settings_related_card_compact_desc">Miniatura e información una al lado de la otra</string>
     <string name="categories_region_picker_desc">Cambiar región de tendencia (actual: %1$s)</string>
     <string name="content_settings_header_nav_tabs">Pestañas de navegación</string>
     <string name="settings_subs_shorts_shelf_title">Sección de Shorts de suscripciones</string>
-    <string name="content_settings_explore_region_picker_subtitle">Muestre un ícono de globo terráqueo en la barra superior de la pantalla Explorar para cambiar instantáneamente la región de tendencia.</string>
     <string name="settings_home_shorts_shelf_title">Sección de Shorts en pantalla de Inicio</string>
     <string name="settings_subs_shorts_shelf_subtitle">Mostrar una sección de Shorts en el feed de suscripciones</string>
     <string name="settings_shorts_nav_tab_title">Pestaña de Shorts en la navegación</string>
@@ -636,11 +634,9 @@
     <string name="nav_search">Buscar</string>
     <string name="settings_music_nav_tab_subtitle">Muestra la pestaña Música en la barra de navegación inferior.</string>
     <string name="settings_search_nav_tab_subtitle">Añadir una pestaña de búsqueda a la barra de navegación</string>
-    <string name="settings_categories_nav_tab_title">Pestaña Explorar en la navegación</string>
     <string name="settings_categories_nav_tab_subtitle">Añadir una pestaña de tendencias y categorías a la barra de navegación</string>
     <string name="nav_more">Más</string>
     <string name="categories_title">Categorías</string>
-    <string name="nav_explore">Explorar</string>
     <string name="category_all">Todo</string>
     <string name="categories_switch_to_grid">Cambiar a vista de cuadrícula</string>
     <string name="categories_switch_to_list">Cambiar a vista de lista</string>

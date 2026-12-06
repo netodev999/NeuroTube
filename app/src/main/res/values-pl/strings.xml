@@ -630,7 +630,6 @@
     <string name="content_settings_title_lines_unlimited">Bez limitu</string>
     <string name="content_settings_comments_enabled_title">Komentarze</string>
     <string name="content_settings_comments_preview_title">Podgląd komentarzy</string>
-    <string name="nav_explore">Odkrywaj</string>
     <string name="nav_more">Więcej</string>
     <string name="categories_title">Kategorie</string>
     <string name="categories_switch_to_grid">Przełącz na widok siatki</string>
@@ -744,8 +743,6 @@
     <string name="content_settings_hide_watched_subtitle">Odfiltruj filmy, które już obejrzałeś, z głównego kanału i subskrypcji</string>
     <string name="content_settings_disable_shorts_player_title">Wyłącz Odtwarzacz Shorts</string>
     <string name="content_settings_disable_shorts_player_subtitle">Odtwarzaj wszystkie filmy (w tym YouTube Shorts) w standardowym odtwarzaczu wideo</string>
-    <string name="content_settings_explore_region_picker_title">Szybki wybór regionu w karcie Odkrywaj</string>
-    <string name="content_settings_explore_region_picker_subtitle">Pokaż ikonę globu na górnym pasku karty „Odkrywaj”, aby zmienić region treści.</string>
     <string name="content_settings_video_card_actions_title">Przyciski Lubię i Nie Lubię pod kartami filmów</string>
     <string name="content_settings_video_card_actions_subtitle">Pokazuj przyciski „Lubię” i „Nie lubię” pod kartami filmów, aby lepiej dopasować rekomendacje</string>
     <string name="content_settings_video_card_mark_watched_title">Przycisk „Oznacz jako obejrzane” na miniaturze filmu</string>
@@ -1449,7 +1446,6 @@
     <string name="settings_home_nav_tab_subtitle">Wyświetl kartę „Główna” na dolnym pasku nawigacyjnym.</string>
     <string name="content_settings_navbar_hide_on_scroll_title">Ukryj pasek nawigacyjny podczas przewijania</string>
     <string name="content_settings_navbar_hide_on_scroll_subtitle">Ukryj dolny pasek nawigacji podczas przewijania w dół. Wyłącz, aby był zawsze widoczny (pomaga, gdy animacja zacina się).</string>
-    <string name="settings_categories_nav_tab_title">Karta Odkrywaj w pasku nawigacyjnym</string>
     <string name="settings_categories_nav_tab_subtitle">Wyświetl kartę „Odkrywaj” w dolnym pasku nawigacyjnym.</string>
     <string name="shorts_auto_scroll_active_template">Auto %1$ds</string>
     <string name="sync_grant_camera">Przyznaj na dostęp do aparatu</string>

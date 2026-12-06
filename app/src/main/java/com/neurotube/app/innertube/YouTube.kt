@@ -48,7 +48,6 @@ import com.neurotube.app.innertube.pages.ArtistItemsPage
 import com.neurotube.app.innertube.pages.ArtistPage
 import com.neurotube.app.innertube.pages.BrowseResult
 import com.neurotube.app.innertube.pages.ChartsPage
-import com.neurotube.app.innertube.pages.ExplorePage
 import com.neurotube.app.innertube.pages.HistoryPage
 import com.neurotube.app.innertube.pages.HomePage
 import com.neurotube.app.innertube.pages.LibraryContinuationPage
@@ -1920,59 +1919,6 @@ object YouTube {
                         HomePage.Section.fromMusicCarouselShelfRenderer(it)
                     }.orEmpty(),
                 continuation,
-            )
-        }
-
-    suspend fun explore(): Result<ExplorePage> =
-        runCatching {
-            val response = innerTube.browse(WEB_REMIX, browseId = "FEmusic_explore").body<BrowseResponse>()
-            ExplorePage(
-                newReleaseAlbums =
-                    response.contents
-                        ?.singleColumnBrowseResultsRenderer
-                        ?.tabs
-                        ?.firstOrNull()
-                        ?.tabRenderer
-                        ?.content
-                        ?.sectionListRenderer
-                        ?.contents
-                        ?.find {
-                            it.musicCarouselShelfRenderer
-                                ?.header
-                                ?.musicCarouselShelfBasicHeaderRenderer
-                                ?.moreContentButton
-                                ?.buttonRenderer
-                                ?.navigationEndpoint
-                                ?.browseEndpoint
-                                ?.browseId == "FEmusic_new_releases_albums"
-                        }?.musicCarouselShelfRenderer
-                        ?.contents
-                        ?.mapNotNull { it.musicTwoRowItemRenderer }
-                        ?.mapNotNull(NewReleaseAlbumPage::fromMusicTwoRowItemRenderer)
-                        .orEmpty(),
-                moodAndGenres =
-                    response.contents
-                        ?.singleColumnBrowseResultsRenderer
-                        ?.tabs
-                        ?.firstOrNull()
-                        ?.tabRenderer
-                        ?.content
-                        ?.sectionListRenderer
-                        ?.contents
-                        ?.find {
-                            it.musicCarouselShelfRenderer
-                                ?.header
-                                ?.musicCarouselShelfBasicHeaderRenderer
-                                ?.moreContentButton
-                                ?.buttonRenderer
-                                ?.navigationEndpoint
-                                ?.browseEndpoint
-                                ?.browseId == "FEmusic_moods_and_genres"
-                        }?.musicCarouselShelfRenderer
-                        ?.contents
-                        ?.mapNotNull { it.musicNavigationButtonRenderer }
-                        ?.mapNotNull(MoodAndGenres.Companion::fromMusicNavigationButtonRenderer)
-                        .orEmpty(),
             )
         }
 

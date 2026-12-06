@@ -273,7 +273,6 @@
     <string name="content_settings_header_nav_tabs">Вкладки навігації</string>
     <string name="nav_search">Пошук</string>
     <string name="settings_categories_nav_tab_subtitle">Додати вкладку «Тренди та категорії» на панель навігації</string>
-    <string name="nav_explore">Дослідити</string>
     <string name="nav_more">Більше</string>
     <string name="categories_title">Категорії</string>
     <string name="category_all">Все</string>
@@ -649,8 +648,6 @@
     <string name="content_settings_video_card_mark_watched_title">Кнопка «Позначити як переглянуте»</string>
     <string name="content_settings_video_card_mark_watched_subtitle">Кнопка з оком на картках, щоб позначати відео як переглянуті</string>
     <string name="content_settings_show_app_logo_title">Показувати логотип застосунку</string>
-    <string name="content_settings_explore_region_picker_title">Швидкий вибір регіону в «Дослідити»</string>
-    <string name="content_settings_explore_region_picker_subtitle">Показувати значок у вигляді глобуса у верхній панелі «Дослідити», щоб миттєво змінювати регіон трендів.</string>
     <string name="filter_oldest">Найстарше</string>
     <string name="in_this_video">У цьому відео</string>
     <string name="content_settings_home_layout_title">Режим показу головної</string>
@@ -839,7 +836,6 @@
     <string name="settings_shorts_nav_tab_title">Вкладка Shorts в навігації</string>
     <string name="settings_music_nav_tab_title">Вкладка музики в навігації</string>
     <string name="settings_search_nav_tab_title">Вкладка пошуку в навігації</string>
-    <string name="settings_categories_nav_tab_title">Вкладка «Дослідити» в навігації</string>
     <string name="player_settings_mini_player_continue_watching_title">Продовжити перегляд в мініпрогравачі</string>
     <string name="auto_delete_history_title">Автовидалення історії</string>
     <string name="never_delete_automatically">Ніколи не видаляти автоматично</string>

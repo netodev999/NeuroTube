@@ -477,9 +477,7 @@
     <string name="settings_search_nav_tab_title">Вкладка «Поиск» в навигации</string>
     <string name="settings_search_nav_tab_subtitle">Показывать вкладку быстрого поиска в нижней панели навигации.</string>
     <string name="nav_search">Поиск</string>
-    <string name="settings_categories_nav_tab_title">Вкладка «Обзор» в навигации</string>
     <string name="settings_categories_nav_tab_subtitle">Показывать вкладку с трендами и категориями в нижней панели навигации.</string>
-    <string name="nav_explore">Обзор</string>
     <string name="nav_more">Еще</string>
     <string name="categories_title">Категории</string>
     <string name="categories_switch_to_grid">Переключить на сетку</string>
@@ -625,8 +623,6 @@
     <string name="content_settings_disable_shorts_player_title">Отключить Shorts-плеер</string>
     <string name="content_settings_disable_shorts_player_subtitle">Воспроизводить все видео (включая YouTube Shorts) в обычном плеере</string>
     <string name="categories_region_picker_desc">Сменить регион (текущий: %1$s)</string>
-    <string name="content_settings_explore_region_picker_subtitle">Показать значок глобуса на верхней панели экрана, чтобы мгновенно изменить регион.</string>
-    <string name="content_settings_explore_region_picker_title">Быстрый выбор региона</string>
     <string name="pinned_comment">Закрепленный комментарий</string>
     <string name="pinned_by_creator">Закреплено автором</string>
     <string name="cache_size_header">Размер кэша медиафайлов</string>

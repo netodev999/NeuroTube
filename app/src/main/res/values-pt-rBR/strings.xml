@@ -423,7 +423,6 @@
     <string name="settings_shorts_nav_tab_title">Aba Shorts na navegação</string>
     <string name="settings_music_nav_tab_title">Aba Música na navegação</string>
     <string name="settings_search_nav_tab_title">Aba pesquisa na navegação</string>
-    <string name="settings_categories_nav_tab_title">Aba Explorar na navegação</string>
     <string name="player_settings_stable_voice">Voz Estável</string>
     <string name="player_settings_stable_voice_subtitle">Normalizar o volume do áudio para uma reproduzir constantemente</string>
     <string name="buffer_profile_stable">Estável (Padrão)</string>
@@ -868,8 +867,6 @@
     <string name="content_settings_disable_shorts_player_subtitle">Reproduza todos os Shorts no reprodutor de vídeo padrão</string>
     <string name="content_settings_shorts_player_prompt_title">Sugestão de reprodutor para Shorts</string>
     <string name="content_settings_shorts_player_prompt_subtitle">Perguntar antes de abrir vídeos com menos de 2 minutos como Shorts</string>
-    <string name="content_settings_explore_region_picker_title">Seletor rápido de região no Explorar</string>
-    <string name="content_settings_explore_region_picker_subtitle">Exiba um ícone de globo na barra superior da tela Explorar para alterar instantaneamente a região do Em Alta.</string>
     <string name="categories_region_picker_desc">Alterar região do Em Alta (atual: %1$s)</string>
     <string name="settings_home_nav_tab_title">Aba inicial</string>
     <string name="settings_home_nav_tab_subtitle">Mostrar Início na barra de navegação</string>
@@ -894,7 +891,6 @@
     <string name="settings_music_nav_tab_subtitle">Exibir a aba Música na barra de navegação inferior.</string>
     <string name="settings_search_nav_tab_subtitle">Adicionar uma aba de pesquisa na barra de navegação</string>
     <string name="settings_categories_nav_tab_subtitle">Adicionar aba Em Alta e Categorias na barra de navegação</string>
-    <string name="nav_explore">Explorar</string>
     <string name="settings_continue_watching_title">Prateleira de Continuar Assistindo</string>
     <string name="settings_continue_watching_subtitle">Exibir uma lista de vídeos em andamento na tela inicial.</string>
     <string name="player_settings_mini_player_continue_watching_title">Continuar Assistindo no Mini Player</string>

@@ -507,8 +507,6 @@
     <string name="content_settings_hide_watched_subtitle">Filtra i video già guardati dal feed home e dalle iscrizioni</string>
     <string name="content_settings_disable_shorts_player_title">Disabilita player Shorts</string>
     <string name="content_settings_disable_shorts_player_subtitle">Riproduci gli Shorts nel player video standard</string>
-    <string name="content_settings_explore_region_picker_title">Selettore rapido della regione in Esplora</string>
-    <string name="content_settings_explore_region_picker_subtitle">Mostra un\'icona globo nella barra superiore della schermata Esplora per cambiare istantaneamente la regione delle tendenze.</string>
     <string name="categories_region_picker_desc">Cambia regione delle tendenze (attuale: %1$s)</string>
     <string name="content_settings_header_nav_tabs">Schede di navigazione</string>
     <string name="settings_subs_shorts_shelf_title">Sezione Shorts nelle iscrizioni</string>
@@ -522,9 +520,7 @@
     <string name="settings_search_nav_tab_title">Scheda Cerca nella navigazione</string>
     <string name="settings_search_nav_tab_subtitle">Mostra una scheda Cerca nella barra di navigazione.</string>
     <string name="nav_search">Cerca</string>
-    <string name="settings_categories_nav_tab_title">Scheda Esplora nella navigazione</string>
     <string name="settings_categories_nav_tab_subtitle">Aggiungi una scheda Tendenze e categorie nella barra di navigazione.</string>
-    <string name="nav_explore">Esplora</string>
     <string name="nav_more">Altro</string>
     <string name="categories_title">Categorie</string>
     <string name="categories_switch_to_grid">Passa alla visualizzazione a griglia</string>

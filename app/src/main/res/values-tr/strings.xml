@@ -784,8 +784,6 @@
     <string name="content_settings_hide_watched_subtitle">Akışında ve aboneliklerinde daha önce izlediğin videoları filtrele</string>
     <string name="content_settings_disable_shorts_player_title">Shorts Oynatıcısını Devre Dışı Bırak</string>
     <string name="content_settings_disable_shorts_player_subtitle">Shorts dahil tüm videoları normal video oynatıcıda oynat</string>
-    <string name="content_settings_explore_region_picker_title">Keşfet\'te hızlı bölge seçici</string>
-    <string name="content_settings_explore_region_picker_subtitle">Gündem bölgesini anında değiştirmek için Keşfet ekranının üst çubuğunda bir dünya simgesi göster.</string>
     <string name="categories_region_picker_desc">Gündem bölgesini değiştir (şimdiki: %1$s)</string>
     <string name="content_settings_header_nav_tabs">Gezinme Sekmeleri</string>
     <string name="content_settings_comments_enabled_title">Yorumlar</string>
@@ -813,9 +811,7 @@
     <string name="settings_search_nav_tab_title">Gezinme çubuğunda arama sekmesi</string>
     <string name="settings_search_nav_tab_subtitle">Alt gezinme çubuğunda hızlı erişim için arama sekmesini göster.</string>
     <string name="nav_search">Ara</string>
-    <string name="settings_categories_nav_tab_title">Gezinme çubuğunda keşfet sekmesi</string>
     <string name="settings_categories_nav_tab_subtitle">Alt gezinme çubuğunda trendler ve kategoriler içeren bir keşfet sekmesi göster.</string>
-    <string name="nav_explore">Keşfet</string>
     <string name="nav_more">Daha Fazla</string>
     <string name="categories_title">Kategoriler</string>
     <string name="categories_switch_to_grid">Izgara görünümüne geç</string>

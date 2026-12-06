@@ -565,8 +565,6 @@
     <string name="content_settings_hide_watched_subtitle">Saring video yang sudah Anda tonton dari umpan beranda dan langganan</string>
     <string name="content_settings_disable_shorts_player_title">Nonaktifkan Pemutar Shorts</string>
     <string name="content_settings_disable_shorts_player_subtitle">Putar Shorts di pemutar video biasa</string>
-    <string name="content_settings_explore_region_picker_title">Pemilih wilayah cepat di Jelajahi</string>
-    <string name="content_settings_explore_region_picker_subtitle">Tampilkan ikon globe di bilah atas layar Jelajahi untuk mengubah wilayah trending secara instan.</string>
     <string name="categories_region_picker_desc">Ubah wilayah trending (saat ini: %1$s)</string>
     <string name="content_settings_header_nav_tabs">Tab Navigasi</string>
     <string name="settings_subs_shorts_shelf_title">Rak shorts langganan</string>
@@ -580,9 +578,7 @@
     <string name="settings_search_nav_tab_title">Tab Cari di navigasi</string>
     <string name="settings_search_nav_tab_subtitle">Tambahkan tab Pencarian ke bilah navigasi</string>
     <string name="nav_search">Cari</string>
-    <string name="settings_categories_nav_tab_title">Tab Jelajahi di navigasi</string>
     <string name="settings_categories_nav_tab_subtitle">Tambahkan tab Tren &amp; Kategori ke bilah navigasi</string>
-    <string name="nav_explore">Jelajahi</string>
     <string name="nav_more">Lainnya</string>
     <string name="categories_title">Kategori</string>
     <string name="categories_switch_to_grid">Beralih ke tampilan grid</string>

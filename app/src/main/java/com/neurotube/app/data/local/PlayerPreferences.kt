@@ -371,8 +371,6 @@ class PlayerPreferences(
         val MUSIC_CACHE_SIZE_MB = intPreferencesKey("music_cache_size_mb")
         val ARTWORK_CACHE_SIZE_MB = intPreferencesKey("artwork_cache_size_mb")
 
-        // Explore screen quick region picker
-
         // App icon — stores the component suffix of the currently selected launcher icon
         val APP_ICON_SUFFIX = stringPreferencesKey("app_icon_suffix")
         val PLAYLIST_SORT_ORDER = stringPreferencesKey("playlist_sort_order")
@@ -384,7 +382,6 @@ class PlayerPreferences(
         // Screen-level view mode toggles
         val SEARCH_IS_GRID_MODE = booleanPreferencesKey("search_is_grid_mode")
         val CHANNEL_IS_GRID_VIEW = booleanPreferencesKey("channel_is_grid_view")
-        val CATEGORIES_IS_LIST_VIEW = booleanPreferencesKey("categories_is_list_view")
 
         // Video card inline like/dislike action buttons
         val VIDEO_CARD_ACTIONS_ENABLED = booleanPreferencesKey("video_card_actions_enabled")
@@ -2915,16 +2912,6 @@ class PlayerPreferences(
     suspend fun setChannelIsGridView(isGrid: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.CHANNEL_IS_GRID_VIEW] = isGrid
-        }
-    }
-
-    val categoriesIsListView: Flow<Boolean> =
-        context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.CATEGORIES_IS_LIST_VIEW] ?: false }
-
-    suspend fun setCategoriesIsListView(isList: Boolean) {
-        context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.CATEGORIES_IS_LIST_VIEW] = isList
         }
     }
 

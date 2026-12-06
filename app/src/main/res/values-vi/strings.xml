@@ -753,8 +753,6 @@
     <string name="content_settings_disable_shorts_player_subtitle">Phát tất cả video (bao gồm Shorts) trong trình phát thường</string>
     <string name="content_settings_shorts_player_prompt_title">Gợi ý trình phát Shorts</string>
     <string name="content_settings_shorts_player_prompt_subtitle">Hỏi trước khi chuyển video dưới 2 phút sang trình phát Shorts</string>
-    <string name="content_settings_explore_region_picker_title">Trình chọn khu vực nhanh trong Khám phá</string>
-    <string name="content_settings_explore_region_picker_subtitle">Hiển thị biểu tượng quả cầu trên thanh trên cùng Khám phá để thay đổi khu vực.</string>
     <string name="categories_region_picker_desc">Thay đổi khu vực xu hướng (hiện tại: %1$s)</string>
     <string name="content_settings_header_nav_tabs">Tab điều hướng</string>
     <string name="settings_home_nav_tab_title">Tab Trang chủ</string>
@@ -785,9 +783,7 @@
     <string name="settings_search_nav_tab_title">Tab Tìm kiếm trong điều hướng</string>
     <string name="settings_search_nav_tab_subtitle">Hiển thị tab Tìm kiếm truy cập nhanh trên thanh điều hướng đáy.</string>
     <string name="nav_search">Tìm kiếm</string>
-    <string name="settings_categories_nav_tab_title">Tab Khám phá trong điều hướng</string>
     <string name="settings_categories_nav_tab_subtitle">Hiển thị tab Khám phá (Thịnh hành &amp; Danh mục) trên thanh điều hướng đáy.</string>
-    <string name="nav_explore">Khám phá</string>
     <string name="nav_more">Thêm</string>
     <string name="categories_title">Danh mục</string>
     <string name="categories_switch_to_grid">Chuyển sang lưới</string>

@@ -751,8 +751,6 @@
     <string name="content_settings_disable_shorts_player_subtitle">YouTube Shorts를 포함한 모든 동영상을 일반 동영상 플레이어에서 재생합니다</string>
     <string name="content_settings_shorts_player_prompt_title">Shorts 플레이어 전환 제안</string>
     <string name="content_settings_shorts_player_prompt_subtitle">2분 미만 동영상을 Shorts 플레이어로 전환하기 전에 확인합니다</string>
-    <string name="content_settings_explore_region_picker_title">둘러보기의 빠른 지역 선택기</string>
-    <string name="content_settings_explore_region_picker_subtitle">둘러보기 화면 상단에 지구본 아이콘을 표시하여 인기 급상승 지역을 즉시 변경합니다.</string>
     <string name="categories_region_picker_desc">인기 급상승 지역 변경(현재: %1$s)</string>
     <string name="content_settings_header_nav_tabs">탐색 탭</string>
     <string name="settings_home_nav_tab_title">홈 탭</string>
@@ -784,9 +782,7 @@
     <string name="settings_search_nav_tab_title">탐색 표시줄의 검색 탭</string>
     <string name="settings_search_nav_tab_subtitle">하단 탐색 표시줄에 빠른 검색 탭을 표시합니다.</string>
     <string name="nav_search">검색</string>
-    <string name="settings_categories_nav_tab_title">탐색 표시줄의 둘러보기 탭</string>
     <string name="settings_categories_nav_tab_subtitle">하단 탐색 표시줄에 인기 급상승 및 카테고리 둘러보기 탭을 표시합니다.</string>
-    <string name="nav_explore">둘러보기</string>
     <string name="nav_more">더보기</string>
     <string name="categories_title">카테고리</string>
     <string name="categories_switch_to_grid">그리드 보기로 전환</string>

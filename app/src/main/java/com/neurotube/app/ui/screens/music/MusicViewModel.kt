@@ -904,14 +904,6 @@ class MusicViewModel
                 }
             }
 
-            // 8. BACKGROUND: Explore Page
-            viewModelScope.launch(PerformanceDispatcher.networkIO) {
-                val explore = InnertubeMusicService.fetchExplore()
-                if (explore != null) {
-                    _uiState.update { it.copy(explorePage = explore) }
-                }
-            }
-
             // 9. DYNAMIC CONTENT: Similar To & Vibes
             loadDynamicContent()
 
@@ -1515,7 +1507,6 @@ data class MusicUiState(
     val homeChips: List<HomePage.Chip> = emptyList(),
     val selectedHomeChip: HomePage.Chip? = null,
     val brainMaturity: String? = null, // "cold_start" / "warming" / "mature" — steers section order
-    val explorePage: com.neurotube.app.innertube.pages.ExplorePage? = null,
     val moodsAndGenres: List<MoodAndGenres> = emptyList(),
     val selectedGenre: String? = null,
     val selectedFilter: String? = null,
