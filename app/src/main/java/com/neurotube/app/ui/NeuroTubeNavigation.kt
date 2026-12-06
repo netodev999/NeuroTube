@@ -270,21 +270,6 @@ fun NavGraphBuilder.flowAppGraph(
         EqualizerScreen(onBack = { navController.popBackStack() })
     }
 
-    composable("categories") {
-        currentRoute.value = "categories"
-        com.neurotube.app.ui.screens.categories.CategoriesScreen(
-            onVideoClick = { video ->
-                navController.openVideoOrShorts(video, disableShortsPlayer) { playerViewModel.playVideo(it) }
-            },
-            onShortClick = { videoId ->
-                navController.openShortsOrPlayer(ShortsQueueSource.SeededFeed(videoId), disableShortsPlayer)
-            },
-            onPlaylistClick = { playlistId ->
-                navController.navigate("playlist/$playlistId")
-            },
-        )
-    }
-
     composable(
         route = "settings?target={target}",
         arguments =

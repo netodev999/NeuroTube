@@ -14,7 +14,7 @@ class NeuroTubeTabTest {
         val resolved =
             resolveDefaultFlowTab(
                 preferredId = NeuroTubeTab.Home.id,
-                order = listOf(0, 4, 3, 1, 2, 5, 6),
+                order = listOf(0, 4, 3, 1, 2, 5),
                 visibility = visibility,
             )
 
@@ -53,7 +53,7 @@ class NeuroTubeTabTest {
         val tabs =
             visibleFlowTabs(
                 order = listOf(3, 0),
-                visibility = NavigationVisibility(search = true, categories = true),
+                visibility = NavigationVisibility(search = true),
             )
 
         assertEquals(
@@ -64,7 +64,6 @@ class NeuroTubeTabTest {
                 NeuroTubeTab.Music,
                 NeuroTubeTab.Library,
                 NeuroTubeTab.Search,
-                NeuroTubeTab.Explore,
             ),
             tabs,
         )
@@ -94,19 +93,18 @@ class NeuroTubeTabTest {
         val orders =
             listOf(
                 DEFAULT_NAV_TAB_ORDER,
-                listOf(6, 5, 4, 3, 2, 1, 0),
+                listOf(5, 4, 3, 2, 1, 0),
                 listOf(4, 3),
                 emptyList(),
             )
 
-        for (bits in 0 until 32) {
+        for (bits in 0 until 16) {
             val visibility =
                 NavigationVisibility(
                     home = bits and 1 != 0,
                     shorts = bits and 2 != 0,
                     music = bits and 4 != 0,
                     search = bits and 8 != 0,
-                    categories = bits and 16 != 0,
                 )
 
             for (order in orders) {

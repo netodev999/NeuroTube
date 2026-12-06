@@ -83,12 +83,6 @@ import com.neurotube.app.innertube.pages.channel.toChannelHeader
 import com.neurotube.app.innertube.pages.channel.toChannelShortsPage
 import com.neurotube.app.innertube.pages.channel.toChannelTabContent
 import com.neurotube.app.innertube.pages.channel.toChannelTabs
-import com.neurotube.app.innertube.pages.explore.ExploreDestinationPage
-import com.neurotube.app.innertube.pages.explore.MusicVideoChart
-import com.neurotube.app.innertube.pages.explore.exploreShelves
-import com.neurotube.app.innertube.pages.explore.ranked
-import com.neurotube.app.innertube.pages.explore.toExploreDestinationShell
-import com.neurotube.app.innertube.pages.explore.trendingVideoChart
 import com.neurotube.app.innertube.pages.nextChannelContinuation
 import com.neurotube.app.innertube.pages.parseYouTubeViewCount
 import com.neurotube.app.innertube.pages.reel.ReelLockup
@@ -778,45 +772,6 @@ object YouTube {
                 .parseToJsonElement(response.bodyAsText())
                 .jsonObject
                 .toChannelShortsPage()
-        }
-
-    /**
-     * An explore destination's landing page, emitted as it is mapped: the tabs first, then one more
-     * shelf each time. `FEtrending` and `FEexplore` are dead — see
-     * [com.neurotube.app.innertube.pages.explore.ExploreDestination].
-     *
-     * The whole page arrives in a single browse response, so this cannot paint before the body
-     * lands; what it takes off first paint is the mapping of every shelf after the first, which on
-     * a destination runs to hundreds of items. That mapping and the parse it walks both stay off
-     * the collector's thread.
-     */
-    fun exploreDestination(
-        browseId: String,
-        params: String? = null,
-    ): Flow<ExploreDestinationPage> =
-        flow {
-            val response = channelBrowseJson(browseId = browseId, params = params)
-            val shell = response.toExploreDestinationShell()
-            emit(shell)
-            val shelves = mutableListOf<FeedShelf>()
-            response.exploreShelves(shell.owner).forEach { shelf ->
-                shelves += shelf
-                emit(shell.copy(shelves = shelves.toList()))
-            }
-        }.flowOn(PerformanceDispatcher.parsing)
-
-    /**
-     * A country's trending music videos: YouTube Music's charts page for [country] names the chart
-     * playlist, and the playlist browse gives its rows. Two requests, both on hosts that serve
-     * anonymous clients.
-     */
-    suspend fun musicVideoChart(country: String): Result<MusicVideoChart> =
-        runCatching {
-            val playlist =
-                getChartsPage(country.uppercase()).getOrThrow().trendingVideoChart()
-                    ?: return@runCatching MusicVideoChart(title = "")
-            val page = videoPlaylistPage(playlist.id).getOrThrow()
-            MusicVideoChart(title = playlist.title, entries = page.videos.ranked())
         }
 
     suspend fun communityPosts(

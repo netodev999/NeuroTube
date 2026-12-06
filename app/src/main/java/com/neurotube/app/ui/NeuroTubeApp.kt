@@ -99,7 +99,6 @@ fun NeuroTubeApp(
     val isShortsNavigationEnabled by preferences.effectiveShortsNavigationEnabled.collectAsState(initial = true)
     val isMusicNavigationEnabled by preferences.musicNavigationEnabled.collectAsState(initial = true)
     val isSearchNavigationEnabled by preferences.searchNavigationEnabled.collectAsState(initial = false)
-    val isCategoriesNavigationEnabled by preferences.categoriesNavigationEnabled.collectAsState(initial = false)
     val disableShortsPlayer by preferences.effectiveDisableShortsPlayer.collectAsState(initial = false)
     val musicPlayerBackgroundStyle by preferences.musicPlayerBackgroundStyle.collectAsState(
         initial = com.neurotube.app.data.local.MusicPlayerBackgroundStyle.BLUR_GRADIENT,
@@ -117,7 +116,6 @@ fun NeuroTubeApp(
             shorts = isShortsNavigationEnabled,
             music = isMusicNavigationEnabled,
             search = isSearchNavigationEnabled,
-            categories = isCategoriesNavigationEnabled,
         )
     val navigationTabs = remember(navTabOrder, navigationVisibility) { visibleFlowTabs(navTabOrder, navigationVisibility) }
     val defaultTab = resolveDefaultFlowTab(defaultNavTabIndex, navTabOrder, navigationVisibility)

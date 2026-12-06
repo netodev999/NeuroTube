@@ -2,13 +2,11 @@ package com.neurotube.app.ui.components.layout.navigation
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Search
@@ -36,7 +34,6 @@ enum class NeuroTubeTab(
     Subscriptions(3, "subscriptions", R.string.nav_subs),
     Library(4, "library", R.string.nav_library),
     Search(5, "search", R.string.nav_search),
-    Explore(6, "categories", R.string.nav_explore),
     ;
 
     companion object {
@@ -53,7 +50,6 @@ fun NeuroTubeTab.icon(selected: Boolean): ImageVector =
         NeuroTubeTab.Subscriptions -> if (selected) Icons.Filled.Subscriptions else Icons.Outlined.Subscriptions
         NeuroTubeTab.Library -> if (selected) Icons.Filled.VideoLibrary else Icons.Outlined.VideoLibrary
         NeuroTubeTab.Search -> if (selected) Icons.Filled.Search else Icons.Outlined.Search
-        NeuroTubeTab.Explore -> if (selected) Icons.Filled.Explore else Icons.Outlined.Explore
     }
 
 data class NavigationVisibility(
@@ -61,7 +57,6 @@ data class NavigationVisibility(
     val shorts: Boolean = true,
     val music: Boolean = true,
     val search: Boolean = false,
-    val categories: Boolean = false,
 )
 
 /**
@@ -80,7 +75,6 @@ fun visibleFlowTabs(
             add(NeuroTubeTab.Subscriptions)
             add(NeuroTubeTab.Library)
             if (visibility.search) add(NeuroTubeTab.Search)
-            if (visibility.categories) add(NeuroTubeTab.Explore)
         }
     return (order + DEFAULT_NAV_TAB_ORDER)
         .distinct()

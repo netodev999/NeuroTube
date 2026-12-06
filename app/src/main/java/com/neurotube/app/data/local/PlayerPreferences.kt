@@ -48,7 +48,7 @@ const val MAX_CONCURRENT_DOWNLOADS = 5
 /** On until turned off, matching NewPipe's default and the Background button (#1298). */
 const val DEFAULT_BACKGROUND_PLAY_ENABLED = true
 
-val DEFAULT_NAV_TAB_ORDER = listOf(0, 1, 2, 3, 4, 5, 6)
+val DEFAULT_NAV_TAB_ORDER = listOf(0, 1, 2, 3, 4, 5)
 
 private const val MAX_UNPLAYABLE_VIDEO_IDS = 300
 
@@ -191,7 +191,6 @@ class PlayerPreferences(
         val BOTTOM_NAV_HIDE_ON_SCROLL = booleanPreferencesKey("bottom_nav_hide_on_scroll")
         val MUSIC_NAVIGATION_ENABLED = booleanPreferencesKey("music_navigation_enabled")
         val SEARCH_NAV_TAB_ENABLED = booleanPreferencesKey("search_nav_tab_enabled")
-        val CATEGORIES_NAV_TAB_ENABLED = booleanPreferencesKey("categories_nav_tab_enabled")
         val PREFERRED_LYRICS_PROVIDER = stringPreferencesKey("preferred_lyrics_provider")
         val LYRICS_PROVIDER_ORDER = stringPreferencesKey("lyrics_provider_order")
         val LYRICS_TEXT_ALIGN = stringPreferencesKey("lyrics_text_align")
@@ -1196,19 +1195,6 @@ class PlayerPreferences(
     suspend fun setSearchNavigationEnabled(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.SEARCH_NAV_TAB_ENABLED] = enabled
-        }
-    }
-
-    // Categories nav tab enabled preference
-    val categoriesNavigationEnabled: Flow<Boolean> =
-        context.playerPreferencesDataStore.data
-            .map { preferences ->
-                preferences[Keys.CATEGORIES_NAV_TAB_ENABLED] ?: false
-            }
-
-    suspend fun setCategoriesNavigationEnabled(enabled: Boolean) {
-        context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.CATEGORIES_NAV_TAB_ENABLED] = enabled
         }
     }
 
@@ -2823,7 +2809,6 @@ class PlayerPreferences(
         }
     }
 
-    // Show region picker globe icon in CategoriesScreen top bar
     // Selected app icon — component suffix string saved on each icon switch so it can be backed up/restored
     val selectedAppIcon: Flow<String?> =
         context.playerPreferencesDataStore.data

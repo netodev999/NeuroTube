@@ -73,9 +73,9 @@ class NeuroTubeNavigationBarTest {
 
         rule.onAllNodesWithText(label(NeuroTubeTab.Library)).assertCountEquals(0)
         rule.onNodeWithText(context.getString(R.string.nav_more)).performClick()
-        rule.onNodeWithText(label(NeuroTubeTab.Explore)).performClick()
+        rule.onNodeWithText(label(NeuroTubeTab.Search)).performClick()
 
-        assertThat(selections).containsExactly(NeuroTubeTab.Explore)
+        assertThat(selections).containsExactly(NeuroTubeTab.Search)
     }
 
     @Test
