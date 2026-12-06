@@ -22,7 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.R
 import com.neurotube.app.ui.components.settings.SettingsListScope
 import com.neurotube.app.ui.components.settings.SettingsPage
-import com.neurotube.app.ui.components.shared.FlowEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
 
 /** Every topic, channel and artist blocked in either engine, each one tap from coming back. */
 @Composable
@@ -36,7 +36,7 @@ internal fun HiddenContentScreen(
     SettingsPage(title = stringResource(R.string.taste_hidden_title), onBack = onBack, highlight = highlight) {
         if (!state.loading && hidden.count == 0) {
             item("hidden.empty") {
-                FlowEmptyState(
+                NeuroTubeEmptyState(
                     title = stringResource(R.string.taste_hidden_empty_title),
                     subtitle = stringResource(R.string.taste_hidden_empty_body),
                     icon = Icons.Outlined.VisibilityOff,

@@ -43,7 +43,7 @@ import com.neurotube.app.data.playlist.PlaylistImport
 import com.neurotube.app.data.playlist.PlaylistListOrder
 import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
 import com.neurotube.app.ui.components.layout.floatAboveBottomChrome
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.library.PlaylistCreationFabMenu
 import com.neurotube.app.ui.components.library.PlaylistCreationTarget
 import com.neurotube.app.ui.components.library.PlaylistLibraryFilterRow
@@ -146,7 +146,7 @@ fun PlaylistsScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title =
                     stringResource(
                         when {

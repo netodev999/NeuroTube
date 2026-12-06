@@ -47,12 +47,12 @@ import com.neurotube.app.data.local.entity.NotificationEntity
 import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
 import com.neurotube.app.ui.components.layout.floatAboveBottomChrome
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowMaxContentWidth
-import com.neurotube.app.ui.components.shared.FlowSectionHeader
-import com.neurotube.app.ui.components.shared.FlowSegmentedGap
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeMaxContentWidth
+import com.neurotube.app.ui.components.shared.NeuroTubeSectionHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSegmentedGap
 import com.neurotube.app.ui.components.shared.flowSegmentShape
 import kotlinx.coroutines.launch
 import java.time.ZoneId
@@ -96,7 +96,7 @@ fun NotificationScreen(
             SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
         },
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = stringResource(R.string.notifications),
                 onBack = onBackClick,
                 actions = {
@@ -118,7 +118,7 @@ fun NotificationScreen(
         }
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
-                modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth(),
+                modifier = Modifier.widthIn(max = NeuroTubeMaxContentWidth).fillMaxWidth(),
                 contentPadding =
                     PaddingValues(
                         start = GroupPadding,
@@ -128,7 +128,7 @@ fun NotificationScreen(
             ) {
                 sections.forEach { section ->
                     item(key = section.bucket, contentType = "header") {
-                        FlowSectionHeader(stringResource(section.bucket.titleRes))
+                        NeuroTubeSectionHeader(stringResource(section.bucket.titleRes))
                     }
                     itemsIndexed(section.items, key = { _, item -> item.id }, contentType = { _, _ -> "row" }) { index, item ->
                         NotificationRow(
@@ -138,7 +138,7 @@ fun NotificationScreen(
                             shape = flowSegmentShape(index, section.items.size),
                             onClick = { onNotificationClick(item.videoId) },
                             onDismiss = { remove(item) },
-                            modifier = Modifier.animateItem().padding(bottom = FlowSegmentedGap),
+                            modifier = Modifier.animateItem().padding(bottom = NeuroTubeSegmentedGap),
                         )
                     }
                 }
@@ -164,7 +164,7 @@ private fun EmptyInbox(
     onOpenSettings: () -> Unit,
     modifier: Modifier,
 ) {
-    FlowEmptyState(
+    NeuroTubeEmptyState(
         title = stringResource(R.string.peace_and_quiet),
         subtitle = stringResource(R.string.notifications_empty_body),
         icon = Icons.Outlined.NotificationsNone,
@@ -184,7 +184,7 @@ private fun ClearAllDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Outlined.DeleteSweep, contentDescription = null) },
         title = { Text(stringResource(R.string.notifications_clear_title)) },

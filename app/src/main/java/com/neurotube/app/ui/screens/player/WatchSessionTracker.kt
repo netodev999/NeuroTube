@@ -7,7 +7,7 @@ import com.neurotube.app.data.local.CachedHomeVideo
 import com.neurotube.app.data.local.HomeFeedCacheRepository
 import com.neurotube.app.data.local.ViewHistory
 import com.neurotube.app.data.model.Video
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.InteractionType
 import com.neurotube.app.data.repository.YouTubeRepository
 import com.neurotube.app.data.stats.VideoStatsRecorder
@@ -323,7 +323,7 @@ internal class WatchSessionTracker(
         lastReportedVideoId = video.id
 
         // Engine-scope dispatch: survives ViewModel teardown.
-        FlowNeuroEngine.onVideoInteractionAsync(
+        NeuroEngine.onVideoInteractionAsync(
             context,
             video,
             signal.type,

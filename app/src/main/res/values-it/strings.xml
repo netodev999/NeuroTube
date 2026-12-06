@@ -151,7 +151,7 @@
     <string name="new_update_available">Nuovo aggiornamento disponibile</string>
     <string name="update_available_template">%1$s è ora disponibile</string>
     <string name="release_notes">NOTE DI RILASCIO</string>
-    <string name="update_flow">Aggiorna NeuroTube</string>
+    <string name="update_neurotube">Aggiorna NeuroTube</string>
     <string name="maybe_later">Forse più tardi</string>
     <string name="nav_home">Home</string>
     <string name="nav_shorts">Shorts</string>
@@ -269,7 +269,7 @@
     <string name="peace_and_quiet">Pace e tranquillità</string>
     <string name="notifications_empty_body">Sei in pari! I nuovi aggiornamenti dalle tue iscrizioni appariranno qui.</string>
     <string name="settings_title">Impostazioni</string>
-    <string name="settings_flow_engine_header">Algoritmo di NeuroTube</string>
+    <string name="settings_neurotube_engine_header">Algoritmo di NeuroTube</string>
     <string name="settings_active_learning">APPRENDIMENTO ATTIVO</string>
     <string name="settings_reset_brain_title">Reimpostare la personalità di NeuroTube?</string>
     <string name="settings_reset_brain_body">Questa operazione cancellerà il tuo profilo di interessi NeuroTube Brain.\n\n• Gli argomenti appresi sono dimenticati.\n• I tratti della personalità reimpostati.\n• I suggerimenti tornano a quelli predefiniti.\n\nQuesta azione non può essere annullata.</string>
@@ -333,8 +333,8 @@
     <string name="settings_item_export_data_subtitle">Esegui il backup dei tuoi dati</string>
     <string name="settings_item_import_data">Importa dati</string>
     <string name="settings_item_import_data_subtitle">Reimposta da un backup o importa da un\'altra app</string>
-    <string name="settings_item_about_flow">Informazioni su NeuroTube</string>
-    <string name="settings_item_about_flow_subtitle">Versione, licenza, collaboratori</string>
+    <string name="settings_item_about_neurotube">Informazioni su NeuroTube</string>
+    <string name="settings_item_about_neurotube_subtitle">Versione, licenza, collaboratori</string>
     <string name="settings_region_dialog_title">Seleziona regione</string>
     <string name="settings_export_success">Dati esportati correttamente</string>
     <string name="settings_export_failed">Esportazione non riuscita: %1$s</string>
@@ -372,7 +372,7 @@
     <string name="app_icon_picker_subtitle">Scegli uno stile per l\'icona del launcher. La modifica ha effetto immediato e il launcher si aggiornerà brevemente.</string>
     <string name="app_icon_picker_warning">Cambiare icona potrebbe rimuovere momentaneamente NeuroTube dalla schermata home. Aggiungila nuovamente dal drawer delle app, se necessario.</string>
     <string name="app_icon_apply_toast">Icona aggiornata - il tuo launcher si aggiornerà</string>
-    <string name="icon_name_flow_red">Rosso NeuroTube</string>
+    <string name="icon_name_neurotube_red">Rosso NeuroTube</string>
     <string name="icon_name_amoled">AMOLED scuro</string>
     <string name="icon_name_monochrome">Monocromatica</string>
     <string name="icon_name_ghost">Ghost</string>
@@ -791,12 +791,12 @@
     <string name="period_six_months">6 mesi</string>
     <string name="period_one_year">1 anno</string>
     <string name="import_data_title">Importazione dei dati</string>
-    <string name="import_flow_backup_success">Backup di NeuroTube importato correttamente</string>
-    <string name="import_flow_backup_failed_template">Impossibile importare il backup di NeuroTube: %1$s</string>
+    <string name="import_neurotube_backup_success">Backup di NeuroTube importato correttamente</string>
+    <string name="import_neurotube_backup_failed_template">Impossibile importare il backup di NeuroTube: %1$s</string>
     <string name="import_newpipe_failed_template">Impossibile importare il backup di NewPipe: %1$s</string>
     <string name="import_youtube_failed_template">Impossibile importare il backup di YouTube: %1$s</string>
-    <string name="import_flow_backup_item_title">Importa backup di NeuroTube</string>
-    <string name="import_flow_backup_desc">Ripristina la tua cronologia, le impostazioni e le iscrizioni da un file di backup di NeuroTube.</string>
+    <string name="import_neurotube_backup_item_title">Importa backup di NeuroTube</string>
+    <string name="import_neurotube_backup_desc">Ripristina la tua cronologia, le impostazioni e le iscrizioni da un file di backup di NeuroTube.</string>
     <string name="import_from_newpipe">Importa da NewPipe</string>
     <string name="import_from_newpipe_desc">Importa iscrizioni da un file di esportazione di NewPipe (JSON).</string>
     <string name="import_from_libretube">Importa da LibreTube</string>
@@ -869,7 +869,7 @@
     <string name="newpipe_extractor_subtitle">Libreria di estrazione principale</string>
     <string name="about_license">Licenza</string>
     <string name="about_changelog">Changelog</string>
-    <string name="whats_new_in_flow">Novità in NeuroTube</string>
+    <string name="whats_new_in_neurotube">Novità in NeuroTube</string>
     <string name="about_device_info">Informazioni sul dispositivo</string>
     <string name="gnu_license_full_title">Licenza Pubblica Generica GNU</string>
     <string name="loading_ellipsis">Caricamento…</string>
@@ -908,7 +908,7 @@
     <string name="playlist_empty_desc">Aggiungi video dal player video\nper creare la tua playlist</string>
     <string name="delete_playlist_dialog_title">Eliminare la playlist?</string>
     <string name="delete_playlist_dialog_text">Questa operazione eliminerà definitivamente \"%1$s\" e tutti i suoi video.</string>
-    <string name="welcome_to_flow">Benvenuto in NeuroTube</string>
+    <string name="welcome_to_neurotube">Benvenuto in NeuroTube</string>
     <string name="onboarding_subtitle">Dicci cosa ti interessa</string>
     <string name="onboarding_instructions">Seleziona almeno 3 argomenti per personalizzare la tua esperienza</string>
     <string name="btn_skip_for_now">Salta per ora</string>
@@ -925,7 +925,7 @@
     <string name="category_creative">Creatività</string>
     <string name="category_science_nature">Scienza e natura</string>
     <string name="category_news_current_events">Notizie e attualità</string>
-    <string name="flow_control_center">Pannello di controllo di NeuroTube</string>
+    <string name="neurotube_control_center">Pannello di controllo di NeuroTube</string>
     <string name="action_refresh">Aggiorna</string>
     <string name="loading_neural_matrix">Caricamento della matrice neurale in corso…</string>
     <string name="neural_interest_map_subtitle">La tua mappa neurale degli interessi</string>
@@ -951,7 +951,7 @@
     <string name="stats_topics">Argomenti</string>
     <string name="empty_bubble_cloud_message">Guarda qualche video per popolare la tua nebulosa di interessi!</string>
     <string name="export_profile_data">Esporta dati profilo</string>
-    <string name="flow_neural_profile_export_subject">Esportazione del profilo neurale di NeuroTube</string>
+    <string name="neurotube_neural_profile_export_subject">Esportazione del profilo neurale di NeuroTube</string>
     <string name="screen_title_music_library">Libreria musicale</string>
     <string name="subtitle_liked_music">I brani che ti piacciono</string>
     <string name="subtitle_history">I brani che hai ascoltato</string>
@@ -1114,7 +1114,7 @@
     <string name="check_for_updates">Controlla aggiornamenti</string>
     <string name="check_for_updates_subtitle">Tocca per controllare l\'ultima versione disponibile</string>
     <string name="checking_for_updates">Controllo aggiornamenti in corso…</string>
-    <string name="flow_is_up_to_date">NeuroTube è aggiornato!</string>
+    <string name="neurotube_is_up_to_date">NeuroTube è aggiornato!</string>
     <string name="update_check_failed">Impossibile verificare gli aggiornamenti. Controlla la tua connessione.</string>
     <string name="export_engine_data">Esporta profilo dell\'algoritmo</string>
     <string name="export_engine_data_subtitle">Esegui il backup della tua personalità AI e dei dati di apprendimento</string>
@@ -1431,7 +1431,7 @@
     <string name="appearance_system_defaults_subtitle">Scegli quale tema viene utilizzato quando il dispositivo passa dalla modalità chiara a quella scura.</string>
     <string name="appearance_system_light_theme">Tema modalità chiara</string>
     <string name="appearance_system_dark_theme">Tema modalità scura</string>
-    <string name="icon_name_flow_light">NeuroTube Light</string>
+    <string name="icon_name_neurotube_light">NeuroTube Light</string>
     <string name="icon_name_material_sky">Material Sky</string>
     <string name="icon_name_material_mint">Material Mint</string>
     <string name="theme_name_material_you">Material You</string>
@@ -1620,7 +1620,7 @@
     <string name="player_settings_autoplay_countdown_title">Ritardo della riproduzione automatica</string>
     <string name="player_settings_autoplay_countdown_none">Nessuno (cambia immediatamente)</string>
     <string name="player_settings_autoplay_countdown_dialog_body">Mostra un conto alla rovescia prima del passaggio automatico al video successivo. Durante il conto alla rovescia puoi ricominciare il video attuale, annullare il passaggio, oppure riprodurre il video successivo immediatamente.</string>
-    <string name="icon_name_flow_play">NeuroTube Play</string>
+    <string name="icon_name_neurotube_play">NeuroTube Play</string>
     <string name="autoplay_countdown_up_next">A seguire</string>
     <string name="autoplay_countdown_next_video">Prossimo video</string>
     <string name="autoplay_countdown_cancel">Annulla</string>
@@ -1643,7 +1643,7 @@
     <string name="no_match_found">Nessuna corrispondenza trovata</string>
     <string name="recognition_error">Identificazione non riuscita</string>
     <string name="try_again">Riprova</string>
-    <string name="search_in_flow">Cerca in NeuroTube</string>
+    <string name="search_in_neurotube">Cerca in NeuroTube</string>
     <string name="recognition_search_history">Cerca brani identificati</string>
     <string name="recognition_history_empty">I brani identificati appariranno qui</string>
     <string name="recognition_clear_history">Cancellare la cronologia?</string>
@@ -1720,7 +1720,7 @@
     <string name="sync_error_peer_also_receive">Anche l\'altro dispositivo è impostato su Ricezione. Impostalo su Invio, quindi riprova.</string>
     <string name="sync_error_qr_expired">Questa sessione di abbinamento è scaduta. Chiedi all\'altro dispositivo di crearne una nuova.</string>
     <string name="sync_error_qr_wrong_version">Versione dell\'app incompatibile sull\'altro dispositivo.</string>
-    <string name="sync_error_qr_not_flow">Questi non sembrano dati di connessione di NeuroTube validi.</string>
+    <string name="sync_error_qr_not_neurotube">Questi non sembrano dati di connessione di NeuroTube validi.</string>
     <string name="sync_error_qr_bad_address">I dati di connessione sono privi di un indirizzo di rete valido.</string>
     <string name="player_settings_overlay_comments">Pulsante Commenti</string>
     <string name="player_settings_overlay_comments_subtitle">Mostra un pulsante per i commenti nel lettore a schermo intero per aprirli in un pannello laterale</string>
@@ -1915,7 +1915,7 @@
     <string name="discord_error_not_initialized">Discord Rich Presence non è stata avviata.</string>
     <string name="discord_error_enable_before_connect">Abilita Discord Rich Presence prima di connettere un account.</string>
     <string name="discord_error_unavailable">Discordia Rich Presence non è disponibile in questa build.</string>
-    <string name="discord_error_open_flow">Apri NeuroTube prima di connettere Discord.</string>
+    <string name="discord_error_open_neurotube">Apri NeuroTube prima di connettere Discord.</string>
     <string name="discord_error_connection_in_progress">Una connessione a Discord è già in corso.</string>
     <string name="discord_error_login_timeout">Accesso a Discord scaduto.</string>
     <string name="discord_error_login_cancelled">Connessione a Discord annullata.</string>
@@ -2003,7 +2003,7 @@
     <string name="tv_music_no_lyrics">Nessun testo trovato</string>
     <string name="tv_music_radio">Radio</string>
     <string name="tv_settings_appearance">Aspetto</string>
-    <string name="tv_settings_flow_engine">Algoritmo di NeuroTube</string>
+    <string name="tv_settings_neurotube_engine">Algoritmo di NeuroTube</string>
     <string name="tv_settings_sync">Sincronizzazione dispositivi</string>
     <string name="tv_sync_qr_session_active">Questo codice rimane attivo mentre questa schermata è aperta.</string>
     <string name="tv_remote_guide_title">Guida al telecomando e alla tastiera</string>
@@ -2083,7 +2083,7 @@
     <string name="ui_navigate">Naviga</string>
     <string name="ui_options">Opzioni</string>
     <string name="ui_selected">Selezionato</string>
-    <string name="ui_flowtube_logo">Logo NeuroTube</string>
+    <string name="ui_neurotube_logo">Logo NeuroTube</string>
     <string name="ui_list_view">Vista elenco</string>
     <string name="ui_grid_view">Vista griglia</string>
     <string name="ui_back">Indietro</string>

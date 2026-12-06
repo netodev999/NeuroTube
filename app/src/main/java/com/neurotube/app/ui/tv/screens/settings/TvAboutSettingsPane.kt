@@ -80,7 +80,7 @@ fun TvAboutSettingsPane(modifier: Modifier = Modifier) {
             item(key = "changelog") {
                 TvNavRow(
                     label = stringResource(R.string.about_changelog),
-                    supportingText = stringResource(R.string.whats_new_in_flow),
+                    supportingText = stringResource(R.string.whats_new_in_neurotube),
                     leadingIcon = Icons.Outlined.History,
                     onClick = { context.openUrl(FLOW_RELEASES_URL) },
                 )

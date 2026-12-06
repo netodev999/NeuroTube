@@ -41,8 +41,8 @@ import com.neurotube.app.data.model.Video
 import com.neurotube.app.ui.components.PlayingWaveform
 import com.neurotube.app.ui.components.layout.navigation.LocalMediaNavigator
 import com.neurotube.app.ui.components.shared.ChannelAvatarImage
-import com.neurotube.app.ui.components.shared.FlowSubscribeButton
-import com.neurotube.app.ui.components.shared.FlowSubscribeButtonSize
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButton
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButtonSize
 import com.neurotube.app.ui.components.shared.videoMetadataLine
 import com.neurotube.app.ui.theme.PlayerScrimContent
 import com.neurotube.app.ui.theme.PlayerScrimPanel
@@ -110,11 +110,11 @@ internal fun ShortsMetadataOverlay(
                 }
 
                 ShortsSubscribeControl.Button -> {
-                    FlowSubscribeButton(
+                    NeuroTubeSubscribeButton(
                         isSubscribed = isSubscribed,
                         onSubscribeClick = onSubscribeToggle,
                         onUnsubscribeClick = onSubscribeToggle,
-                        size = FlowSubscribeButtonSize.Compact,
+                        size = NeuroTubeSubscribeButtonSize.Compact,
                     )
                 }
             }

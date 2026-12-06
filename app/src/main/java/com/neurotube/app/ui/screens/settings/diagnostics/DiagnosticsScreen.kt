@@ -44,11 +44,11 @@ import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.info
 import com.neurotube.app.ui.components.settings.nav
 import com.neurotube.app.ui.components.settings.switch
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
 import com.neurotube.app.ui.components.shared.FlowConnectedToggleGroup
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.screens.settings.index.DiagnosticsIndex
 import com.neurotube.app.utils.copyPlainText
 import kotlinx.coroutines.launch
@@ -96,8 +96,8 @@ internal fun DiagnosticsScreen(
         }
     val tabs =
         listOf(
-            FlowToggleOption(DiagnosticsTab.SESSION, stringResource(R.string.diagnostics_tab_session), Icons.Outlined.BugReport),
-            FlowToggleOption(DiagnosticsTab.CRASHES, stringResource(R.string.diagnostics_tab_crashes), Icons.Outlined.Warning),
+            NeuroTubeToggleOption(DiagnosticsTab.SESSION, stringResource(R.string.diagnostics_tab_session), Icons.Outlined.BugReport),
+            NeuroTubeToggleOption(DiagnosticsTab.CRASHES, stringResource(R.string.diagnostics_tab_crashes), Icons.Outlined.Warning),
         )
 
     SettingsPage(
@@ -218,14 +218,14 @@ private fun SettingsListScope.logSection(
     when (state) {
         LogState.Loading -> {
             item("$key.loading") {
-                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { NeuroTubeLoadingIndicator() }
             }
         }
 
         LogState.Empty -> {
             item("$key.empty") {
                 Box(Modifier.fillMaxWidth().height(StateHeight)) {
-                    FlowEmptyState(title = stringResource(emptyMessage), icon = Icons.Outlined.CheckCircle)
+                    NeuroTubeEmptyState(title = stringResource(emptyMessage), icon = Icons.Outlined.CheckCircle)
                 }
             }
         }
@@ -249,7 +249,7 @@ private fun DiagnosticsConfirmDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(body) },

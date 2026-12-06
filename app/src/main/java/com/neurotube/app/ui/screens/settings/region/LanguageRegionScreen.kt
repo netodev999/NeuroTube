@@ -18,7 +18,7 @@ import com.neurotube.app.R
 import com.neurotube.app.data.local.CONTENT_LANGUAGE_FOLLOW_APP
 import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.nav
-import com.neurotube.app.ui.components.shared.FlowChoice
+import com.neurotube.app.ui.components.shared.NeuroTubeChoice
 import com.neurotube.app.ui.components.shared.FlowChoiceDialog
 import com.neurotube.app.ui.screens.settings.index.LanguageRegionIndex
 import com.neurotube.app.utils.AppLanguageManager
@@ -90,14 +90,14 @@ internal fun LanguageRegionScreen(
                 title = stringResource(R.string.settings_language_dialog_title),
                 options =
                     listOf(
-                        FlowChoice(
+                        NeuroTubeChoice(
                             AppLanguageManager.SYSTEM_DEFAULT,
                             systemDefault,
                             stringResource(R.string.settings_item_app_language_subtitle),
                         ),
                     ) +
                         appLanguages.map { option ->
-                            FlowChoice(option.tag, option.nativeName, option.localizedName.takeIf { it != option.nativeName })
+                            NeuroTubeChoice(option.tag, option.nativeName, option.localizedName.takeIf { it != option.nativeName })
                         },
                 selected = normalizedAppLanguage,
                 onSelect = { tag ->
@@ -113,8 +113,8 @@ internal fun LanguageRegionScreen(
             FlowChoiceDialog(
                 title = stringResource(R.string.music_content_language_dialog_title),
                 options =
-                    listOf(FlowChoice(CONTENT_LANGUAGE_FOLLOW_APP, followApp)) +
-                        viewModel.contentLanguages.map { FlowChoice(it.tag, it.nativeName, it.localizedName) },
+                    listOf(NeuroTubeChoice(CONTENT_LANGUAGE_FOLLOW_APP, followApp)) +
+                        viewModel.contentLanguages.map { NeuroTubeChoice(it.tag, it.nativeName, it.localizedName) },
                 selected = contentLanguage,
                 onSelect = viewModel::setContentLanguage,
                 onDismiss = { dialog = null },
@@ -124,7 +124,7 @@ internal fun LanguageRegionScreen(
         LanguageRegionDialog.CONTENT_COUNTRY -> {
             FlowChoiceDialog(
                 title = stringResource(R.string.settings_region_dialog_title),
-                options = remember { RegionCatalog.sorted().map { (code, name) -> FlowChoice(code, name) } },
+                options = remember { RegionCatalog.sorted().map { (code, name) -> NeuroTubeChoice(code, name) } },
                 selected = contentCountry,
                 onSelect = viewModel::setContentCountry,
                 onDismiss = { dialog = null },

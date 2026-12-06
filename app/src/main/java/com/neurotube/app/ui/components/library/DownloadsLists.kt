@@ -36,8 +36,8 @@ import com.neurotube.app.data.music.DownloadedTrack
 import com.neurotube.app.data.video.DownloadProgressUpdate
 import com.neurotube.app.data.video.DownloadedVideo
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowPullToRefreshBox
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubePullToRefreshBox
 import com.neurotube.app.ui.components.shared.MediaKind
 import com.neurotube.app.ui.components.shared.animateMediaGridItem
 
@@ -97,7 +97,7 @@ internal fun VideosDownloadsList(
     onHomeClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FlowPullToRefreshBox(
+    NeuroTubePullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
         state = rememberPullToRefreshState(),
@@ -105,7 +105,7 @@ internal fun VideosDownloadsList(
     ) {
         if (totalCount == 0 && incomplete.isEmpty()) {
             DownloadsEmptyState(kind = MediaKind.Videos, onHomeClick = onHomeClick)
-            return@FlowPullToRefreshBox
+            return@NeuroTubePullToRefreshBox
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val grid = remember(maxWidth) { libraryGridLayoutFor(maxWidth) }
@@ -170,7 +170,7 @@ internal fun MusicDownloadsList(
     onHomeClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FlowPullToRefreshBox(
+    NeuroTubePullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
         state = rememberPullToRefreshState(),
@@ -178,7 +178,7 @@ internal fun MusicDownloadsList(
     ) {
         if (totalCount == 0 && incomplete.isEmpty()) {
             DownloadsEmptyState(kind = MediaKind.Music, onHomeClick = onHomeClick)
-            return@FlowPullToRefreshBox
+            return@NeuroTubePullToRefreshBox
         }
         LazyVerticalGrid(
             columns = GridCells.Fixed(columns),
@@ -275,7 +275,7 @@ private fun DownloadsSectionHeader(
 
 @Composable
 private fun NoResults(query: String) {
-    FlowEmptyState(
+    NeuroTubeEmptyState(
         title = stringResource(R.string.downloads_no_results, query.trim()),
         icon = Icons.Outlined.SearchOff,
         modifier = Modifier.padding(top = 48.dp),

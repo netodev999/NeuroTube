@@ -24,9 +24,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.R
 import com.neurotube.app.data.recommendation.music.FavouriteArtist
 import com.neurotube.app.data.recommendation.music.FavouriteArtistPicker
-import com.neurotube.app.ui.components.shared.FlowSearchField
-import com.neurotube.app.ui.components.shared.FlowSectionHeader
-import com.neurotube.app.ui.components.shared.FlowSegmentedGap
+import com.neurotube.app.ui.components.shared.NeuroTubeSearchField
+import com.neurotube.app.ui.components.shared.NeuroTubeSectionHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSegmentedGap
 import com.neurotube.app.ui.components.shared.MediaArtistToggleRow
 import com.neurotube.app.ui.components.shared.dismissKeyboardOnPress
 import com.neurotube.app.ui.components.shared.flowSegmentShape
@@ -51,7 +51,7 @@ internal fun ArtistsStep(
     ) {
         header()
         item(key = "search") {
-            FlowSearchField(
+            NeuroTubeSearchField(
                 query = query,
                 onQueryChange = picker::onQueryChange,
                 placeholder = stringResource(R.string.onboarding_artists_search_placeholder),
@@ -88,7 +88,7 @@ private fun LazyListScope.artistSection(
 ) {
     if (artists.isEmpty()) return
     item(key = "$key-header") {
-        FlowSectionHeader(stringResource(header), modifier = Modifier.padding(top = SectionTopPadding))
+        NeuroTubeSectionHeader(stringResource(header), modifier = Modifier.padding(top = SectionTopPadding))
     }
     itemsIndexed(artists, key = { _, artist -> "$key:${artist.id}" }) { index, artist ->
         MediaArtistToggleRow(
@@ -97,7 +97,7 @@ private fun LazyListScope.artistSection(
             picked = artist.id in pickedIds,
             shape = flowSegmentShape(index, artists.size),
             onToggle = { onToggle(artist, it) },
-            modifier = Modifier.animateItem().padding(bottom = FlowSegmentedGap),
+            modifier = Modifier.animateItem().padding(bottom = NeuroTubeSegmentedGap),
         )
     }
 }

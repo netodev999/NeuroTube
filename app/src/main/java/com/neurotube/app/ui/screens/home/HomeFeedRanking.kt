@@ -1,7 +1,7 @@
 package com.neurotube.app.ui.screens.home
 
 import com.neurotube.app.data.model.Video
-import com.neurotube.app.data.recommendation.FlowPersona
+import com.neurotube.app.data.recommendation.NeuroPersona
 import com.neurotube.app.data.recommendation.UserBrain
 import kotlinx.coroutines.flow.map
 
@@ -36,15 +36,15 @@ internal data class FeedTasteProfile(
 
 internal fun feedTasteProfile(
     brain: UserBrain,
-    persona: FlowPersona,
+    persona: NeuroPersona,
 ): FeedTasteProfile {
     val comfort =
         when (persona) {
-            FlowPersona.DEEP_DIVER, FlowPersona.SCHOLAR,
-            FlowPersona.BINGER, FlowPersona.AUDIOPHILE,
+            NeuroPersona.DEEP_DIVER, NeuroPersona.SCHOLAR,
+            NeuroPersona.BINGER, NeuroPersona.AUDIOPHILE,
             -> 0
 
-            FlowPersona.SKIMMER -> DURATION_COMFORT_SKIMMER_SEC
+            NeuroPersona.SKIMMER -> DURATION_COMFORT_SKIMMER_SEC
 
             else -> DURATION_COMFORT_DEFAULT_SEC
         }

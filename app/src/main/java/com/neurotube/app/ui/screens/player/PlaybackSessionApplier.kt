@@ -9,7 +9,7 @@ import com.neurotube.app.data.localmedia.LocalMediaIds
 import com.neurotube.app.data.localmedia.LocalSubtitles
 import com.neurotube.app.data.model.SponsorBlockSegment
 import com.neurotube.app.data.model.Video
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.InteractionType
 import com.neurotube.app.data.repository.SponsorBlockRepository
 import com.neurotube.app.data.repository.YouTubeRepository
@@ -203,7 +203,7 @@ internal class PlaybackSessionApplier(
     private fun recordWatchClick(video: Video) {
         scope.launch(ioDispatcher) {
             try {
-                FlowNeuroEngine.onVideoInteraction(context, video, InteractionType.CLICK)
+                NeuroEngine.onVideoInteraction(context, video, InteractionType.CLICK)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to record interaction", e)
             }
@@ -534,7 +534,7 @@ internal class PlaybackSessionApplier(
     ) {
         scope.launch(ioDispatcher) {
             try {
-                FlowNeuroEngine.noteRelated(context, videoId, videos)
+                NeuroEngine.noteRelated(context, videoId, videos)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to note related videos", e)
             }

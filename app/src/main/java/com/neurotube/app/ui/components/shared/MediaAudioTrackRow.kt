@@ -23,7 +23,7 @@ fun MediaAudioTrackRow(
     supportingText: String? = null,
     shape: Shape = RectangleShape,
 ) {
-    FlowSelectionRow(
+    NeuroTubeSelectionRow(
         title = label,
         selected = selected,
         onClick = onClick,

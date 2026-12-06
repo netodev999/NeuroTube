@@ -21,9 +21,9 @@ import com.neurotube.app.R
 import com.neurotube.app.account.YouTubeAccount
 import com.neurotube.app.account.identity
 import com.neurotube.app.ui.components.settings.SettingsGroupScope
-import com.neurotube.app.ui.components.shared.FlowMorphingPortrait
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowPopIn
+import com.neurotube.app.ui.components.shared.NeuroTubeMorphingPortrait
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubePopIn
 
 private val RowPortraitSize = 40.dp
 
@@ -34,7 +34,7 @@ private val RowPortraitSize = 40.dp
  * changes the library the app reads. The active one is marked rather than hidden, so it stays
  * obvious which library the rest of the app is showing.
  *
- * Rows land one after another on [FlowPopIn] and the portrait springs in on its own, so opening the
+ * Rows land one after another on [NeuroTubePopIn] and the portrait springs in on its own, so opening the
  * page reads as the accounts arriving rather than appearing.
  */
 internal fun SettingsGroupScope.accountRows(
@@ -47,8 +47,8 @@ internal fun SettingsGroupScope.accountRows(
     val id = account.identityForUi()
     val isActive = id == activeId
     row("account.$id") { shape ->
-        FlowPopIn(index = index) {
-            FlowNavRow(
+        NeuroTubePopIn(index = index) {
+            NeuroTubeNavRow(
                 title = account.name,
                 supportingText = account.email,
                 onClick = { if (!isActive) onSwitch(account) },
@@ -57,7 +57,7 @@ internal fun SettingsGroupScope.accountRows(
                 shape = shape,
                 selected = isActive,
                 leadingContent = {
-                    FlowMorphingPortrait(
+                    NeuroTubeMorphingPortrait(
                         imageUrl = account.thumbnailUrl.orEmpty(),
                         fallback = account.name,
                         diameter = RowPortraitSize,
@@ -92,7 +92,7 @@ internal fun SettingsGroupScope.addAccountRow(
     enabled: Boolean,
     onClick: () -> Unit,
 ) = row("account.add") { shape ->
-    FlowNavRow(
+    NeuroTubeNavRow(
         title = stringResource(R.string.youtube_account_add),
         supportingText = stringResource(R.string.youtube_account_add_subtitle),
         onClick = onClick,

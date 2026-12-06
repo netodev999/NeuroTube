@@ -25,7 +25,7 @@ import com.neurotube.app.innertube.pages.MoodAndGenres
 import com.neurotube.app.ui.components.music.item.MusicTrackItem
 import com.neurotube.app.ui.components.music.sheet.MusicCollectionActionItem
 import com.neurotube.app.ui.components.music.sheet.toCollectionActionItem
-import com.neurotube.app.ui.components.shared.FlowFeedProgress
+import com.neurotube.app.ui.components.shared.NeuroTubeFeedProgress
 import com.neurotube.app.ui.screens.music.MusicUiState
 
 /**
@@ -100,7 +100,7 @@ fun LazyListScope.musicHomeFeed(
 
     if (uiState.selectedFilter != null) {
         if (uiState.isSearching) {
-            item(key = "filter_loading") { FlowFeedProgress() }
+            item(key = "filter_loading") { NeuroTubeFeedProgress() }
         } else {
             items(uiState.allSongs.distinctBy { it.videoId }, key = { "filtered:${it.videoId}" }) { track ->
                 MusicTrackItem(
@@ -344,7 +344,7 @@ fun LazyListScope.musicHomeFeed(
     if (uiState.homeContinuation != null) {
         item(key = "home_continuation") {
             LaunchedEffect(Unit) { onLoadMore() }
-            if (uiState.isMoreLoading) FlowFeedProgress() else Box(modifier = Modifier.height(0.dp))
+            if (uiState.isMoreLoading) NeuroTubeFeedProgress() else Box(modifier = Modifier.height(0.dp))
         }
     }
 }

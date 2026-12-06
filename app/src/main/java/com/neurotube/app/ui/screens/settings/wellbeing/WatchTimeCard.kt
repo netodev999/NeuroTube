@@ -24,7 +24,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.components.stats.spentTimeLabel
 import java.time.format.TextStyle
 import java.util.Locale
@@ -58,7 +58,7 @@ internal fun WatchTimeCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (summary == null) {
-                Box(Modifier.fillMaxWidth().height(ChartHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(ChartHeight), contentAlignment = Alignment.Center) { NeuroTubeLoadingIndicator() }
                 return@Column
             }
             Text(

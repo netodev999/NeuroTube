@@ -52,7 +52,7 @@ import androidx.compose.ui.unit.sp
 import com.neurotube.app.R
 import com.neurotube.app.data.music.model.MusicTrack
 import com.neurotube.app.player.RepeatMode
-import com.neurotube.app.ui.components.shared.FlowSwitch
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitch
 import com.neurotube.app.ui.components.shared.rememberReorderableLazyListState
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -210,7 +210,7 @@ internal fun QueueList(
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
-                FlowSwitch(
+                NeuroTubeSwitch(
                     checked = endlessRadioEnabled,
                     onCheckedChange = actions.onToggleEndlessRadio,
                 )

@@ -13,7 +13,7 @@ import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.nav
 import com.neurotube.app.ui.components.settings.notice
 import com.neurotube.app.ui.screens.settings.index.WidgetsIndex
-import com.neurotube.app.widget.core.FlowWidgets
+import com.neurotube.app.widget.core.NeuroTubeWidgets
 import kotlinx.coroutines.launch
 
 /** Every NeuroTube widget, each one tap from the launcher's own add-widget dialog. */
@@ -36,7 +36,7 @@ internal fun WidgetsSettingsScreen(
     ) {
         if (!canPin) notice("widgets.unsupported", text = { unsupported })
         group(key = "widgets.add", header = R.string.settings_widgets_add_header, footer = R.string.settings_widgets_footer) {
-            FlowWidgets.catalog.forEach { widget ->
+            NeuroTubeWidgets.catalog.forEach { widget ->
                 nav(
                     WidgetsIndex.entryFor(widget),
                     onClick = {

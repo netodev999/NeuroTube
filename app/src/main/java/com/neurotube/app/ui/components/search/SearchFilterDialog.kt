@@ -37,8 +37,8 @@ import com.neurotube.app.data.local.SearchFeature
 import com.neurotube.app.data.local.SearchFilter
 import com.neurotube.app.data.local.SortType
 import com.neurotube.app.data.local.UploadDate
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowFilterChip
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeFilterChip
 
 /**
  * Search filters, laid out the way YouTube's own dialog is: one row per single-choice group with
@@ -57,7 +57,7 @@ fun SearchFilterDialog(
     var draft by remember(filter) { mutableStateOf(filter) }
     val videoFilters = draft.contentType != ContentType.CHANNELS && draft.contentType != ContentType.PLAYLISTS
 
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.search_filters_title)) },
         text = {
@@ -112,7 +112,7 @@ fun SearchFilterDialog(
                     ) {
                         SearchFeature.entries.forEach { feature ->
                             val selected = feature in draft.features
-                            FlowFilterChip(
+                            NeuroTubeFilterChip(
                                 label = stringResource(feature.labelRes()),
                                 selected = selected,
                                 onClick = {

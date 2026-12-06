@@ -8,7 +8,7 @@ import com.neurotube.app.R
 import com.neurotube.app.data.local.BackupRepository
 import com.neurotube.app.data.local.LocalDataManager
 import com.neurotube.app.data.local.NO_LIKES
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.music.FavouriteArtistsStore
 import com.neurotube.app.data.recommendation.music.MusicBrainEngine
 import com.neurotube.app.data.stats.RecapBackup
@@ -101,7 +101,7 @@ class BackupCoordinator
 
         fun exportEngine(uri: Uri) =
             exportTo(uri, R.string.export_engine_success, R.string.export_engine_failed) {
-                writeStream(uri) { out -> FlowNeuroEngine.exportBrainToStream(out) }
+                writeStream(uri) { out -> NeuroEngine.exportBrainToStream(out) }
             }
 
         fun exportMusicBrain(uri: Uri) =
@@ -151,13 +151,13 @@ class BackupCoordinator
             }
         }
 
-        fun importFlowBackup(uri: Uri) =
-            run(context.getString(R.string.import_flow_backup_item_title)) {
+        fun importNeuroTubeBackup(uri: Uri) =
+            run(context.getString(R.string.import_neurotube_backup_item_title)) {
                 val result = repository.importData(uri)
                 if (result.isSuccess) syncLedger.reset()
                 result.fold(
-                    onSuccess = { BackupOperation.Succeeded(context.getString(R.string.import_flow_backup_success)) },
-                    onFailure = { failed(R.string.import_flow_backup_failed_template, it) },
+                    onSuccess = { BackupOperation.Succeeded(context.getString(R.string.import_neurotube_backup_success)) },
+                    onFailure = { failed(R.string.import_neurotube_backup_failed_template, it) },
                 )
             }
 
@@ -179,7 +179,7 @@ class BackupCoordinator
 
         fun importEngine(uri: Uri) =
             run(context.getString(R.string.import_engine_data)) {
-                val ok = readStream(uri) { input -> FlowNeuroEngine.importBrainFromStream(context, input) } == true
+                val ok = readStream(uri) { input -> NeuroEngine.importBrainFromStream(context, input) } == true
                 if (ok) {
                     BackupOperation.Succeeded(context.getString(R.string.import_engine_success))
                 } else {

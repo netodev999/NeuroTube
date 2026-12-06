@@ -46,7 +46,7 @@ import com.neurotube.app.ui.components.settings.info
 import com.neurotube.app.ui.components.settings.notice
 import com.neurotube.app.ui.components.settings.switch
 import com.neurotube.app.ui.components.settings.toggleGroup
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.screens.settings.index.NetworkIndex
 import kotlinx.coroutines.launch
 
@@ -68,8 +68,8 @@ internal fun NetworkSettingsScreen(
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     val types =
         listOf(
-            FlowToggleOption(AppProxyType.HTTP, stringResource(R.string.proxy_type_http)),
-            FlowToggleOption(AppProxyType.SOCKS5, stringResource(R.string.proxy_type_socks5)),
+            NeuroTubeToggleOption(AppProxyType.HTTP, stringResource(R.string.proxy_type_http)),
+            NeuroTubeToggleOption(AppProxyType.SOCKS5, stringResource(R.string.proxy_type_socks5)),
         )
     val hostError = stringResource(R.string.proxy_settings_invalid_host)
     val portError = stringResource(R.string.proxy_settings_invalid_port)

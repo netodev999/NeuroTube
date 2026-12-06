@@ -61,8 +61,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowActionButtonPair
-import com.neurotube.app.ui.components.shared.FlowPairAction
+import com.neurotube.app.ui.components.shared.NeuroTubeActionButtonPair
+import com.neurotube.app.ui.components.shared.NeuroTubePairAction
 import com.neurotube.app.ui.components.shared.FlowSortChip
 import com.neurotube.app.ui.components.shared.connectedButtonShapes
 import com.neurotube.app.ui.components.shared.thumbnailUrlOrNull
@@ -203,9 +203,9 @@ private fun ColumnScope.PlaylistTitleBlock(state: PlaylistHeaderState) {
 
 @Composable
 private fun PlaylistPrimaryActions(actions: PlaylistHeaderActions) {
-    FlowActionButtonPair(
-        primary = FlowPairAction(Icons.Filled.PlayArrow, stringResource(R.string.play_all), actions.onPlayAll),
-        secondary = FlowPairAction(Icons.Filled.Shuffle, stringResource(R.string.shuffle), actions.onShuffle),
+    NeuroTubeActionButtonPair(
+        primary = NeuroTubePairAction(Icons.Filled.PlayArrow, stringResource(R.string.play_all), actions.onPlayAll),
+        secondary = NeuroTubePairAction(Icons.Filled.Shuffle, stringResource(R.string.shuffle), actions.onShuffle),
     )
 }
 

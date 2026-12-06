@@ -21,7 +21,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.ui.components.shared.FlowConnectedToggleGroup
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 
 private val ControlRowHorizontalPadding = 16.dp
 private val ControlRowVerticalPadding = 14.dp
@@ -36,7 +36,7 @@ private const val DISABLED_ALPHA = 0.4f
 @Composable
 fun <T> SettingsToggleGroupRow(
     title: String,
-    options: List<FlowToggleOption<T>>,
+    options: List<NeuroTubeToggleOption<T>>,
     selected: T,
     onSelected: (T) -> Unit,
     shape: Shape,

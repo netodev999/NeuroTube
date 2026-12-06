@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.neurotube.app.R
 import com.neurotube.app.ui.components.shared.FlowConnectedToggleGroup
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,8 +78,8 @@ internal fun PlayerModeSwitch(
     FlowConnectedToggleGroup(
         options =
             listOf(
-                FlowToggleOption(false, stringResource(R.string.music_player_mode_song)),
-                FlowToggleOption(true, stringResource(R.string.music_player_mode_video)),
+                NeuroTubeToggleOption(false, stringResource(R.string.music_player_mode_song)),
+                NeuroTubeToggleOption(true, stringResource(R.string.music_player_mode_video)),
             ),
         selected = showsVideo,
         onSelected = onSelect,

@@ -19,8 +19,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -42,13 +42,13 @@ internal fun NoticesDialog(onDismiss: () -> Unit) {
             }
     }
 
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.about_notices)) },
         text = {
             val loaded = notices
             if (loaded == null) {
-                Box(Modifier.fillMaxWidth().height(LoadingHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(LoadingHeight), contentAlignment = Alignment.Center) { NeuroTubeLoadingIndicator() }
             } else {
                 SelectionContainer(Modifier.heightIn(max = ContentMaxHeight).verticalScroll(rememberScrollState())) {
                     Text(text = loaded, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

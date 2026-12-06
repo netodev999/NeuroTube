@@ -14,14 +14,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
 
 private val ContentMaxHeight = 440.dp
 
 /** States plainly that the app is independent and unaffiliated with the services it reads. */
 @Composable
 internal fun DisclaimerDialog(onDismiss: () -> Unit) {
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.about_disclaimer_title)) },
         text = {

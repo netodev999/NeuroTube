@@ -10,7 +10,7 @@ import com.neurotube.app.data.local.ViewHistory
 import com.neurotube.app.data.local.dao.SubscriptionGroupDao
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.recommendation.FeedExclusions
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.subscriptions.SubscriptionFeedRefreshProgress
 import com.neurotube.app.data.subscriptions.SubscriptionFeedRepository
 import com.neurotube.app.data.subscriptions.SubscriptionRefreshPlan
@@ -49,7 +49,7 @@ class SubscriptionsViewModelTest {
     private val database: AppDatabase = mockk(relaxed = true)
     private val playerPreferences: PlayerPreferences = mockk(relaxed = true)
     private val subscriptionGroupDao: SubscriptionGroupDao = mockk(relaxed = true)
-    private val neuroEngine: FlowNeuroEngine = mockk(relaxed = true)
+    private val neuroEngine: NeuroEngine = mockk(relaxed = true)
 
     private lateinit var viewModel: SubscriptionsViewModel
     private val viewModelStore = ViewModelStore()

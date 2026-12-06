@@ -33,14 +33,14 @@ import com.neurotube.app.innertube.models.PlaylistItem
 import com.neurotube.app.innertube.models.SongItem
 import com.neurotube.app.innertube.models.YTItem
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.music.item.MusicCardOverflowButton
 import com.neurotube.app.ui.components.music.item.MusicCollectionCard
 import com.neurotube.app.ui.components.music.item.MusicTrackItem
 import com.neurotube.app.ui.components.music.sheet.LocalMusicMenus
 import com.neurotube.app.ui.components.music.sheet.toCollectionActionItem
-import com.neurotube.app.ui.components.shared.FlowFeedProgress
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeFeedProgress
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.components.shared.flowArtistShape
 
 private val GridCellMinWidth = 150.dp
@@ -98,7 +98,7 @@ fun ArtistItemsScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = artistItemsPage?.title ?: "",
                 onBack = onBackClick,
             )
@@ -111,7 +111,7 @@ fun ArtistItemsScreen(
                     .fillMaxSize(),
         ) {
             if (isLoading) {
-                FlowLoadingIndicator()
+                NeuroTubeLoadingIndicator()
             } else if (artistItemsPage != null) {
                 if (artistItemsPage.items.firstOrNull() is SongItem) {
                     LazyColumn(
@@ -131,7 +131,7 @@ fun ArtistItemsScreen(
                             }
                         }
                         if (isMoreLoading) {
-                            item(key = "more_loading") { FlowFeedProgress() }
+                            item(key = "more_loading") { NeuroTubeFeedProgress() }
                         }
                     }
                 } else {
@@ -169,7 +169,7 @@ fun ArtistItemsScreen(
                             )
                         }
                         if (isMoreLoading) {
-                            item(key = "more_loading") { FlowFeedProgress() }
+                            item(key = "more_loading") { NeuroTubeFeedProgress() }
                         }
                     }
                 }

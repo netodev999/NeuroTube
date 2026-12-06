@@ -1,7 +1,7 @@
 package com.neurotube.app.innertube
 
 import android.util.Log
-import com.neurotube.app.FlowTubeApplication
+import com.neurotube.app.NeuroTubeApplication
 import com.neurotube.app.data.local.PlayerPreferences
 import com.neurotube.app.innertube.models.Context
 import com.neurotube.app.innertube.models.MediaInfo
@@ -1212,7 +1212,7 @@ class InnerTube {
                         it?.videoPrimaryInfoRenderer != null
                     }?.videoPrimaryInfoRenderer
 
-            val rytdEnabled = PlayerPreferences(FlowTubeApplication.appContext).rytdEnabled.first()
+            val rytdEnabled = PlayerPreferences(NeuroTubeApplication.appContext).rytdEnabled.first()
             val returnYouTubeDislikeResponse =
                 if (rytdEnabled) {
                     returnYouTubeDislike(videoId).body<ReturnYouTubeDislikeResponse>()

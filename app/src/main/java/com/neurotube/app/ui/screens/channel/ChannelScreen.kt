@@ -94,17 +94,17 @@ import com.neurotube.app.innertube.pages.channel.ChannelHeader
 import com.neurotube.app.innertube.pages.channel.ChannelTabKind
 import com.neurotube.app.innertube.pages.renderer.CommunityPost
 import com.neurotube.app.ui.components.channel.ChannelBanner
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.shared.ChannelAvatarImage
 import com.neurotube.app.ui.components.shared.CollectionEditDialog
 import com.neurotube.app.ui.components.shared.CollectionSheetEntry
 import com.neurotube.app.ui.components.shared.CommentSortFilter
-import com.neurotube.app.ui.components.shared.FlowCommentsBottomSheet
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowErrorState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowNoteEditorDialog
-import com.neurotube.app.ui.components.shared.FlowSubscribeButton
+import com.neurotube.app.ui.components.shared.NeuroTubeCommentsBottomSheet
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeNoteEditorDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButton
 import com.neurotube.app.ui.components.shared.FullSizeImageDialog
 import com.neurotube.app.ui.components.shared.SaveToCollectionSheet
 import com.neurotube.app.ui.components.shared.sortCommentsByFilter
@@ -172,7 +172,7 @@ fun ChannelScreen(
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background),
         ) {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = {
                     androidx.compose.animation.AnimatedVisibility(
                         visible = showCollapsedChannelTitle && collapsedChannelTitle.isNotBlank(),
@@ -223,11 +223,11 @@ fun ChannelScreen(
             Box(modifier = Modifier.fillMaxSize()) {
                 when {
                     uiState.isLoading -> {
-                        FlowLoadingIndicator()
+                        NeuroTubeLoadingIndicator()
                     }
 
                     uiState.error != null -> {
-                        FlowErrorState(
+                        NeuroTubeErrorState(
                             error = uiState.error ?: stringResource(R.string.failed_to_load_channel),
                             onRetry = { viewModel.loadChannel(channelUrl) },
                             modifier = Modifier.align(Alignment.Center),
@@ -285,7 +285,7 @@ fun ChannelScreen(
         }
 
         if (communityUiState.activePost != null) {
-            FlowCommentsBottomSheet(
+            NeuroTubeCommentsBottomSheet(
                 comments = sortedCommunityComments,
                 isLoading = communityUiState.isLoadingComments,
                 onDismiss = viewModel::closeCommunityPostComments,
@@ -318,7 +318,7 @@ fun ChannelScreen(
     }
 
     if (showNoteEditor && notesEnabled) {
-        FlowNoteEditorDialog(
+        NeuroTubeNoteEditorDialog(
             initialText = channelNote.orEmpty(),
             title = stringResource(R.string.note_channel_title),
             onSave = viewModel::saveChannelNote,

@@ -10,7 +10,7 @@ import com.neurotube.app.data.recommendation.snapshot.HomeSnapshotStore
 import com.neurotube.app.player.stream.ClientGateTracker
 import com.neurotube.app.ui.screens.settings.SettingsViewModel
 import com.neurotube.app.utils.DeviceInfo
-import com.neurotube.app.utils.FlowDiagnostics
+import com.neurotube.app.utils.NeuroTubeDiagnostics
 import com.neurotube.app.utils.cipher.CipherDeobfuscator
 import com.neurotube.app.utils.cipher.PlayerJsFetcher
 import com.neurotube.app.utils.potoken.WebPoTokenSession
@@ -30,7 +30,7 @@ class DiagnosticsViewModel
         private val preferences: PlayerPreferences,
         private val snapshots: HomeSnapshotStore,
     ) : SettingsViewModel() {
-        val device: DeviceInfo by lazy { FlowDiagnostics.deviceInfo(context) }
+        val device: DeviceInfo by lazy { NeuroTubeDiagnostics.deviceInfo(context) }
 
         private val _session = MutableStateFlow<LogState>(LogState.Loading)
         private val _crashes = MutableStateFlow<LogState>(LogState.Loading)
@@ -47,9 +47,9 @@ class DiagnosticsViewModel
         init {
             viewModelScope.launch { _snapshotCount.value = snapshots.count() }
             viewModelScope.launch(Dispatchers.IO) {
-                sessionText = FlowDiagnostics.readSessionLogs()
+                sessionText = NeuroTubeDiagnostics.readSessionLogs()
                 _session.value = parseLog(sessionText, ::logcatLevel)
-                _crashes.value = parseLog(FlowDiagnostics.crashLogsOrNull(context), ::crashLevel)
+                _crashes.value = parseLog(NeuroTubeDiagnostics.crashLogsOrNull(context), ::crashLevel)
             }
         }
 
@@ -69,11 +69,11 @@ class DiagnosticsViewModel
                     .getOrDefault(false)
             }
 
-        suspend fun report(): String = withContext(Dispatchers.IO) { FlowDiagnostics.buildFullReport(context, sessionText) }
+        suspend fun report(): String = withContext(Dispatchers.IO) { NeuroTubeDiagnostics.buildFullReport(context, sessionText) }
 
         fun clearCrashes() =
             write {
-                withContext(Dispatchers.IO) { FlowDiagnostics.clearCrashLogs(context) }
+                withContext(Dispatchers.IO) { NeuroTubeDiagnostics.clearCrashLogs(context) }
                 _crashes.value = LogState.Empty
             }
 

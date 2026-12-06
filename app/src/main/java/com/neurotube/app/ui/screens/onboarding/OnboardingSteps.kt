@@ -28,7 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.account.AccountImportState
 import com.neurotube.app.data.backup.BackupOperation
 import com.neurotube.app.data.backup.ImportKind
-import com.neurotube.app.ui.components.shared.FlowMaxContentWidth
+import com.neurotube.app.ui.components.shared.NeuroTubeMaxContentWidth
 import com.neurotube.app.ui.screens.settings.account.YouTubeSignInState
 import com.neurotube.app.ui.utils.LocalWindowSizeClass
 import com.neurotube.app.ui.utils.isExpandedWidth
@@ -206,7 +206,7 @@ private fun StepBody(
 @Composable
 private fun Readable(content: @Composable () -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        Box(Modifier.widthIn(max = FlowMaxContentWidth).fillMaxSize()) { content() }
+        Box(Modifier.widthIn(max = NeuroTubeMaxContentWidth).fillMaxSize()) { content() }
     }
 }
 

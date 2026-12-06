@@ -25,8 +25,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.utils.DeviceDetails
 import com.neurotube.app.utils.DeviceFactGroup
 import com.neurotube.app.utils.copyPlainText
@@ -51,13 +51,13 @@ internal fun DeviceInfoDialog(onDismiss: () -> Unit) {
         value = withContext(Dispatchers.IO) { DeviceDetails.collect(context) }
     }
 
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
             val loaded = groups
             if (loaded == null) {
-                Box(Modifier.fillMaxWidth().height(LoadingHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(LoadingHeight), contentAlignment = Alignment.Center) { NeuroTubeLoadingIndicator() }
             } else {
                 SelectionContainer(Modifier.heightIn(max = ContentMaxHeight).verticalScroll(rememberScrollState())) {
                     Column(verticalArrangement = Arrangement.spacedBy(GroupSpacing)) {

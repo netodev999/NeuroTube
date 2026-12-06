@@ -29,12 +29,12 @@ import androidx.compose.ui.unit.dp
 import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
 import com.neurotube.app.ui.components.layout.floatAboveBottomChrome
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.topbar.FlowGlobalActionsMode
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
-import com.neurotube.app.ui.components.shared.FlowMaxContentWidth
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeGlobalActionsMode
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
+import com.neurotube.app.ui.components.shared.NeuroTubeMaxContentWidth
 import kotlinx.coroutines.flow.first
 
-internal val SettingsMaxContentWidth = FlowMaxContentWidth
+internal val SettingsMaxContentWidth = NeuroTubeMaxContentWidth
 internal val SettingsHorizontalPadding = 16.dp
 private val SettingsBottomSpacing = 32.dp
 private const val HIGHLIGHT_VISIBLE_OFFSET_PX = -160
@@ -79,12 +79,12 @@ fun SettingsPage(
         contentWindowInsets = WindowInsets(0.dp),
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = title,
                 subtitle = subtitle,
                 onBack = onBack,
                 actions = actions,
-                globalActions = FlowGlobalActionsMode.None,
+                globalActions = NeuroTubeGlobalActionsMode.None,
             )
         },
         snackbarHost = {

@@ -40,10 +40,10 @@ import com.neurotube.app.data.shorts.queue.ShortsQueueSource
 import com.neurotube.app.player.GlobalPlayerState
 import com.neurotube.app.player.shorts.ShortsPlayerPool
 import com.neurotube.app.ui.components.shared.CommentSortFilter
-import com.neurotube.app.ui.components.shared.FlowCommentsBottomSheet
-import com.neurotube.app.ui.components.shared.FlowDescriptionBottomSheet
-import com.neurotube.app.ui.components.shared.FlowErrorState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeCommentsBottomSheet
+import com.neurotube.app.ui.components.shared.NeuroTubeDescriptionBottomSheet
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.components.shared.applyVideoCommentFilters
 import com.neurotube.app.ui.components.shared.rememberVideoShareAction
 import com.neurotube.app.ui.components.shared.videoCommentSortFor
@@ -152,11 +152,11 @@ fun ShortsScreen(
 
         when {
             uiState.isLoading && uiState.shorts.isEmpty() -> {
-                FlowLoadingIndicator()
+                NeuroTubeLoadingIndicator()
             }
 
             uiState.error != null && uiState.shorts.isEmpty() -> {
-                FlowErrorState(
+                NeuroTubeErrorState(
                     error = uiState.error ?: stringResource(R.string.error_short_load),
                     onRetry = { viewModel.retry(source) },
                     modifier = Modifier.align(Alignment.Center),
@@ -231,7 +231,7 @@ fun ShortsScreen(
 
         if (showCommentsSheet) {
             DisposableEffect(Unit) { onDispose { sheetInsets.release() } }
-            FlowCommentsBottomSheet(
+            NeuroTubeCommentsBottomSheet(
                 comments = visibleComments,
                 isLoading = isLoadingComments,
                 selectedFilter = commentSortFilter,
@@ -262,7 +262,7 @@ fun ShortsScreen(
         if (showDescriptionSheet && uiState.shorts.isNotEmpty()) {
             DisposableEffect(Unit) { onDispose { sheetInsets.release() } }
             val safeIndex = uiState.currentIndex.coerceIn(0, uiState.shorts.size - 1)
-            FlowDescriptionBottomSheet(
+            NeuroTubeDescriptionBottomSheet(
                 video = uiState.shorts[safeIndex].toVideo(),
                 expandedHeight = sheetExpandedHeight,
                 onSheetProgressChange = { progress -> sheetInsets.follow(sheetExpandedHeightPx * progress) },

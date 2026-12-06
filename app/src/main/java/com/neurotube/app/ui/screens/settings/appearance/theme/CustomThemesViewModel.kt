@@ -9,7 +9,7 @@ import com.neurotube.app.data.local.CustomThemeCodec
 import com.neurotube.app.data.local.LocalDataManager
 import com.neurotube.app.ui.screens.settings.SettingsViewModel
 import com.neurotube.app.ui.theme.CustomTheme
-import com.neurotube.app.ui.theme.FlowPalettes
+import com.neurotube.app.ui.theme.NeuroTubePalettes
 import com.neurotube.app.ui.theme.ThemeMode
 import com.neurotube.app.ui.theme.ThemeVariant
 import kotlinx.coroutines.Dispatchers
@@ -72,7 +72,7 @@ class CustomThemesViewModel
                 _message.value = CustomThemeMessage.LimitReached
                 return null
             }
-            val theme = CustomTheme.from(newId(), name, FlowPalettes.forMode(base))
+            val theme = CustomTheme.from(newId(), name, NeuroTubePalettes.forMode(base))
             write { dataManager.saveCustomTheme(theme) }
             return theme.id
         }

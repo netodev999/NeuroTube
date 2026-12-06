@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowFilterChip
+import com.neurotube.app.ui.components.shared.NeuroTubeFilterChip
 import com.neurotube.app.ui.components.shared.FlowSortChip
 
 /**
@@ -30,14 +30,14 @@ internal fun LocalMediaFilterBar(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item(key = "all") {
-            FlowFilterChip(
+            NeuroTubeFilterChip(
                 stringResource(R.string.local_view_all),
                 selected = view == LocalView.ALL,
                 onClick = { onViewChange(LocalView.ALL) },
             )
         }
         item(key = "folders") {
-            FlowFilterChip(
+            NeuroTubeFilterChip(
                 stringResource(R.string.local_view_folders),
                 selected = view == LocalView.FOLDERS,
                 onClick = { onViewChange(LocalView.FOLDERS) },
@@ -72,14 +72,14 @@ internal fun LocalMediaFilterBar(
                 )
             }
             item(key = "unwatched") {
-                FlowFilterChip(
+                NeuroTubeFilterChip(
                     stringResource(R.string.local_filter_unwatched),
                     selected = filters.unwatchedOnly,
                     onClick = { onFiltersChange { it.copy(unwatchedOnly = !it.unwatchedOnly) } },
                 )
             }
             item(key = "portrait") {
-                FlowFilterChip(
+                NeuroTubeFilterChip(
                     stringResource(R.string.local_filter_portrait),
                     selected = filters.portraitOnly,
                     onClick = { onFiltersChange { it.copy(portraitOnly = !it.portraitOnly) } },

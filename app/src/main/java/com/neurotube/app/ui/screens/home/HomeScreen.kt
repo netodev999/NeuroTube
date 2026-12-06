@@ -50,11 +50,11 @@ import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.shorts.queue.ShortsQueueSource
 import com.neurotube.app.player.DeepFocusManager
 import com.neurotube.app.ui.TabScrollEventBus
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.rememberFeedGridLayout
 import com.neurotube.app.ui.components.shared.FeedGridSkeleton
-import com.neurotube.app.ui.components.shared.FlowErrorState
-import com.neurotube.app.ui.components.shared.FlowPullToRefreshBox
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubePullToRefreshBox
 import com.neurotube.app.ui.screens.home.chips.HomeChipContent
 import com.neurotube.app.ui.screens.home.chips.HomeChipRow
 import kotlinx.coroutines.FlowPreview
@@ -165,7 +165,7 @@ fun HomeScreen(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = {
                     Text(
                         stringResource(R.string.app_name_uppercase),
@@ -180,7 +180,7 @@ fun HomeScreen(
                 leading =
                     if (showAppLogoIcon) {
                         {
-                            FlowHeaderLogoIcon(
+                            NeuroTubeHeaderLogoIcon(
                                 isDeepFocusActive = deepFocusActive,
                                 modifier = Modifier.size(32.dp).deepFocusLongPress(deepFocusLabel, toggleDeepFocus),
                             )
@@ -258,7 +258,7 @@ fun HomeScreen(
                         }
 
                         uiState.error != null && uiState.videos.isEmpty() -> {
-                            FlowErrorState(
+                            NeuroTubeErrorState(
                                 error = uiState.error ?: stringResource(R.string.error_occurred),
                                 onRetry = { viewModel.retry() },
                             )
@@ -320,7 +320,7 @@ private fun ResettableHomePullToRefreshBox(
     content: @Composable BoxScope.() -> Unit,
 ) {
     key(resetKey) {
-        FlowPullToRefreshBox(
+        NeuroTubePullToRefreshBox(
             isRefreshing = isRefreshing,
             onRefresh = onRefresh,
             modifier = modifier,

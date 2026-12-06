@@ -9,7 +9,7 @@ import com.neurotube.app.data.local.SubscriptionRepository
 import com.neurotube.app.data.model.Channel
 import com.neurotube.app.data.paging.ChannelSearch
 import com.neurotube.app.data.recommendation.ChannelMemoryRepository
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.NeighbourChannel
 import com.neurotube.app.data.recommendation.NeighbourChannelsRepository
 import com.neurotube.app.data.recommendation.RememberedChannel
@@ -79,14 +79,14 @@ internal class DiscoverChannelsViewModel
 
         private val local =
             flow {
-                val brain = FlowNeuroEngine.getBrainSnapshot()
+                val brain = NeuroEngine.getBrainSnapshot()
                 val topics =
                     (
                         brain.preferredTopics +
                             brain.globalVector.topics.entries
                                 .sortedByDescending { it.value }
                                 .map { it.key }
-                    ).filterNot { it in brain.blockedTopics || FlowNeuroEngine.specificity(it) < QUICK_SEARCH_MIN_SPECIFICITY }
+                    ).filterNot { it in brain.blockedTopics || NeuroEngine.specificity(it) < QUICK_SEARCH_MIN_SPECIFICITY }
                         .distinct()
                         .take(MAX_QUICK_SEARCHES)
                 val followed = subscriptions.getAllSubscriptions().first().associate { it.channelId to it.channelName }

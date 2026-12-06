@@ -13,7 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.glance.GlanceId
 import com.neurotube.app.R
 import com.neurotube.app.ui.components.settings.SettingsPage
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
 import com.neurotube.app.widget.quickactions.QuickActionsConfig
 import com.neurotube.app.widget.quickactions.QuickShortcut
 import kotlinx.coroutines.launch
@@ -48,7 +48,7 @@ internal fun QuickActionsConfigScreen(
             QuickShortcut.entries.forEach { shortcut ->
                 row("quick_actions.${shortcut.key}") { shape ->
                     val checked = shortcut in current
-                    FlowSwitchRow(
+                    NeuroTubeSwitchRow(
                         title = stringResource(shortcut.label),
                         checked = checked,
                         onCheckedChange = { toggle(shortcut, it) },

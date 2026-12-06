@@ -20,8 +20,8 @@ import com.neurotube.app.ui.components.PlaylistCard
 import com.neurotube.app.ui.components.PlaylistCardLayout
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
 import com.neurotube.app.ui.components.shared.FeedGridSkeleton
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
 import com.neurotube.app.ui.screens.home.HomeFeedGrid
 import com.neurotube.app.ui.screens.home.HomeUiState
 
@@ -77,7 +77,7 @@ internal fun HomeChipContent(
         }
 
         ChipFeed.Empty -> {
-            FlowEmptyState(
+            NeuroTubeEmptyState(
                 title = stringResource(R.string.home_chip_empty_title),
                 subtitle = stringResource(R.string.home_chip_empty_body),
                 icon = Icons.Outlined.VideoLibrary,
@@ -86,7 +86,7 @@ internal fun HomeChipContent(
         }
 
         ChipFeed.Failed -> {
-            FlowErrorState(
+            NeuroTubeErrorState(
                 error = stringResource(R.string.home_chip_failed),
                 onRetry = onRefresh,
                 modifier = modifier,

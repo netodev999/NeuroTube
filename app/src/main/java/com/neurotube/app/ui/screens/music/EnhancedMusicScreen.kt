@@ -38,13 +38,13 @@ import com.neurotube.app.ui.TabScrollEventBus
 import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
 import com.neurotube.app.ui.components.layout.floatAboveBottomChrome
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.music.section.HomeSectionType
 import com.neurotube.app.ui.components.music.section.MusicHomeLibrary
 import com.neurotube.app.ui.components.music.section.musicHomeFeed
 import com.neurotube.app.ui.components.music.sheet.LocalMusicMenus
-import com.neurotube.app.ui.components.shared.FlowErrorState
-import com.neurotube.app.ui.components.shared.FlowPullToRefreshBox
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubePullToRefreshBox
 import com.neurotube.app.ui.components.shared.MusicScreenShimmerLoading
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
@@ -150,7 +150,7 @@ fun EnhancedMusicScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = stringResource(R.string.screen_title_music),
                 actions = {
                     IconButton(onClick = onSearchClick) {
@@ -184,7 +184,7 @@ fun EnhancedMusicScreen(
                 }
 
                 uiState.error != null && uiState.trendingSongs.isEmpty() -> {
-                    FlowErrorState(
+                    NeuroTubeErrorState(
                         error = uiState.error ?: stringResource(R.string.error_occurred),
                         onRetry = { viewModel.retry() },
                     )
@@ -213,7 +213,7 @@ fun EnhancedMusicScreen(
                         }
                     val pullState = rememberPullToRefreshState()
 
-                    FlowPullToRefreshBox(
+                    NeuroTubePullToRefreshBox(
                         isRefreshing = uiState.isLoading,
                         onRefresh = { viewModel.refresh() },
                         state = pullState,

@@ -28,8 +28,8 @@ import com.neurotube.app.ui.components.layout.flowBottomContentPadding
 import com.neurotube.app.ui.components.shared.FeedGridSkeleton
 import com.neurotube.app.ui.components.shared.FeedGridTopPadding
 import com.neurotube.app.ui.components.shared.FeedPagingFooter
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
 import com.neurotube.app.ui.components.shared.card.MediaVideoCard
 import com.neurotube.app.ui.components.shared.card.VideoCardDefaults
 import com.neurotube.app.ui.components.shared.card.VideoCardLayout
@@ -58,7 +58,7 @@ internal fun CategoryPagedGrid(
             }
 
             refresh is LoadState.Error -> {
-                FlowErrorState(
+                NeuroTubeErrorState(
                     error = stringResource(categoryErrorRes(refresh.error)),
                     onRetry = pagingItems::retry,
                     modifier = modifier,
@@ -66,7 +66,7 @@ internal fun CategoryPagedGrid(
             }
 
             refresh.endOfPaginationReached -> {
-                FlowEmptyState(
+                NeuroTubeEmptyState(
                     title = stringResource(R.string.error_no_videos_for_category),
                     modifier = modifier,
                 )

@@ -9,7 +9,7 @@ package com.neurotube.app.ui.screens.home
 import com.google.common.truth.Truth.assertThat
 import com.neurotube.app.data.local.VideoHistoryEntry
 import com.neurotube.app.data.model.Video
-import com.neurotube.app.data.recommendation.FlowPersona
+import com.neurotube.app.data.recommendation.NeuroPersona
 import com.neurotube.app.data.recommendation.GraphSeedInput
 import com.neurotube.app.data.recommendation.GraphSeedSource
 import com.neurotube.app.data.recommendation.UserBrain
@@ -99,7 +99,7 @@ class HomeFeedLogicTest {
         val deepDiver =
             feedTasteProfile(
                 UserBrain(totalInteractions = 200),
-                FlowPersona.DEEP_DIVER,
+                NeuroPersona.DEEP_DIVER,
             )
         assertThat(feedFitPenalty(essay, deepDiver)).isEqualTo(0.0)
     }

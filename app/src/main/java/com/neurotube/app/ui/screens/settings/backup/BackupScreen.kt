@@ -32,8 +32,8 @@ import com.neurotube.app.data.local.LocalDataManager.AutoBackupType
 import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.SettingsTabs
 import com.neurotube.app.ui.components.shared.FlowConnectedToggleGroup
-import com.neurotube.app.ui.components.shared.FlowProgressBanner
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeProgressBanner
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
@@ -112,10 +112,10 @@ internal fun BackupScreen(
             running = operation is BackupOperation.Running,
             frequencyOptions =
                 listOf(
-                    FlowToggleOption(AutoBackupFrequency.NONE, stringResource(R.string.auto_backup_frequency_none)),
-                    FlowToggleOption(AutoBackupFrequency.DAILY, stringResource(R.string.auto_backup_frequency_daily)),
-                    FlowToggleOption(AutoBackupFrequency.WEEKLY, stringResource(R.string.auto_backup_frequency_weekly)),
-                    FlowToggleOption(AutoBackupFrequency.MONTHLY, stringResource(R.string.auto_backup_frequency_monthly)),
+                    NeuroTubeToggleOption(AutoBackupFrequency.NONE, stringResource(R.string.auto_backup_frequency_none)),
+                    NeuroTubeToggleOption(AutoBackupFrequency.DAILY, stringResource(R.string.auto_backup_frequency_daily)),
+                    NeuroTubeToggleOption(AutoBackupFrequency.WEEKLY, stringResource(R.string.auto_backup_frequency_weekly)),
+                    NeuroTubeToggleOption(AutoBackupFrequency.MONTHLY, stringResource(R.string.auto_backup_frequency_monthly)),
                 ),
             typeLabels =
                 mapOf(
@@ -135,17 +135,17 @@ internal fun BackupScreen(
                 FlowConnectedToggleGroup(
                     options =
                         listOf(
-                            FlowToggleOption(
+                            NeuroTubeToggleOption(
                                 SettingsTabs.BACKUP_EXPORT,
                                 stringResource(R.string.settings_backup_tab_export),
                                 Icons.Outlined.FileUpload,
                             ),
-                            FlowToggleOption(
+                            NeuroTubeToggleOption(
                                 SettingsTabs.BACKUP_IMPORT,
                                 stringResource(R.string.settings_backup_tab_import),
                                 Icons.Outlined.FileDownload,
                             ),
-                            FlowToggleOption(
+                            NeuroTubeToggleOption(
                                 SettingsTabs.BACKUP_AUTO,
                                 stringResource(R.string.settings_backup_tab_auto),
                                 Icons.Outlined.Schedule,
@@ -156,7 +156,7 @@ internal fun BackupScreen(
                     modifier = Modifier.padding(bottom = HeaderSpacing),
                 )
                 (operation as? BackupOperation.Running)?.let { running ->
-                    FlowProgressBanner(
+                    NeuroTubeProgressBanner(
                         headline = running.headline,
                         current = running.current,
                         total = running.total,

@@ -63,9 +63,9 @@
     </queries>
 
     <application
-        android:name=".FlowTubeApplication"
+        android:name=".NeuroTubeApplication"
         android:allowBackup="true"
-        android:backupAgent=".data.backup.FlowBackupAgent"
+        android:backupAgent=".data.backup.NeuroTubeBackupAgent"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:fullBackupOnly="true"
@@ -403,7 +403,7 @@
         <!-- App Icon Variants (via activity-alias)                          -->
         <!-- Default: NeuroTube Red -->
         <activity-alias
-            android:name=".IconFlowRed"
+            android:name=".IconNeuroTubeRed"
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
@@ -417,11 +417,11 @@
 
         <!-- NeuroTube Light -->
         <activity-alias
-            android:name=".IconFlowLight"
+            android:name=".IconNeuroTubeLight"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_flowtube_light"
-            android:roundIcon="@mipmap/ic_launcher_flowtube_light_round"
+            android:icon="@mipmap/ic_launcher_neurotube_light"
+            android:roundIcon="@mipmap/ic_launcher_neurotube_light_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -431,11 +431,11 @@
 
         <!-- NeuroTube Play (white background, red video frame + play mark) -->
         <activity-alias
-            android:name=".IconFlowPlay"
+            android:name=".IconNeuroTubePlay"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_flowtube_play"
-            android:roundIcon="@mipmap/ic_launcher_flowtube_play_round"
+            android:icon="@mipmap/ic_launcher_neurotube_play"
+            android:roundIcon="@mipmap/ic_launcher_neurotube_play_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

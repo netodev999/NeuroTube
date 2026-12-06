@@ -37,8 +37,8 @@ import com.neurotube.app.R
 import com.neurotube.app.innertube.YouTube.SearchFilter
 import com.neurotube.app.innertube.pages.SearchSummary
 import com.neurotube.app.innertube.pages.SearchSummaryKind
-import com.neurotube.app.ui.components.shared.FlowFilterChip
-import com.neurotube.app.ui.components.shared.FlowSearchField
+import com.neurotube.app.ui.components.shared.NeuroTubeFilterChip
+import com.neurotube.app.ui.components.shared.NeuroTubeSearchField
 import com.neurotube.app.ui.theme.Dimensions
 
 /**
@@ -71,7 +71,7 @@ fun MusicSearchBar(
                 )
             }
 
-            FlowSearchField(
+            NeuroTubeSearchField(
                 query = query,
                 onQueryChange = onQueryChange,
                 placeholder = stringResource(R.string.search_music_placeholder),
@@ -114,7 +114,7 @@ fun SearchFilterChips(
     ) {
         items(filters, key = { it.first }) { (label, filter) ->
             val selected = activeFilter == filter
-            FlowFilterChip(
+            NeuroTubeFilterChip(
                 label = label,
                 selected = selected,
                 onClick = { onFilterClick(if (selected) null else filter) },

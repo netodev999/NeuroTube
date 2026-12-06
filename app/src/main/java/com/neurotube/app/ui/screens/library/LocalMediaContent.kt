@@ -42,9 +42,9 @@ import com.neurotube.app.data.localmedia.LocalMediaItem
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
 import com.neurotube.app.ui.components.library.LibrarySelection
 import com.neurotube.app.ui.components.library.libraryGridLayoutFor
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowPullToRefreshBox
-import com.neurotube.app.ui.components.shared.FlowSegmentedGap
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubePullToRefreshBox
+import com.neurotube.app.ui.components.shared.NeuroTubeSegmentedGap
 import com.neurotube.app.ui.components.shared.MediaKind
 import com.neurotube.app.ui.components.shared.MediaThumbnailDefaults
 import com.neurotube.app.ui.components.shared.animateMediaGridItem
@@ -81,7 +81,7 @@ internal fun LocalMediaContent(
 ) {
     val isVideos = state.selection.kind == MediaKind.Videos
     val filters = state.selection.filters
-    FlowPullToRefreshBox(
+    NeuroTubePullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
         state = rememberPullToRefreshState(),
@@ -114,7 +114,7 @@ internal fun LocalMediaContent(
                                     if (index <
                                         state.folders.lastIndex
                                     ) {
-                                        FlowSegmentedGap
+                                        NeuroTubeSegmentedGap
                                     } else {
                                         0.dp
                                     },
@@ -134,7 +134,7 @@ internal fun LocalMediaContent(
                         fullWidth("summary") { PlayAllRow(state.items, isVideos, rowInset(columns, showFolders), actions) }
                     } else if (state.totalCount == 0) {
                         fullWidth("empty") {
-                            FlowEmptyState(
+                            NeuroTubeEmptyState(
                                 title =
                                     stringResource(
                                         R.string.local_media_empty_title,
@@ -147,7 +147,7 @@ internal fun LocalMediaContent(
                         }
                     } else {
                         fullWidth("no_results") {
-                            FlowEmptyState(
+                            NeuroTubeEmptyState(
                                 title =
                                     stringResource(
                                         R.string.local_media_empty_title,

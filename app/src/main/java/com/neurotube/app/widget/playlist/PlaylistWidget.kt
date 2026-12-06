@@ -23,7 +23,7 @@ import com.neurotube.app.widget.core.image.WidgetImageLoader
 import com.neurotube.app.widget.core.image.WidgetImageSpec
 import com.neurotube.app.widget.core.image.preloadWidgetImages
 import com.neurotube.app.widget.core.image.rememberWidgetImages
-import com.neurotube.app.widget.core.theme.FlowGlanceTheme
+import com.neurotube.app.widget.core.theme.NeuroTubeGlanceTheme
 import com.neurotube.app.widget.core.theme.bakedCornerRadiusPx
 import com.neurotube.app.widget.core.theme.dpToPx
 import com.neurotube.app.widget.core.theme.widgetColorsFlow
@@ -73,7 +73,7 @@ class PlaylistWidget : GlanceAppWidget() {
             val specs = remember(content) { rowImageSpecs(context, content?.items.orEmpty(), drawsList, cornerPx) }
             val images by rememberWidgetImages(context, specs, initialImages)
             val colors by colorsFlow.collectAsState(initialColors)
-            FlowGlanceTheme(colors) {
+            NeuroTubeGlanceTheme(colors) {
                 PlaylistContent(content, cover, images, choose, refreshing)
             }
         }
@@ -95,7 +95,7 @@ class PlaylistWidget : GlanceAppWidget() {
                 source.content(id).first()
             }
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { PlaylistContent(sample, cover = null, images = emptyMap(), choose = null) } }
+        provideContent { NeuroTubeGlanceTheme(colors) { PlaylistContent(sample, cover = null, images = emptyMap(), choose = null) } }
     }
 
     private fun rowImageSpecs(

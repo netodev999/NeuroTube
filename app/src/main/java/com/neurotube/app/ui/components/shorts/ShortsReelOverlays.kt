@@ -37,7 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.data.local.ThumbnailQuality
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.components.shared.LocalThumbnailQuality
 import com.neurotube.app.ui.components.shared.VideoThumbnailImage
 import com.neurotube.app.ui.theme.PlayerScrim
@@ -187,7 +187,7 @@ internal fun ShortsBufferingIndicator(
         exit = fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec()),
         modifier = modifier,
     ) {
-        FlowLoadingIndicator(modifier = Modifier.size(ShortsOverlayDefaults.BufferingIndicatorSize))
+        NeuroTubeLoadingIndicator(modifier = Modifier.size(ShortsOverlayDefaults.BufferingIndicatorSize))
     }
 }
 

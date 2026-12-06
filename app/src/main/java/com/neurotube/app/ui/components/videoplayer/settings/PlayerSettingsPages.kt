@@ -20,9 +20,9 @@ import com.neurotube.app.player.QualityOption
 import com.neurotube.app.player.SubtitleOption
 import com.neurotube.app.player.state.SubtitleOrigin
 import com.neurotube.app.player.stream.VideoCodecUtils
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowRowGroup
-import com.neurotube.app.ui.components.shared.FlowSelectionRow
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeRowGroup
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionRow
 import com.neurotube.app.ui.components.shared.MediaAudioTrackRow
 import com.neurotube.app.ui.components.shared.MediaPlaybackSpeedPicker
 import com.neurotube.app.ui.components.shared.MediaQualitySelectorContent
@@ -106,7 +106,7 @@ internal fun PlayerSettingsAudioPage(
     currentAudioTrack: Int,
     onTrackSelected: (Int) -> Unit,
 ) {
-    FlowRowGroup {
+    NeuroTubeRowGroup {
         availableAudioTracks.forEachIndexed { index, track ->
             MediaAudioTrackRow(
                 label = audioTrackDisplayLabel(track, index),
@@ -132,15 +132,15 @@ internal fun PlayerSettingsSubtitlesPage(
     onSubtitleOffsetChange: ((Long) -> Unit)? = null,
 ) {
     val rowCount = availableSubtitles.size + 1
-    FlowRowGroup {
-        FlowSelectionRow(
+    NeuroTubeRowGroup {
+        NeuroTubeSelectionRow(
             title = stringResource(R.string.off),
             selected = !subtitlesEnabled,
             shape = flowRowGroupShape(0, rowCount),
             onClick = onDisableSubtitles,
         )
         availableSubtitles.forEachIndexed { index, subtitle ->
-            FlowSelectionRow(
+            NeuroTubeSelectionRow(
                 title = subtitleRowTitle(subtitle, index),
                 supportingText =
                     when (subtitle.origin) {
@@ -169,16 +169,16 @@ internal fun PlayerSettingsSubtitlesPage(
     }
     Spacer(modifier = Modifier.height(SubtitleStyleRowSpacing))
     val navRows = if (onAddSubtitleFile != null) 2 else 1
-    FlowRowGroup {
+    NeuroTubeRowGroup {
         if (onAddSubtitleFile != null) {
-            FlowNavRow(
+            NeuroTubeNavRow(
                 title = stringResource(R.string.subtitle_add_file),
                 leadingIcon = Icons.Filled.FileOpen,
                 shape = flowRowGroupShape(0, navRows),
                 onClick = onAddSubtitleFile,
             )
         }
-        FlowNavRow(
+        NeuroTubeNavRow(
             title = stringResource(R.string.subtitle_style),
             leadingIcon = Icons.Filled.Tune,
             shape = flowRowGroupShape(navRows - 1, navRows),

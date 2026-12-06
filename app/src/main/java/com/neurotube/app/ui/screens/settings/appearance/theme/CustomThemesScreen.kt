@@ -45,7 +45,7 @@ import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.SettingsTarget
 import com.neurotube.app.ui.components.settings.nav
 import com.neurotube.app.ui.components.settings.notice
-import com.neurotube.app.ui.components.shared.FlowEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
 import com.neurotube.app.ui.screens.settings.index.CustomThemeIndex
 import com.neurotube.app.ui.theme.CustomTheme
 import com.neurotube.app.ui.theme.ThemeCatalog
@@ -141,7 +141,7 @@ internal fun CustomThemesScreen(
         if (themes != null && list.isEmpty()) {
             item("custom_themes.empty") {
                 Box(Modifier.fillMaxWidth().height(EmptyStateHeight)) {
-                    FlowEmptyState(
+                    NeuroTubeEmptyState(
                         title = stringResource(R.string.settings_custom_theme_empty),
                         subtitle = stringResource(R.string.settings_custom_theme_empty_body),
                         icon = Icons.Outlined.Palette,

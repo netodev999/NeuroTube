@@ -34,7 +34,7 @@ import com.neurotube.app.data.music.model.MusicPlaylist
 import com.neurotube.app.data.music.model.MusicTrack
 import com.neurotube.app.data.recommendation.music.MusicArtistInsights
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.music.common.rememberMusicCollectionColorScheme
 import com.neurotube.app.ui.components.music.detail.ArtistBio
 import com.neurotube.app.ui.components.music.detail.ArtistHero
@@ -48,8 +48,8 @@ import com.neurotube.app.ui.components.music.section.MusicCollectionShelf
 import com.neurotube.app.ui.components.music.section.MusicShelf
 import com.neurotube.app.ui.components.music.sheet.LocalMusicMenus
 import com.neurotube.app.ui.components.music.sheet.toCollectionActionItem
-import com.neurotube.app.ui.components.shared.FlowErrorState
-import com.neurotube.app.ui.components.shared.FlowSegmentedGap
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeSegmentedGap
 import com.neurotube.app.ui.components.shared.flowSegmentShape
 import com.neurotube.app.ui.theme.Dimensions
 import com.neurotube.app.utils.formatViewCount
@@ -69,9 +69,9 @@ fun ArtistPageError(
         modifier = modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { FlowTopBar(title = "", onBack = onBackClick) },
+        topBar = { NeuroTubeTopBar(title = "", onBack = onBackClick) },
     ) { padding ->
-        FlowErrorState(
+        NeuroTubeErrorState(
             error = stringResource(R.string.error_failed_to_load_artist),
             onRetry = onRetry,
             modifier = Modifier.padding(padding),
@@ -308,7 +308,7 @@ private fun LazyListScope.segmentedTracks(
             modifier =
                 Modifier
                     .padding(horizontal = Dimensions.ContentPaddingHorizontal)
-                    .padding(bottom = FlowSegmentedGap),
+                    .padding(bottom = NeuroTubeSegmentedGap),
         )
     }
 }

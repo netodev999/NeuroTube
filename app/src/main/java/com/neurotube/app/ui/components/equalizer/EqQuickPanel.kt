@@ -31,10 +31,10 @@ import com.neurotube.app.data.audio.eq.BuiltInEqPresets
 import com.neurotube.app.data.audio.eq.EqLimits
 import com.neurotube.app.data.audio.eq.EqState
 import com.neurotube.app.data.audio.eq.isEdited
-import com.neurotube.app.ui.components.shared.FlowFilterChip
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowRowGroup
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeFilterChip
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeRowGroup
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
 import com.neurotube.app.ui.components.shared.flowRowGroupShape
 import com.neurotube.app.ui.screens.equalizer.EqualizerViewModel
 import kotlinx.coroutines.flow.StateFlow
@@ -56,8 +56,8 @@ internal fun EqQuickPanel(
     viewModel: EqualizerViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    FlowRowGroup(modifier = modifier) {
-        FlowSwitchRow(
+    NeuroTubeRowGroup(modifier = modifier) {
+        NeuroTubeSwitchRow(
             title = stringResource(R.string.equalizer),
             supportingText = presetSummary(state),
             checked = state.enabled,
@@ -80,14 +80,14 @@ internal fun EqQuickPanel(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(state.userPresets, key = { it.id }) { preset ->
-                    FlowFilterChip(
+                    NeuroTubeFilterChip(
                         label = preset.name,
                         selected = state.active.presetId == preset.id,
                         onClick = { viewModel.selectPreset(preset.id) },
                     )
                 }
                 items(BuiltInEqPresets.all, key = { it.id }) { preset ->
-                    FlowFilterChip(
+                    NeuroTubeFilterChip(
                         label = stringResource(preset.nameRes),
                         selected = state.active.presetId == preset.id,
                         onClick = { viewModel.selectPreset(preset.id) },
@@ -98,7 +98,7 @@ internal fun EqQuickPanel(
         PanelRow(shape = flowRowGroupShape(3, ROWS)) {
             EqBassBoostSlider(value = state.bassBoost, onValueChange = viewModel::setBassBoost, modifier = Modifier.padding(RowPadding))
         }
-        FlowNavRow(
+        NeuroTubeNavRow(
             title = stringResource(R.string.eq_edit),
             onClick = onEdit,
             leadingIcon = Icons.Rounded.Tune,
@@ -155,7 +155,7 @@ internal fun presetSummary(state: EqState): String {
     }
 }
 
-/** A free-form row inside a [FlowRowGroup], on the same container and shape as the kit's rows. */
+/** A free-form row inside a [NeuroTubeRowGroup], on the same container and shape as the kit's rows. */
 @Composable
 internal fun PanelRow(
     shape: Shape,

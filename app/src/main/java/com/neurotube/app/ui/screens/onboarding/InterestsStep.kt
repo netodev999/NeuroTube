@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.data.recommendation.NeuroTopicCatalog
 import com.neurotube.app.data.recommendation.TopicCategory
-import com.neurotube.app.ui.components.shared.FlowPillChip
-import com.neurotube.app.ui.components.shared.FlowPillSection
+import com.neurotube.app.ui.components.shared.NeuroTubePillChip
+import com.neurotube.app.ui.components.shared.NeuroTubePillSection
 import com.neurotube.app.ui.components.topicCategoryIcon
 import com.neurotube.app.ui.components.topicCategoryNameRes
 import kotlinx.coroutines.delay
@@ -85,13 +85,13 @@ private fun InterestCategorySection(
     selectedTopics: Set<String>,
     onTopicToggle: (String) -> Unit,
 ) {
-    FlowPillSection(
+    NeuroTubePillSection(
         title = stringResource(topicCategoryNameRes(category.name)),
         icon = topicCategoryIcon(category.icon),
         selectedCount = category.topics.count(selectedTopics::contains),
     ) {
         category.topics.forEach { topic ->
-            FlowPillChip(
+            NeuroTubePillChip(
                 label = topic,
                 selected = selectedTopics.contains(topic),
                 onClick = { onTopicToggle(topic) },

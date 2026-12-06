@@ -50,7 +50,7 @@ import com.neurotube.app.ui.components.music.item.MusicCollectionCard
 import com.neurotube.app.ui.components.music.item.MusicItemDensity
 import com.neurotube.app.ui.components.music.item.MusicTrackItem
 import com.neurotube.app.ui.components.shared.ChartRankBadge
-import com.neurotube.app.ui.components.shared.FlowFilterChip
+import com.neurotube.app.ui.components.shared.NeuroTubeFilterChip
 import com.neurotube.app.ui.components.shared.flowArtistShape
 import com.neurotube.app.ui.components.shared.flowGridCellWidth
 import com.neurotube.app.ui.components.shared.flowGridColumns
@@ -417,7 +417,7 @@ fun MusicHomeChipRow(
     ) {
         items(items = chips.distinctBy { it.title }, key = { it.title }) { chip ->
             val isSelected = selectedChipTitle == chip.title
-            FlowFilterChip(
+            NeuroTubeFilterChip(
                 label = chip.title,
                 selected = isSelected,
                 onClick = { onChipToggle(if (isSelected) null else chip) },

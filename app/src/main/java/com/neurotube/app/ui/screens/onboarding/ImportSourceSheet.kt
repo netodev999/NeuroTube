@@ -14,9 +14,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.data.backup.ImportKind
 import com.neurotube.app.data.backup.ImportSource
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowRowGroup
-import com.neurotube.app.ui.components.shared.FlowSheetHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeRowGroup
+import com.neurotube.app.ui.components.shared.NeuroTubeSheetHeader
 import com.neurotube.app.ui.components.shared.flowRowGroupShape
 import com.neurotube.app.ui.components.shared.rememberFlowSheetState
 
@@ -35,14 +35,14 @@ internal fun ImportSourceSheet(
         sheetState = rememberFlowSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(
+        NeuroTubeSheetHeader(
             title = stringResource(source.titleRes),
             onClose = onDismiss,
             showDragHandle = false,
         )
-        FlowRowGroup(Modifier.verticalScroll(rememberScrollState()).padding(bottom = SheetBottomPadding)) {
+        NeuroTubeRowGroup(Modifier.verticalScroll(rememberScrollState()).padding(bottom = SheetBottomPadding)) {
             source.kinds.forEachIndexed { index, kind ->
-                FlowNavRow(
+                NeuroTubeNavRow(
                     title = stringResource(kind.titleRes),
                     supportingText = stringResource(kind.descriptionRes),
                     leadingIcon = Icons.Outlined.FileOpen,

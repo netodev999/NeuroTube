@@ -105,7 +105,7 @@
     <string name="pinned_by_creator">Закріплено автором</string>
     <string name="new_update_available">Нове оновлення доступне</string>
     <string name="release_notes">ПРИМІТКИ ДО ВИПУСКУ</string>
-    <string name="update_flow">Оновити NeuroTube</string>
+    <string name="update_neurotube">Оновити NeuroTube</string>
     <string name="maybe_later">Можливо пізніше</string>
     <string name="nav_music">Музика</string>
     <string name="nav_library">Бібліотека</string>
@@ -196,7 +196,7 @@
     <string name="time_today">Сьогодні</string>
     <string name="time_yesterday">Вчора</string>
     <string name="time_earlier">Раніше</string>
-    <string name="icon_name_flow_red">Червоний NeuroTube</string>
+    <string name="icon_name_neurotube_red">Червоний NeuroTube</string>
     <string name="icon_name_amoled">Темний AMOLED</string>
     <string name="icon_name_monochrome">Монохром</string>
     <string name="icon_name_ghost">Привид</string>
@@ -213,7 +213,7 @@
     <string name="dismiss">Відхилити</string>
     <string name="peace_and_quiet">Мир і тиша</string>
     <string name="settings_title">Налаштування</string>
-    <string name="settings_flow_engine_header">Рушій NeuroTube</string>
+    <string name="settings_neurotube_engine_header">Рушій NeuroTube</string>
     <string name="settings_active_learning">АКТИВНЕ НАВЧАННЯ</string>
     <string name="settings_reset_everything">Скинути все</string>
     <string name="settings_view_analytics">Переглянути аналітику</string>
@@ -361,8 +361,8 @@
     <string name="settings_item_export_data_subtitle">Резервне копіювання даних</string>
     <string name="settings_item_import_data">Імпорт даних</string>
     <string name="settings_item_import_data_subtitle">Відновити з резервної копії або імпортувати з інших застосунків</string>
-    <string name="settings_item_about_flow">Про NeuroTube</string>
-    <string name="settings_item_about_flow_subtitle">Версія, ліцензія, автори</string>
+    <string name="settings_item_about_neurotube">Про NeuroTube</string>
+    <string name="settings_item_about_neurotube_subtitle">Версія, ліцензія, автори</string>
     <string name="settings_region_dialog_title">Вибрати регіон</string>
     <string name="settings_export_success">Дані успішно експортовано</string>
     <string name="export_newpipe_subs_failed">Не вдалося експортувати підписки NewPipe</string>
@@ -856,12 +856,12 @@
     <string name="period_six_months">6 місяців</string>
     <string name="period_one_year">1 рік</string>
     <string name="import_data_title">Імпортувати дані</string>
-    <string name="import_flow_backup_success">Резервна копію NeuroTube успішно імпортована</string>
-    <string name="import_flow_backup_failed_template">Не вдалось імпортувтаи резервну копію NeuroTube: %1$s</string>
+    <string name="import_neurotube_backup_success">Резервна копію NeuroTube успішно імпортована</string>
+    <string name="import_neurotube_backup_failed_template">Не вдалось імпортувтаи резервну копію NeuroTube: %1$s</string>
     <string name="import_newpipe_failed_template">Не вдалось імпортувати резервну копію NewPipe: %1$s</string>
     <string name="import_youtube_failed_template">Не вдалось імпортувати резервну копію YouTube: %1$s</string>
-    <string name="import_flow_backup_item_title">Імпортувати резервну копію NeuroTube</string>
-    <string name="import_flow_backup_desc">Відновіть історію, налаштування та підписки з файлу резервної копії NeuroTube.</string>
+    <string name="import_neurotube_backup_item_title">Імпортувати резервну копію NeuroTube</string>
+    <string name="import_neurotube_backup_desc">Відновіть історію, налаштування та підписки з файлу резервної копії NeuroTube.</string>
     <string name="import_from_newpipe">Імпорт з NewPipe</string>
     <string name="import_from_newpipe_desc">Імпортувати підписки з файлу експорту NewPipe (JSON).</string>
     <string name="import_from_libretube">Імпорт з LibreTube</string>
@@ -939,7 +939,7 @@
     <string name="newpipe_extractor_subtitle">Основна бібліотека витягування</string>
     <string name="about_license">Ліцензія</string>
     <string name="about_changelog">Список змін</string>
-    <string name="whats_new_in_flow">Що нового у NeuroTube</string>
+    <string name="whats_new_in_neurotube">Що нового у NeuroTube</string>
     <string name="about_device_info">Інформація про пристрій</string>
     <string name="gnu_license_full_title">GNU General Public License</string>
     <string name="loading_ellipsis">Завантаження...</string>
@@ -978,7 +978,7 @@
     <string name="playlist_empty_desc">Додавайте відео прямо з програвача,\nщоб створити свій список відтворення</string>
     <string name="delete_playlist_dialog_title">Видалити список відтворення?</string>
     <string name="delete_playlist_dialog_text">Це назавжди видалить «%1$s» і всі його відео.</string>
-    <string name="welcome_to_flow">Вітаємо у NeuroTube</string>
+    <string name="welcome_to_neurotube">Вітаємо у NeuroTube</string>
     <string name="onboarding_subtitle">Розкажіть нам, що вас цікавить</string>
     <string name="onboarding_instructions">Оберіть принаймні 3 теми, щоб персоналізувати досвід</string>
     <string name="btn_skip_for_now">Пропустити</string>
@@ -995,7 +995,7 @@
     <string name="category_creative">Творчість</string>
     <string name="category_science_nature">Наука і природа</string>
     <string name="category_news_current_events">Новини та події</string>
-    <string name="flow_control_center">Центр керування NeuroTube</string>
+    <string name="neurotube_control_center">Центр керування NeuroTube</string>
     <string name="action_refresh">Оновити</string>
     <string name="loading_neural_matrix">Завантаження нейронної матриці...</string>
     <string name="neural_interest_map_subtitle">Ваша нейронна карта інтересів</string>
@@ -1019,7 +1019,7 @@
     <string name="stats_topics">Теми</string>
     <string name="empty_bubble_cloud_message">Перегляньте кілька відео, щоб сформувати ваш профіль інтересів!</string>
     <string name="export_profile_data">Експортувати дані профілю</string>
-    <string name="flow_neural_profile_export_subject">Експорт нейронного профілю NeuroTube</string>
+    <string name="neurotube_neural_profile_export_subject">Експорт нейронного профілю NeuroTube</string>
     <string name="screen_title_music_library">Музична бібліотека</string>
     <string name="header_your_collection">Ваша колекція</string>
     <string name="subtitle_liked_music">Вподобані пісні</string>
@@ -1182,7 +1182,7 @@
     <string name="check_for_updates">Перевірити оновлення</string>
     <string name="check_for_updates_subtitle">Натисніть для перевірки оновлень</string>
     <string name="checking_for_updates">Перевірка оновлень…</string>
-    <string name="flow_is_up_to_date">NeuroTube оновлено!</string>
+    <string name="neurotube_is_up_to_date">NeuroTube оновлено!</string>
     <string name="update_check_failed">Не вдалося перевірити оновлення. Перевірте з’єднання.</string>
     <string name="export_engine_data">Експортувати профіль рушія</string>
     <string name="export_engine_data_subtitle">Резервна копія особистості та даних навчання ШІ</string>
@@ -1232,7 +1232,7 @@
     <string name="appearance_system_defaults_subtitle">Виберіть тему, яка використовуватиметься під час перемикання пристрою між світлим і темним режимами.</string>
     <string name="appearance_system_light_theme">Світла тема</string>
     <string name="appearance_system_dark_theme">Темна тема</string>
-    <string name="icon_name_flow_light">Світлий NeuroTube</string>
+    <string name="icon_name_neurotube_light">Світлий NeuroTube</string>
     <string name="icon_name_material_sky">Material Sky</string>
     <string name="icon_name_material_mint">Material Mint</string>
     <string name="player_adaptive_size_subtitle">Збільшити відеопрогравач для вертикальних відео. Якщо вимкнути цей параметр, формат залишиться 16:9.</string>
@@ -1616,7 +1616,7 @@
     <string name="content_settings_share_without_text_subtitle">Поділіться лише посиланням на відео, без повідомлення «Подивись це відео»</string>
     <string name="deep_focus_save_history_title">Зберегти в історію переглядів</string>
     <string name="deep_focus_save_history_subtitle">Зберігати історію переглядів без рекомендацій на основі навчання</string>
-    <string name="icon_name_flow_play">NeuroTube Play</string>
+    <string name="icon_name_neurotube_play">NeuroTube Play</string>
     <string name="player_appearance_controls_while_loading_title">Керування під час завантаження</string>
     <string name="player_appearance_controls_while_loading_subtitle">Показувати елементи керування до завершення завантаження відео</string>
     <string name="player_settings_autoplay_countdown_title">Затримка автовідтворення</string>
@@ -1645,7 +1645,7 @@
     <string name="no_match_found">Збігів не знайдено</string>
     <string name="recognition_error">Не вдалося розпізнати</string>
     <string name="try_again">Спробувати ще раз</string>
-    <string name="search_in_flow">Знайти у NeuroTube</string>
+    <string name="search_in_neurotube">Знайти у NeuroTube</string>
     <string name="recognition_search_history">Пошук розпізнаних пісень</string>
     <string name="recognition_history_empty">Розпізнані пісні з’являться тут</string>
     <string name="recognition_clear_history">Очистити історію?</string>
@@ -1718,7 +1718,7 @@
     <string name="sync_error_peer_also_receive">Інший пристрій також налаштовано на отримання. Переведіть його в режим надсилання та спробуйте знову.</string>
     <string name="sync_error_qr_expired">Термін дії цього коду минув. Попросіть інший пристрій створити новий код. Якщо термін дії кодів постійно закінчується майже одразу, перевірте, чи правильно встановлено дату й час на обох пристроях.</string>
     <string name="sync_error_qr_wrong_version">Версія програми на іншому пристрої несумісна.</string>
-    <string name="sync_error_qr_not_flow">Це не схоже на коректні дані з’єднання NeuroTube.</string>
+    <string name="sync_error_qr_not_neurotube">Це не схоже на коректні дані з’єднання NeuroTube.</string>
     <string name="sync_error_qr_bad_address">У даних з\'єднання відсутня дійсна мережева адреса.</string>
     <string name="player_settings_overlay_comments">Кнопка коментарів</string>
     <string name="player_settings_overlay_comments_subtitle">Відкривати коментарі на бічній панелі на весь екран</string>
@@ -1937,7 +1937,7 @@
     <string name="discord_presence_privacy_body">NeuroTube показує назву, автора, обкладинку та прогрес того, що ви відтворюєте. По стандарту вимкнено. Ваш токен Discord зашифровано й ніколи не записується в журнали.</string>
     <string name="discord_presence_risk_dialog_title">Приймати ризик для облікового запису Discord?</string>
     <string name="discord_presence_risk_accept">Я розумію, під\'єднати</string>
-    <string name="discord_error_open_flow">Відкрийте NeuroTube перед з\'єднанням з Discord.</string>
+    <string name="discord_error_open_neurotube">Відкрийте NeuroTube перед з\'єднанням з Discord.</string>
     <string name="interface_mode_tv">ТВ</string>
     <string name="discord_account_fallback">Користувач Discord</string>
     <string name="settings_item_interface_mode">Режим інтерфейсу</string>
@@ -1963,7 +1963,7 @@
     <string name="ui_queued_for_download">В черзі завантажень</string>
     <string name="ui_downloading">Завантаження</string>
     <string name="ui_in_library">В бібліотеці</string>
-    <string name="ui_flowtube_logo">Логотип NeuroTube</string>
+    <string name="ui_neurotube_logo">Логотип NeuroTube</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="discord_error_enable_before_connect">Увімкніть Розширену активність у Discord перед прив’язуванням облікового запису.</string>
     <string name="discord_error_unavailable">Розширена активність у Discord недоступна у цій збірці.</string>
@@ -2017,7 +2017,7 @@
     <string name="tv_music_no_lyrics">Текст не знацдео</string>
     <string name="tv_music_radio">Радіо</string>
     <string name="tv_settings_appearance">Вигляд</string>
-    <string name="tv_settings_flow_engine">NeuroTube Engine</string>
+    <string name="tv_settings_neurotube_engine">NeuroTube Engine</string>
     <string name="tv_settings_sync">Синхронізувати пристрої</string>
     <string name="tv_guide_navigation_title">Навігація</string>
     <string name="tv_guide_playback_title">Відтворення</string>
@@ -2954,7 +2954,7 @@
     <string name="theme_desc_caffeine">Кавові відтінки, збалансовані вершками та еспресо.</string>
     <string name="theme_desc_claude">Теплі глиняні акценти на поверхнях, що нагадують папір.</string>
     <string name="onboarding_channels_results_header">Канали</string>
-    <string name="onboarding_import_source_flow">Резервна копія NeuroTube</string>
+    <string name="onboarding_import_source_neurotube">Резервна копія NeuroTube</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Тут усе необов’язкове. У налаштуваннях такий самий список імпортів.</string>
     <string name="onboarding_import_done">Імпортовано</string>
@@ -3543,7 +3543,7 @@
     <string name="settings_backup_tab_auto">Автоматично</string>
     <string name="settings_backup_full">Повна резервна копія</string>
     <string name="settings_backup_individual">Індивідуальні експорти</string>
-    <string name="settings_backup_restore_flow">Відновити з NeuroTube</string>
+    <string name="settings_backup_restore_neurotube">Відновити з NeuroTube</string>
     <string name="settings_backup_source_youtube">YouTube і Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

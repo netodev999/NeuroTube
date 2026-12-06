@@ -38,7 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.R
 import com.neurotube.app.data.backup.BackupOperation
 import com.neurotube.app.data.backup.ImportKind
-import com.neurotube.app.ui.components.shared.FlowMaxContentWidth
+import com.neurotube.app.ui.components.shared.NeuroTubeMaxContentWidth
 import com.neurotube.app.ui.screens.settings.account.YouTubeSignInState
 import com.neurotube.app.ui.utils.LocalWindowSizeClass
 import com.neurotube.app.ui.utils.isExpandedWidth
@@ -130,7 +130,7 @@ fun OnboardingScreen(
                 val besideList = LocalWindowSizeClass.current.isExpandedWidth && state.step.showsProgress
                 Box(Modifier.fillMaxWidth(), contentAlignment = if (besideList) Alignment.CenterEnd else Alignment.Center) {
                     OnboardingBottomBar(
-                        modifier = Modifier.widthIn(max = FlowMaxContentWidth),
+                        modifier = Modifier.widthIn(max = NeuroTubeMaxContentWidth),
                         state = state,
                         onBack = { viewModel.back() },
                         onNext = {

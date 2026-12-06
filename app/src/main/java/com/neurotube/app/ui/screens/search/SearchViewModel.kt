@@ -16,7 +16,7 @@ import com.neurotube.app.data.local.SearchHistoryRepository
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.paging.SearchPagingSource
 import com.neurotube.app.data.paging.SearchResultItem
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.search.SearchSuggestionsRepository
 import com.neurotube.app.data.shorts.ShortsContentFilter
 import com.neurotube.app.data.shorts.queue.ShortsQueueHandoff
@@ -53,7 +53,7 @@ class SearchViewModel
         private val shortsQueueHandoff: ShortsQueueHandoff,
         private val searchHistory: SearchHistoryRepository,
         private val videoStats: VideoStatsRecorder,
-        private val neuroEngine: FlowNeuroEngine,
+        private val neuroEngine: NeuroEngine,
     ) : ViewModel() {
         // Signal each distinct submitted query once — typing and filter churn stay silent.
         private var lastSignaledQuery: String? = null
@@ -114,7 +114,7 @@ class SearchViewModel
             if (normalized != lastSignaledQuery) {
                 lastSignaledQuery = normalized
                 viewModelScope.launch {
-                    runCatching { FlowNeuroEngine.onSearchQuery(context, query) }
+                    runCatching { NeuroEngine.onSearchQuery(context, query) }
                     videoStats.onSearch(query.takeIf { searchHistory.isSearchHistoryEnabled() })
                 }
             }

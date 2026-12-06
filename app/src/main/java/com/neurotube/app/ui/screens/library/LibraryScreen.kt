@@ -34,11 +34,11 @@ import com.neurotube.app.data.stats.RecapPeriod
 import com.neurotube.app.data.video.DownloadedVideo
 import com.neurotube.app.ui.OnTabReselected
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.navigation.FlowTab
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.navigation.NeuroTubeTab
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.library.LibraryNavigationRow
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowMaxContentWidth
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeMaxContentWidth
 import com.neurotube.app.ui.components.shared.MediaKind
 import com.neurotube.app.ui.components.stats.RecapEntryCard
 import java.time.format.TextStyle
@@ -77,11 +77,11 @@ fun LibraryScreen(
     val notesCount by viewModel.notesCount.collectAsStateWithLifecycle()
     val locale = LocalConfiguration.current.locales[0]
     val listState = rememberLazyListState()
-    OnTabReselected(FlowTab.Library.route) { listState.animateScrollToItem(0) }
+    OnTabReselected(NeuroTubeTab.Library.route) { listState.animateScrollToItem(0) }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
-        topBar = { FlowTopBar(title = stringResource(R.string.library)) },
+        topBar = { NeuroTubeTopBar(title = stringResource(R.string.library)) },
     ) { padding ->
         LazyColumn(
             state = listState,
@@ -117,7 +117,7 @@ fun LibraryScreen(
             }
             if (shelfPreviewsEnabled && isLibraryEmpty) {
                 item(key = "library-empty", contentType = "empty") {
-                    FlowEmptyState(
+                    NeuroTubeEmptyState(
                         title = stringResource(R.string.library_empty_title),
                         subtitle = stringResource(R.string.library_empty_body),
                         icon = Icons.Outlined.VideoLibrary,
@@ -160,7 +160,7 @@ fun LibraryScreen(
             }
 
             item(key = "settings-data", contentType = "navigation-section") {
-                Column(modifier = Modifier.widthIn(max = FlowMaxContentWidth).padding(horizontal = 16.dp)) {
+                Column(modifier = Modifier.widthIn(max = NeuroTubeMaxContentWidth).padding(horizontal = 16.dp)) {
                     LibrarySectionHeader(stringResource(R.string.library_settings_data_header))
                     // An empty library has no shelves, but downloads from an earlier install can still be found.
                     if (shelfPreviewsEnabled && isLibraryEmpty) {

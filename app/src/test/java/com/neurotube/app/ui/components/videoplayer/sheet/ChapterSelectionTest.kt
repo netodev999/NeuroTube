@@ -37,7 +37,7 @@ class ChapterSelectionTest {
     private fun setSheet(positionMs: Long) {
         rule.setContent {
             MaterialTheme {
-                FlowChaptersBottomSheet(
+                NeuroTubeChaptersBottomSheet(
                     chapters = chapters,
                     currentPosition = positionMs,
                     durationMs = 180_000L,

@@ -27,7 +27,7 @@ import com.neurotube.app.ui.components.settings.nav
 import com.neurotube.app.ui.components.settings.notice
 import com.neurotube.app.ui.components.settings.option
 import com.neurotube.app.ui.components.settings.toggleGroup
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.screens.settings.index.BackupIndex
 
 internal fun SettingsListScope.exportPage(onExport: (ExportKind) -> Unit) {
@@ -58,7 +58,7 @@ internal class AutoBackupState(
     val noFolderLabel: String,
     val lastRun: String?,
     val running: Boolean,
-    val frequencyOptions: List<FlowToggleOption<AutoBackupFrequency>>,
+    val frequencyOptions: List<NeuroTubeToggleOption<AutoBackupFrequency>>,
     val typeLabels: Map<AutoBackupType, String>,
 )
 

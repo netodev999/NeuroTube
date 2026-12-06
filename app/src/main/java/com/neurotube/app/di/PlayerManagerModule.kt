@@ -7,7 +7,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import com.neurotube.app.data.localmedia.LocalMediaIds
 import com.neurotube.app.data.localmedia.LocalSubtitles
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.video.OfflineSubtitleStore
 import com.neurotube.app.data.video.VideoDownloadManager
 import com.neurotube.app.player.EnhancedPlayerManager
@@ -38,7 +38,7 @@ object PlayerManagerModule {
     @Provides
     fun provideEnhancedPlayerManager(
         videoDownloadManager: VideoDownloadManager,
-        neuroEngine: Lazy<FlowNeuroEngine>,
+        neuroEngine: Lazy<NeuroEngine>,
         localSubtitles: Lazy<LocalSubtitles>,
         offlineSubtitleStore: Lazy<OfflineSubtitleStore>,
     ): EnhancedPlayerManager =

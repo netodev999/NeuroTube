@@ -12,7 +12,7 @@ import com.neurotube.app.data.model.Channel
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.music.YouTubeMusicService
 import com.neurotube.app.data.music.model.PlaylistDetails
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.innertube.YouTube
 import com.neurotube.app.innertube.models.ArtistItem
 import com.neurotube.app.innertube.models.SongItem
@@ -452,7 +452,7 @@ class AccountLibraryImport
                     .map { it.channelName }
                     .filter { it.isNotBlank() }
             if (channelNames.isNotEmpty()) {
-                runCatching { FlowNeuroEngine.bootstrapFromSubscriptions(context, channelNames) }
+                runCatching { NeuroEngine.bootstrapFromSubscriptions(context, channelNames) }
                     .onFailure { Log.w(TAG, "Seeding the engine from subscriptions failed", it) }
             }
 

@@ -19,7 +19,7 @@ import com.neurotube.app.data.localmedia.LocalMediaIds
 import com.neurotube.app.data.model.Comment
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.player.EnhancedPlayerManager
-import com.neurotube.app.ui.components.shared.FlowNoteEditorDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeNoteEditorDialog
 import com.neurotube.app.ui.components.shared.SaveVideoSheet
 import com.neurotube.app.ui.components.shared.rememberVideoShareAction
 import com.neurotube.app.ui.components.shared.shareMediaFiles
@@ -223,7 +223,7 @@ internal fun VideoInfoContent(
 
     if (showNoteEditor && videoNotesEnabled) {
         val insertPositionMs = remember { EnhancedPlayerManager.getInstance().getCurrentPosition().takeUnless { video.isLive } }
-        FlowNoteEditorDialog(
+        NeuroTubeNoteEditorDialog(
             initialText = videoNote.orEmpty(),
             title = stringResource(R.string.note_video_title),
             onSave = { text -> viewModel.saveVideoNote(video.id, text) },

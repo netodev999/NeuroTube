@@ -27,8 +27,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
-import com.neurotube.app.ui.components.shared.FlowActionButton
-import com.neurotube.app.ui.components.shared.FlowMaxContentWidth
+import com.neurotube.app.ui.components.shared.NeuroTubeActionButton
+import com.neurotube.app.ui.components.shared.NeuroTubeMaxContentWidth
 
 private val BarPadding = 20.dp
 private val BarSpacing = 12.dp
@@ -46,7 +46,7 @@ internal fun UpdateActionBar(
         contentAlignment = Alignment.Center,
     ) {
         Row(
-            modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth().padding(BarPadding),
+            modifier = Modifier.widthIn(max = NeuroTubeMaxContentWidth).fillMaxWidth().padding(BarPadding),
             horizontalArrangement = Arrangement.spacedBy(BarSpacing, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -54,7 +54,7 @@ internal fun UpdateActionBar(
                 Text(stringResource(if (stage is UpdateStage.Downloading) R.string.cancel else R.string.update_not_now))
             }
             val action = stage.action()
-            FlowActionButton(
+            NeuroTubeActionButton(
                 text = action.label(),
                 onClick = onPrimary,
                 enabled = action.enabled,

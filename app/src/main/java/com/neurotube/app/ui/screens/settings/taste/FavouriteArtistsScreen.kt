@@ -15,9 +15,9 @@ import com.neurotube.app.R
 import com.neurotube.app.data.recommendation.music.FavouriteArtist
 import com.neurotube.app.ui.components.settings.SettingsListScope
 import com.neurotube.app.ui.components.settings.SettingsPage
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowSearchField
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeSearchField
 import com.neurotube.app.ui.components.shared.MediaArtistToggleRow
 
 private val LoadingHeight = 160.dp
@@ -36,7 +36,7 @@ internal fun FavouriteArtistsScreen(
 
     SettingsPage(title = stringResource(R.string.favourite_artists_title), onBack = onBack, highlight = highlight) {
         item("artists.search") {
-            FlowSearchField(
+            NeuroTubeSearchField(
                 query = query,
                 onQueryChange = picker::onQueryChange,
                 placeholder = stringResource(R.string.favourite_artists_search),
@@ -50,12 +50,12 @@ internal fun FavouriteArtistsScreen(
         val candidates = state.candidates
         when {
             candidates == null -> {
-                item("artists.loading") { FlowLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
+                item("artists.loading") { NeuroTubeLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
             }
 
             candidates.isEmpty() && state.searching -> {
                 item("artists.none") {
-                    FlowEmptyState(title = stringResource(R.string.favourite_artists_none), icon = Icons.Outlined.PersonSearch)
+                    NeuroTubeEmptyState(title = stringResource(R.string.favourite_artists_none), icon = Icons.Outlined.PersonSearch)
                 }
             }
 

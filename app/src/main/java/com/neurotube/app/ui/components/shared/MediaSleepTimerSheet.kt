@@ -40,8 +40,8 @@ import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.data.local.PlayerPreferences
 import com.neurotube.app.player.SleepTimerManager
-import com.neurotube.app.ui.components.shared.FlowBottomSheet
-import com.neurotube.app.ui.components.shared.FlowSheetHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeBottomSheet
+import com.neurotube.app.ui.components.shared.NeuroTubeSheetHeader
 import com.neurotube.app.ui.components.shared.defaultSheetExpandedHeight
 import com.neurotube.app.ui.components.shared.rememberFlowBottomSheetState
 import kotlinx.coroutines.delay
@@ -170,7 +170,7 @@ fun MediaSleepTimerSheet(
     }
 
     if (asBottomSheet) {
-        FlowSleepTimerBottomSheet(
+        NeuroTubeSleepTimerBottomSheet(
             onDismiss = onDismiss,
             expandedHeight = expandedHeight,
             collapsedHeight = collapsedHeight,
@@ -203,7 +203,7 @@ fun MediaSleepTimerSheet(
 }
 
 @Composable
-private fun FlowSleepTimerBottomSheet(
+private fun NeuroTubeSleepTimerBottomSheet(
     onDismiss: () -> Unit,
     expandedHeight: Dp?,
     collapsedHeight: Dp,
@@ -213,7 +213,7 @@ private fun FlowSleepTimerBottomSheet(
     content: @Composable (Modifier) -> Unit,
 ) {
     val sheetState = rememberFlowBottomSheetState()
-    FlowBottomSheet(
+    NeuroTubeBottomSheet(
         onDismiss = onDismiss,
         modifier = modifier,
         state = sheetState,
@@ -225,7 +225,7 @@ private fun FlowSleepTimerBottomSheet(
         containerColor = MaterialTheme.colorScheme.surface,
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
-            FlowSheetHeader(
+            NeuroTubeSheetHeader(
                 inSidePane = !enableVerticalDismiss,
                 title = stringResource(R.string.sleep_timer),
                 onClose = { sheetState.dismiss() },

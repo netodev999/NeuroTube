@@ -58,11 +58,11 @@ import com.neurotube.app.R
 import com.neurotube.app.data.update.AppRelease
 import com.neurotube.app.data.update.AppVersions
 import com.neurotube.app.data.update.UpdateFailure
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowLogo
-import com.neurotube.app.ui.components.shared.FlowMaxContentWidth
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeLogo
+import com.neurotube.app.ui.components.shared.NeuroTubeMaxContentWidth
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -93,7 +93,7 @@ fun UpdateScreen(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = "",
                 onBack = onClose,
                 actions = {
@@ -128,16 +128,16 @@ fun UpdateScreen(
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             when {
                 state.loading -> {
-                    FlowLoadingIndicator()
+                    NeuroTubeLoadingIndicator()
                 }
 
                 release == null -> {
-                    FlowEmptyState(title = stringResource(R.string.flow_is_up_to_date), icon = Icons.Outlined.Verified)
+                    NeuroTubeEmptyState(title = stringResource(R.string.neurotube_is_up_to_date), icon = Icons.Outlined.Verified)
                 }
 
                 else -> {
                     LazyColumn(
-                        modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth(),
+                        modifier = Modifier.widthIn(max = NeuroTubeMaxContentWidth).fillMaxWidth(),
                         contentPadding = ContentPadding,
                     ) {
                         item(key = "header") { ReleaseHeader(release) }
@@ -160,7 +160,7 @@ private fun ReleaseHeader(release: AppRelease) {
             color = MaterialTheme.colorScheme.primaryContainer,
             modifier = Modifier.size(HeroSize),
         ) {
-            Box(contentAlignment = Alignment.Center) { FlowLogo(Modifier.width(HeroLogoWidth)) }
+            Box(contentAlignment = Alignment.Center) { NeuroTubeLogo(Modifier.width(HeroLogoWidth)) }
         }
         Text(
             text = stringResource(R.string.update_title, release.version),

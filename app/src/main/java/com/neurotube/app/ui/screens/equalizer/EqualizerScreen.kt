@@ -54,11 +54,11 @@ import com.neurotube.app.data.audio.eq.EqState
 import com.neurotube.app.ui.components.equalizer.EqBandEditor
 import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
 import com.neurotube.app.ui.components.layout.floatAboveBottomChrome
-import com.neurotube.app.ui.components.layout.topbar.FlowGlobalActionsMode
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBarMenuItem
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBarOverflow
-import com.neurotube.app.ui.components.shared.FlowModalSheetDefaults
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeGlobalActionsMode
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBarMenuItem
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBarOverflow
+import com.neurotube.app.ui.components.shared.NeuroTubeModalSheetDefaults
 import com.neurotube.app.ui.components.shared.rememberFlowPaneState
 import com.neurotube.app.ui.components.shared.rememberFlowSheetState
 import com.neurotube.app.utils.shareLink
@@ -117,41 +117,41 @@ fun EqualizerScreen(
         snackbarHost = { SnackbarHost(snackbar, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current)) },
         topBar = {
             if (showPresets) {
-                FlowTopBar(
+                NeuroTubeTopBar(
                     title = stringResource(R.string.eq_presets),
                     onBack = { showPresets = false },
-                    globalActions = FlowGlobalActionsMode.None,
+                    globalActions = NeuroTubeGlobalActionsMode.None,
                 )
             } else {
-                FlowTopBar(
+                NeuroTubeTopBar(
                     title = stringResource(R.string.equalizer),
                     onBack = onBack,
-                    globalActions = FlowGlobalActionsMode.None,
+                    globalActions = NeuroTubeGlobalActionsMode.None,
                     actions = {
                         IconButton(onClick = viewModel::undo, enabled = canUndo) {
                             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = undoLabel)
                         }
                         CompareButton(onBypass = viewModel::setBypass)
-                        FlowTopBarOverflow(
+                        NeuroTubeTopBarOverflow(
                             items =
                                 listOf(
-                                    FlowTopBarMenuItem(
+                                    NeuroTubeTopBarMenuItem(
                                         stringResource(R.string.eq_presets),
                                         { showPresets = true },
                                         icon = Icons.Outlined.LibraryMusic,
                                     ),
-                                    FlowTopBarMenuItem(
+                                    NeuroTubeTopBarMenuItem(
                                         stringResource(R.string.eq_import_file),
                                         { openFile.launch(IMPORT_TYPES) },
                                         icon = Icons.Outlined.UploadFile,
                                     ),
-                                    FlowTopBarMenuItem(
+                                    NeuroTubeTopBarMenuItem(
                                         stringResource(R.string.eq_paste_text),
                                         { dialog = EqDialog.Paste },
                                         icon = Icons.Outlined.ContentPaste,
                                     ),
-                                    FlowTopBarMenuItem(exportTitle, { share(null) }, icon = Icons.Outlined.IosShare),
-                                    FlowTopBarMenuItem(
+                                    NeuroTubeTopBarMenuItem(exportTitle, { share(null) }, icon = Icons.Outlined.IosShare),
+                                    NeuroTubeTopBarMenuItem(
                                         stringResource(R.string.reset),
                                         viewModel::resetCurve,
                                         icon = Icons.Outlined.RestartAlt,
@@ -219,8 +219,8 @@ private fun BandSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberFlowSheetState(),
-        modifier = FlowModalSheetDefaults.modifier,
-        contentWindowInsets = FlowModalSheetDefaults.contentWindowInsets,
+        modifier = NeuroTubeModalSheetDefaults.modifier,
+        contentWindowInsets = NeuroTubeModalSheetDefaults.contentWindowInsets,
     ) {
         EqBandEditor(
             index = index,

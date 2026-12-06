@@ -525,7 +525,7 @@ class YouTubeRepository
             val info = getChannelInfo(channelId) ?: return
             val tags = info.tags.orEmpty()
             if (tags.isEmpty() && info.description.isNullOrBlank()) return
-            com.neurotube.app.data.recommendation.FlowNeuroEngine
+            com.neurotube.app.data.recommendation.NeuroEngine
                 .onChannelTagsLearned(context, channelId, tags, info.description)
         }
 

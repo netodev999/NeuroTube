@@ -57,12 +57,12 @@ class EmbeddedTags(
                 when (entry) {
                     is MdtaMetadataEntry -> {
                         if (entry.typeIndicator == MdtaMetadataEntry.TYPE_INDICATOR_STRING) {
-                            FlowTagFields.fieldFromMdtaKey(entry.key)?.let { fields.putIfAbsent(it, String(entry.value, Charsets.UTF_8)) }
+                            NeuroTubeTagFields.fieldFromMdtaKey(entry.key)?.let { fields.putIfAbsent(it, String(entry.value, Charsets.UTF_8)) }
                         }
                     }
 
                     is InternalFrame -> {
-                        if (FlowTagFields.isOwnedNamespace(entry.domain)) fields.putIfAbsent(entry.description, entry.text)
+                        if (NeuroTubeTagFields.isOwnedNamespace(entry.domain)) fields.putIfAbsent(entry.description, entry.text)
                     }
 
                     is TextInformationFrame -> {
@@ -82,9 +82,9 @@ class EmbeddedTags(
                     }
                 }
             }
-            val title = frames[FRAME_TITLE] ?: fields[FlowTagFields.TITLE]
-            if (title != null) fields.putIfAbsent(FlowTagFields.TITLE, title)
-            val flow = FlowTagFields.decode(fields)?.fillFromFrames(frames, comment)
+            val title = frames[FRAME_TITLE] ?: fields[NeuroTubeTagFields.TITLE]
+            if (title != null) fields.putIfAbsent(NeuroTubeTagFields.TITLE, title)
+            val flow = NeuroTubeTagFields.decode(fields)?.fillFromFrames(frames, comment)
             return EmbeddedTags(
                 flow = flow,
                 title = title,

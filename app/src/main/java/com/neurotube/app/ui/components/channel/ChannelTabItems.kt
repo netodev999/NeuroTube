@@ -32,8 +32,8 @@ import com.neurotube.app.ui.components.PlaylistCard
 import com.neurotube.app.ui.components.PlaylistCardLayout
 import com.neurotube.app.ui.components.rememberFeedGridLayout
 import com.neurotube.app.ui.components.shared.FeedPagingFooter
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.components.shared.MediaShortCard
 import com.neurotube.app.ui.components.shared.ShortCardDefaults
 import com.neurotube.app.ui.components.shared.card.MediaVideoCard
@@ -64,7 +64,7 @@ internal fun ChannelTabItems(
     onChannelClick: (String) -> Unit,
 ) {
     if (pagingItems == null || pagingItems.loadState.refresh is LoadState.Loading) {
-        FlowLoadingIndicator(modifier = Modifier.padding(top = topInset))
+        NeuroTubeLoadingIndicator(modifier = Modifier.padding(top = topInset))
         return
     }
 
@@ -75,7 +75,7 @@ internal fun ChannelTabItems(
                     .fillMaxSize()
                     .padding(top = topInset),
             contentAlignment = Alignment.Center,
-        ) { FlowEmptyState(title = stringResource(kind.emptyLabel())) }
+        ) { NeuroTubeEmptyState(title = stringResource(kind.emptyLabel())) }
         return
     }
 

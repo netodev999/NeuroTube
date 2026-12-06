@@ -46,7 +46,7 @@ import com.neurotube.app.data.video.DownloadedVideo
 import com.neurotube.app.ui.components.music.sheet.LocalMusicMenus
 import com.neurotube.app.ui.components.shared.ArtworkThumbnail
 import com.neurotube.app.ui.components.shared.ExplicitBadge
-import com.neurotube.app.ui.components.shared.FlowEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
 import com.neurotube.app.ui.components.shared.MediaKind
 import com.neurotube.app.ui.components.shared.MediaRow
 import com.neurotube.app.ui.components.shared.MediaRowAction
@@ -300,7 +300,7 @@ internal fun DownloadsEmptyState(
 ) {
     val label = stringResource(kind.labelRes)
     Box(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        FlowEmptyState(
+        NeuroTubeEmptyState(
             title = stringResource(R.string.empty_offline_title, label),
             subtitle = stringResource(R.string.empty_offline_body, label),
             icon = kind.icon,

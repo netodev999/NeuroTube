@@ -1,15 +1,15 @@
 package com.neurotube.app.ui.screens.crash
 
 import com.google.common.truth.Truth.assertThat
-import com.neurotube.app.utils.FlowCrashReportFormatter
-import com.neurotube.app.utils.FlowCrashReportSnapshot
+import com.neurotube.app.utils.NeuroTubeCrashReportFormatter
+import com.neurotube.app.utils.NeuroTubeCrashReportSnapshot
 import org.junit.Test
 import java.time.LocalDateTime
 
 class CrashSummaryTest {
     private val report =
-        FlowCrashReportFormatter.build(
-            FlowCrashReportSnapshot(
+        NeuroTubeCrashReportFormatter.build(
+            NeuroTubeCrashReportSnapshot(
                 timestampMs = 0,
                 threadName = "main",
                 threadId = 2,

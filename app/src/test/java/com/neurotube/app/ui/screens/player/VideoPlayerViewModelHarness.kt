@@ -17,7 +17,7 @@ import com.neurotube.app.data.localmedia.LocalSubtitles
 import com.neurotube.app.data.model.Comment
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.music.model.MusicTrack
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.repository.LiveChatRepository
 import com.neurotube.app.data.repository.SponsorBlockRepository
 import com.neurotube.app.data.repository.YouTubeRepository
@@ -143,9 +143,9 @@ internal class VideoPlayerViewModelHarness(
         mockkObject(PlayerDiagnostics)
         every { PlayerDiagnostics.logWarning(any(), any()) } just Runs
 
-        mockkObject(FlowNeuroEngine.Companion)
-        coEvery { FlowNeuroEngine.onVideoInteraction(any<Context>(), any(), any(), any()) } just Runs
-        every { FlowNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) } just Runs
+        mockkObject(NeuroEngine.Companion)
+        coEvery { NeuroEngine.onVideoInteraction(any<Context>(), any(), any(), any()) } just Runs
+        every { NeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) } just Runs
 
         every { context.applicationContext } returns context
         every { context.getString(any()) } answers { "res:${firstArg<Int>()}" }

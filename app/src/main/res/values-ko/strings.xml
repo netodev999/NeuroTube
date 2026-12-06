@@ -243,7 +243,7 @@
     <string name="new_update_available">새 업데이트가 있습니다</string>
     <string name="update_available_template">%1$s 버전을 사용할 수 있습니다</string>
     <string name="release_notes">업데이트 내용</string>
-    <string name="update_flow">NeuroTube 업데이트</string>
+    <string name="update_neurotube">NeuroTube 업데이트</string>
     <string name="maybe_later">나중에</string>
     <string name="nav_home">홈</string>
     <string name="nav_shorts">Shorts</string>
@@ -382,7 +382,7 @@
     <string name="peace_and_quiet">조용하네요</string>
     <string name="notifications_empty_body">모든 알림을 확인했습니다! 구독 채널의 새 소식이 여기에 표시됩니다.</string>
     <string name="settings_title">설정</string>
-    <string name="settings_flow_engine_header">NeuroTube 엔진</string>
+    <string name="settings_neurotube_engine_header">NeuroTube 엔진</string>
     <string name="settings_active_learning">활성 학습 중</string>
     <string name="settings_reset_brain_title">NeuroTube 성향을 초기화할까요?</string>
     <string name="settings_reset_brain_body">‘NeuroTube Brain’ 관심사 프로필이 완전히 삭제됩니다.\n\n• 학습한 모든 주제를 잊습니다.\n• 성향 특성이 중립으로 초기화됩니다.\n• 추천이 기본값으로 돌아갑니다.\n\n이 작업은 되돌릴 수 없습니다.</string>
@@ -475,8 +475,8 @@
     <string name="settings_item_export_data_subtitle">데이터를 백업합니다</string>
     <string name="settings_item_import_data">데이터 가져오기</string>
     <string name="settings_item_import_data_subtitle">백업을 복원하거나 다른 앱에서 가져옵니다</string>
-    <string name="settings_item_about_flow">NeuroTube 정보</string>
-    <string name="settings_item_about_flow_subtitle">버전, 라이선스, 기여자</string>
+    <string name="settings_item_about_neurotube">NeuroTube 정보</string>
+    <string name="settings_item_about_neurotube_subtitle">버전, 라이선스, 기여자</string>
     <string name="settings_region_dialog_title">지역 선택</string>
     <string name="settings_language_dialog_title">앱 언어 선택</string>
     <string name="settings_language_system_default">시스템 기본값</string>
@@ -552,9 +552,9 @@
     <string name="app_icon_picker_subtitle">런처 아이콘 스타일을 선택하세요. 변경 사항은 즉시 적용되며 런처가 잠시 새로고침됩니다.</string>
     <string name="app_icon_picker_warning">알림: 아이콘 전환에는 Android 시스템 기능이 사용되므로 홈 화면의 앱 바로가기가 잠시 사라질 수 있습니다. 필요하면 런처를 길게 눌러 다시 추가하세요.</string>
     <string name="app_icon_apply_toast">아이콘이 업데이트되었습니다. 런처가 새로고침됩니다</string>
-    <string name="icon_name_flow_red">NeuroTube 레드</string>
-    <string name="icon_name_flow_light">NeuroTube 라이트</string>
-    <string name="icon_name_flow_play">NeuroTube 플레이</string>
+    <string name="icon_name_neurotube_red">NeuroTube 레드</string>
+    <string name="icon_name_neurotube_light">NeuroTube 라이트</string>
+    <string name="icon_name_neurotube_play">NeuroTube 플레이</string>
     <string name="icon_name_amoled">AMOLED 다크</string>
     <string name="icon_name_monochrome">모노크롬</string>
     <string name="icon_name_ghost">고스트</string>
@@ -1096,12 +1096,12 @@
     <string name="period_six_months">6개월</string>
     <string name="period_one_year">1년</string>
     <string name="import_data_title">데이터 가져오기</string>
-    <string name="import_flow_backup_success">NeuroTube 백업을 가져왔습니다</string>
-    <string name="import_flow_backup_failed_template">NeuroTube 백업을 가져오지 못했습니다: %1$s</string>
+    <string name="import_neurotube_backup_success">NeuroTube 백업을 가져왔습니다</string>
+    <string name="import_neurotube_backup_failed_template">NeuroTube 백업을 가져오지 못했습니다: %1$s</string>
     <string name="import_newpipe_failed_template">NewPipe 백업을 가져오지 못했습니다: %1$s</string>
     <string name="import_youtube_failed_template">YouTube 백업을 가져오지 못했습니다: %1$s</string>
-    <string name="import_flow_backup_item_title">NeuroTube 백업 가져오기</string>
-    <string name="import_flow_backup_desc">NeuroTube 백업 파일에서 기록, 설정 및 구독을 복원합니다.</string>
+    <string name="import_neurotube_backup_item_title">NeuroTube 백업 가져오기</string>
+    <string name="import_neurotube_backup_desc">NeuroTube 백업 파일에서 기록, 설정 및 구독을 복원합니다.</string>
     <string name="import_from_newpipe">NewPipe에서 가져오기</string>
     <string name="import_from_newpipe_desc">NewPipe 내보내기 파일(JSON)에서 구독을 가져옵니다.</string>
     <string name="import_from_libretube">LibreTube에서 가져오기</string>
@@ -1192,7 +1192,7 @@
     <string name="newpipe_extractor_subtitle">핵심 추출 라이브러리</string>
     <string name="about_license">라이선스</string>
     <string name="about_changelog">변경 기록</string>
-    <string name="whats_new_in_flow">NeuroTube의 새로운 기능</string>
+    <string name="whats_new_in_neurotube">NeuroTube의 새로운 기능</string>
     <string name="about_device_info">기기 정보</string>
     <string name="gnu_license_full_title">GNU 일반 공중 사용 허가서</string>
     <string name="loading_ellipsis">불러오는 중...</string>
@@ -1240,7 +1240,7 @@
     <string name="playlist_sort_date_published_oldest">게시 날짜(오래된순)</string>
     <string name="remove_selected_playlist_text">이 재생목록에서 삭제됩니다.</string>
     <string name="remove_selected_watch_later_text">나중에 볼 동영상에서 삭제됩니다.</string>
-    <string name="welcome_to_flow">NeuroTube에 오신 것을 환영합니다</string>
+    <string name="welcome_to_neurotube">NeuroTube에 오신 것을 환영합니다</string>
     <string name="onboarding_subtitle">관심사를 알려 주세요</string>
     <string name="onboarding_instructions">맞춤 환경을 위해 주제를 3개 이상 선택하세요</string>
     <string name="onboarding_interests_title">무엇을 좋아하시나요?</string>
@@ -1277,7 +1277,7 @@
     <string name="category_creative">창작</string>
     <string name="category_science_nature">과학 및 자연</string>
     <string name="category_news_current_events">뉴스 및 시사</string>
-    <string name="flow_control_center">NeuroTube 제어 센터</string>
+    <string name="neurotube_control_center">NeuroTube 제어 센터</string>
     <string name="action_refresh">새로고침</string>
     <string name="loading_neural_matrix">신경 매트릭스를 불러오는 중...</string>
     <string name="neural_interest_map_subtitle">나의 신경 관심사 지도</string>
@@ -1321,7 +1321,7 @@
     <string name="stats_topics">주제</string>
     <string name="empty_bubble_cloud_message">동영상을 시청하여 관심사 성운을 채워 보세요!</string>
     <string name="export_profile_data">프로필 데이터 내보내기</string>
-    <string name="flow_neural_profile_export_subject">NeuroTube 신경 프로필 내보내기</string>
+    <string name="neurotube_neural_profile_export_subject">NeuroTube 신경 프로필 내보내기</string>
     <string name="screen_title_music_library">음악 라이브러리</string>
     <string name="header_your_collection">내 컬렉션</string>
     <string name="subtitle_liked_music">좋아요 표시한 노래</string>
@@ -1529,7 +1529,7 @@
     <string name="check_for_updates">업데이트 확인</string>
     <string name="check_for_updates_subtitle">탭하여 최신 버전을 확인하세요</string>
     <string name="checking_for_updates">업데이트를 확인하는 중…</string>
-    <string name="flow_is_up_to_date">NeuroTube가 최신 버전입니다!</string>
+    <string name="neurotube_is_up_to_date">NeuroTube가 최신 버전입니다!</string>
     <string name="update_check_failed">업데이트를 확인할 수 없습니다. 연결 상태를 확인하세요.</string>
     <string name="export_engine_data">엔진 프로필 내보내기</string>
     <string name="export_engine_data_subtitle">AI 성향 및 학습 데이터를 백업합니다</string>
@@ -1605,7 +1605,7 @@
     <string name="sync_error_peer_also_receive">다른 기기도 받기로 설정되어 있습니다. 다른 기기를 보내기로 설정한 뒤 다시 스캔하세요.</string>
     <string name="sync_error_qr_expired">이 QR 코드는 만료되었습니다. 다른 기기에서 새 코드를 표시하세요.</string>
     <string name="sync_error_qr_wrong_version">다른 기기의 앱 버전과 호환되지 않습니다.</string>
-    <string name="sync_error_qr_not_flow">NeuroTube 동기화 코드가 아닌 것 같습니다.</string>
+    <string name="sync_error_qr_not_neurotube">NeuroTube 동기화 코드가 아닌 것 같습니다.</string>
     <string name="sync_error_qr_bad_address">동기화 코드에 올바른 네트워크 주소가 없습니다.</string>
     <string name="auto_backup_title">자동 백업</string>
     <string name="auto_backup_subtitle">폴더에 자동 백업 일정을 설정합니다</string>
@@ -1860,7 +1860,7 @@
     <string name="no_match_found">일치하는 곡을 찾을 수 없습니다</string>
     <string name="recognition_error">인식 실패</string>
     <string name="try_again">다시 시도</string>
-    <string name="search_in_flow">NeuroTube에서 검색</string>
+    <string name="search_in_neurotube">NeuroTube에서 검색</string>
     <string name="recognition_search_history">인식한 노래 검색</string>
     <string name="recognition_history_empty">인식한 노래가 여기에 표시됩니다</string>
     <string name="recognition_clear_history">기록을 지울까요?</string>
@@ -1902,7 +1902,7 @@
     <string name="ui_navigate">이동</string>
     <string name="ui_options">옵션</string>
     <string name="ui_selected">선택됨</string>
-    <string name="ui_flowtube_logo">NeuroTube 로고</string>
+    <string name="ui_neurotube_logo">NeuroTube 로고</string>
     <string name="ui_list_view">목록 보기</string>
     <string name="ui_grid_view">그리드 보기</string>
     <string name="ui_back">뒤로</string>

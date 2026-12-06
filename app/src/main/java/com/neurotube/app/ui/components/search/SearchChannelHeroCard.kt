@@ -36,8 +36,8 @@ import com.neurotube.app.R
 import com.neurotube.app.data.model.Channel
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.ui.components.shared.ChannelAvatarImage
-import com.neurotube.app.ui.components.shared.FlowSubscribeButton
-import com.neurotube.app.ui.components.shared.FlowSubscribeButtonSize
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButton
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButtonSize
 import com.neurotube.app.ui.components.shared.MediaArtworkTint
 import com.neurotube.app.ui.components.shared.card.MediaVideoCard
 import com.neurotube.app.ui.components.shared.feedStripCardWidth
@@ -180,11 +180,11 @@ private fun ChannelActions(
         horizontalArrangement = Arrangement.spacedBy(ActionSpacing),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        FlowSubscribeButton(
+        NeuroTubeSubscribeButton(
             isSubscribed = isSubscribed,
             onSubscribeClick = onSubscribeToggle,
             onUnsubscribeClick = onSubscribeToggle,
-            size = FlowSubscribeButtonSize.Wide,
+            size = NeuroTubeSubscribeButtonSize.Wide,
             tint = tint,
             modifier = if (isSubscribed) Modifier else Modifier.weight(1f),
         )

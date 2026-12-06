@@ -25,7 +25,7 @@ import com.neurotube.app.R
 import com.neurotube.app.data.model.Comment
 import com.neurotube.app.ui.components.shared.CommentSortChips
 import com.neurotube.app.ui.components.shared.CommentSortFilter
-import com.neurotube.app.ui.components.shared.FlowCommentsList
+import com.neurotube.app.ui.components.shared.NeuroTubeCommentsList
 import com.neurotube.app.ui.components.shared.rememberMediaArtworkTint
 
 /**
@@ -95,7 +95,7 @@ fun PlayerCommentsPanel(
             modifier = Modifier.padding(start = 16.dp, bottom = 6.dp),
         )
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
-        FlowCommentsList(
+        NeuroTubeCommentsList(
             comments = comments,
             isLoading = isLoading,
             listState = listState,

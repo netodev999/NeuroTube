@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.dp
-import com.neurotube.app.ui.theme.FlowFontFamily
+import com.neurotube.app.ui.theme.NeuroTubeFontFamily
 
 private val TvShapes =
     Shapes(
@@ -19,13 +19,13 @@ private val TvShapes =
     )
 
 /**
- * TV layer over [com.neurotube.app.ui.theme.FlowTheme]: keeps the already-resolved
+ * TV layer over [com.neurotube.app.ui.theme.NeuroTubeTheme]: keeps the already-resolved
  * color scheme (all theme modes work unchanged) and swaps in the ten-foot type scale,
  * larger shapes, and TV layout tokens.
  */
 @Composable
 fun TvTheme(content: @Composable () -> Unit) {
-    val appFont = MaterialTheme.typography.bodyLarge.fontFamily ?: FlowFontFamily
+    val appFont = MaterialTheme.typography.bodyLarge.fontFamily ?: NeuroTubeFontFamily
     CompositionLocalProvider(LocalTvDimens provides TvDimens()) {
         MaterialTheme(
             colorScheme = MaterialTheme.colorScheme,

@@ -3,7 +3,7 @@ package com.neurotube.app.data.shorts.queue
 import com.neurotube.app.data.local.PlayerPreferences
 import com.neurotube.app.data.local.PlaylistRepository
 import com.neurotube.app.data.local.SubscriptionRepository
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.shorts.ShortsFeedRepository
 import com.neurotube.app.data.subscriptions.SubscriptionFeedRepository
 import com.neurotube.app.data.subscriptions.SubscriptionWatchedVideos
@@ -22,7 +22,7 @@ class ShortsQueueLoaderFactory
         private val subscriptionWatchedVideos: SubscriptionWatchedVideos,
         private val playerPreferences: PlayerPreferences,
         private val handoff: ShortsQueueHandoff,
-        private val neuroEngine: FlowNeuroEngine,
+        private val neuroEngine: NeuroEngine,
     ) {
         fun create(source: ShortsQueueSource): ShortsQueueController {
             val resolved = resolve(source)

@@ -31,8 +31,8 @@ import com.neurotube.app.ui.components.settings.SettingsTarget
 import com.neurotube.app.ui.components.settings.nav
 import com.neurotube.app.ui.components.settings.switch
 import com.neurotube.app.ui.components.settings.toggleGroup
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.screens.settings.appearance.themeVariantLabel
 import com.neurotube.app.ui.screens.settings.index.DestinationIndex
 import com.neurotube.app.ui.screens.settings.index.ThemeIndex
@@ -65,7 +65,7 @@ internal fun ThemeScreen(
     var slotDialog by rememberSaveable { mutableStateOf<SystemSlot?>(null) }
 
     val styleOptions =
-        ThemeVariant.entries.map { FlowToggleOption(it, stringResource(themeVariantLabel(it))) }
+        ThemeVariant.entries.map { NeuroTubeToggleOption(it, stringResource(themeVariantLabel(it))) }
     val darkStyleOptions = styleOptions.filter { it.value != ThemeVariant.LIGHT }
     val activeCustomName = settings.customThemes.firstOrNull { it.id == settings.activeCustomId }?.name
     val lightSlotName = themeName(settings.systemLightMode, activeCustomName)
@@ -200,7 +200,7 @@ private fun ThemePaletteDialog(
     items: List<ThemeCardItem>,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {

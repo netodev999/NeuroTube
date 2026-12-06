@@ -36,16 +36,16 @@ import com.neurotube.app.data.model.toVideo
 import com.neurotube.app.data.model.uploadDateMillis
 import com.neurotube.app.player.EnhancedPlayerManager
 import com.neurotube.app.player.state.SubtitleOption
-import com.neurotube.app.ui.components.shared.FlowDescriptionBottomSheet
-import com.neurotube.app.ui.components.shared.FlowNoteEditorDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeDescriptionBottomSheet
+import com.neurotube.app.ui.components.shared.NeuroTubeNoteEditorDialog
 import com.neurotube.app.ui.components.shared.MediaSleepTimerSheet
 import com.neurotube.app.ui.components.shared.commentTimestampToMs
 import com.neurotube.app.ui.components.shared.quickactions.QuickActionUndo
 import com.neurotube.app.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import com.neurotube.app.ui.components.shared.rememberDateDisplaySettings
-import com.neurotube.app.ui.components.videoplayer.sheet.FlowChaptersBottomSheet
-import com.neurotube.app.ui.components.videoplayer.sheet.FlowPlaylistQueueBottomSheet
-import com.neurotube.app.ui.components.videoplayer.sheet.FlowTranscriptBottomSheet
+import com.neurotube.app.ui.components.videoplayer.sheet.NeuroTubeChaptersBottomSheet
+import com.neurotube.app.ui.components.videoplayer.sheet.NeuroTubePlaylistQueueBottomSheet
+import com.neurotube.app.ui.components.videoplayer.sheet.NeuroTubeTranscriptBottomSheet
 import com.neurotube.app.ui.components.videoplayer.sheet.LiveChatList
 import com.neurotube.app.ui.components.videoplayer.sheet.PlayerCommentsPanel
 import com.neurotube.app.ui.components.videoplayer.sheet.TranscriptChapter
@@ -77,7 +77,7 @@ internal fun PlayerChaptersSheetHost(
     val chaptersPositionMs by remember {
         derivedStateOf { (screenState.currentPosition / 1_000L) * 1_000L }
     }
-    FlowChaptersBottomSheet(
+    NeuroTubeChaptersBottomSheet(
         chapters = chapters,
         currentPosition = chaptersPositionMs,
         durationMs = screenState.duration,
@@ -111,7 +111,7 @@ internal fun PlayerQueueSheetHost(
     val quickActions = sharedQuickActionsViewModel()
     val removedFromQueue = stringResource(R.string.removed_from_queue)
 
-    FlowPlaylistQueueBottomSheet(
+    NeuroTubePlaylistQueueBottomSheet(
         queueVideos = queueVideos,
         currentQueueIndex = currentQueueIndex,
         playlistTitle = playerState.queueTitle,
@@ -158,7 +158,7 @@ internal fun PlayerDescriptionSheetHost(
     LaunchedEffect(video.id) {
         viewModel.loadDescription(video.id)
     }
-    FlowDescriptionBottomSheet(
+    NeuroTubeDescriptionBottomSheet(
         video = video,
         descriptionPage = descriptionPage,
         tags = (listOfNotNull(video.category) + video.tags).distinct(),
@@ -180,7 +180,7 @@ internal fun PlayerDescriptionSheetHost(
 
     if (showNoteEditor && videoNotesEnabled) {
         val insertPositionMs = remember { EnhancedPlayerManager.getInstance().getCurrentPosition().takeUnless { video.isLive } }
-        FlowNoteEditorDialog(
+        NeuroTubeNoteEditorDialog(
             initialText = videoNote.orEmpty(),
             title = stringResource(R.string.note_video_title),
             onSave = { text -> viewModel.saveVideoNote(video.id, text) },
@@ -214,7 +214,7 @@ internal fun PlayerTranscriptSheetHost(
                 TranscriptChapter(startMs = chapter.startTimeSeconds.toLong() * 1000L, title = chapter.title)
             }
         }
-    FlowTranscriptBottomSheet(
+    NeuroTubeTranscriptBottomSheet(
         cues = transcript.cues,
         isLoading = transcript.isLoading,
         currentPositionMs = { screenState.currentPosition },

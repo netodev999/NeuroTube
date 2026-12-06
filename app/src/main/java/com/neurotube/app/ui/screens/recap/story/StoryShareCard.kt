@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.neurotube.app.R
 import com.neurotube.app.data.stats.RecapSummary
-import com.neurotube.app.ui.components.shared.FlowMorphingPortrait
+import com.neurotube.app.ui.components.shared.NeuroTubeMorphingPortrait
 import com.neurotube.app.ui.components.stats.spentTimeLabel
 import com.neurotube.app.ui.screens.recap.labels
 import com.neurotube.app.ui.screens.recap.readable
@@ -82,9 +82,9 @@ internal fun StoryShareCard(
             )
             Text(periodLabel, style = MaterialTheme.typography.headlineMedium, color = ink, fontWeight = FontWeight.Black)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                channel?.let { FlowMorphingPortrait(it.imageUrl, it.name, PortraitSize, tint.raised, tint.onContainer) }
+                channel?.let { NeuroTubeMorphingPortrait(it.imageUrl, it.name, PortraitSize, tint.raised, tint.onContainer) }
                 artist?.let {
-                    FlowMorphingPortrait(
+                    NeuroTubeMorphingPortrait(
                         imageUrl = it.imageUrl,
                         fallback = it.name,
                         diameter = PortraitSize,

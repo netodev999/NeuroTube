@@ -31,7 +31,7 @@ import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.choice
 import com.neurotube.app.ui.components.settings.notice
 import com.neurotube.app.ui.components.settings.switch
-import com.neurotube.app.ui.components.shared.FlowChoice
+import com.neurotube.app.ui.components.shared.NeuroTubeChoice
 import com.neurotube.app.ui.components.shared.FlowChoiceDialog
 import com.neurotube.app.ui.components.stats.spentTimeLabel
 import com.neurotube.app.ui.screens.settings.index.WellbeingIndex
@@ -179,7 +179,7 @@ internal fun WellbeingScreen(
             FlowChoiceDialog(
                 title = stringResource(R.string.frequency_dialog_title),
                 description = stringResource(R.string.frequency_description),
-                options = BreakFrequencies.map { FlowChoice(it, pluralStringResource(R.plurals.every_minutes_template, it, it)) },
+                options = BreakFrequencies.map { NeuroTubeChoice(it, pluralStringResource(R.plurals.every_minutes_template, it, it)) },
                 selected = breakMinutes,
                 onSelect = viewModel::setBreakMinutes,
                 onDismiss = { dialog = null },

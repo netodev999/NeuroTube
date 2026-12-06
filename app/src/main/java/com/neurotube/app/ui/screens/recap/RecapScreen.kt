@@ -32,12 +32,12 @@ import com.neurotube.app.R
 import com.neurotube.app.data.stats.RecapPeriod
 import com.neurotube.app.data.stats.RecapSummary
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.shared.FlowConnectedToggleGroup
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowFilterChip
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeFilterChip
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import java.time.format.TextStyle
 import java.util.Locale
 
@@ -69,7 +69,7 @@ internal fun RecapScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
         containerColor = MaterialTheme.colorScheme.background,
-        topBar = { FlowTopBar(title = stringResource(R.string.recap_title), onBack = onBack) },
+        topBar = { NeuroTubeTopBar(title = stringResource(R.string.recap_title), onBack = onBack) },
     ) { padding ->
         LazyVerticalStaggeredGrid(
             columns = StaggeredGridCells.Adaptive(CardMinWidth),
@@ -87,13 +87,13 @@ internal fun RecapScreen(
             when {
                 state.loading -> {
                     item(key = "loading", span = StaggeredGridItemSpan.FullLine) {
-                        FlowLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight))
+                        NeuroTubeLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight))
                     }
                 }
 
                 state.isEmpty -> {
                     item(key = "empty", span = StaggeredGridItemSpan.FullLine) {
-                        FlowEmptyState(
+                        NeuroTubeEmptyState(
                             title = stringResource(R.string.recap_empty_title),
                             subtitle = stringResource(R.string.recap_empty_body),
                             icon = Icons.Outlined.Insights,
@@ -120,7 +120,7 @@ private fun LazyStaggeredGridScope.recapCards(
 ) {
     if (summary.isEmpty) {
         item(key = "period-empty", span = StaggeredGridItemSpan.FullLine) {
-            FlowEmptyState(title = stringResource(R.string.recap_period_empty), icon = Icons.Outlined.Insights)
+            NeuroTubeEmptyState(title = stringResource(R.string.recap_period_empty), icon = Icons.Outlined.Insights)
         }
         return
     }
@@ -202,15 +202,15 @@ private fun RecapControls(
         }
     val scopes =
         listOf(
-            FlowToggleOption(RecapScope.MONTH, stringResource(R.string.recap_period_month)),
-            FlowToggleOption(RecapScope.YEAR, stringResource(R.string.recap_period_year)),
-            FlowToggleOption(RecapScope.ALL, stringResource(R.string.recap_period_all)),
+            NeuroTubeToggleOption(RecapScope.MONTH, stringResource(R.string.recap_period_month)),
+            NeuroTubeToggleOption(RecapScope.YEAR, stringResource(R.string.recap_period_year)),
+            NeuroTubeToggleOption(RecapScope.ALL, stringResource(R.string.recap_period_all)),
         )
     val sources =
         listOf(
-            FlowToggleOption(RecapSource.ALL, stringResource(R.string.recap_source_all)),
-            FlowToggleOption(RecapSource.VIDEO, stringResource(R.string.recap_source_video)),
-            FlowToggleOption(RecapSource.MUSIC, stringResource(R.string.recap_source_music)),
+            NeuroTubeToggleOption(RecapSource.ALL, stringResource(R.string.recap_source_all)),
+            NeuroTubeToggleOption(RecapSource.VIDEO, stringResource(R.string.recap_source_video)),
+            NeuroTubeToggleOption(RecapSource.MUSIC, stringResource(R.string.recap_source_music)),
         )
     Column(verticalArrangement = Arrangement.spacedBy(ControlSpacing)) {
         FlowConnectedToggleGroup(options = scopes, selected = scope, onSelected = { selected ->
@@ -224,7 +224,7 @@ private fun RecapControls(
             is RecapPeriod.Month -> {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(ControlSpacing)) {
                     items(state.months, key = { it.toString() }) { month ->
-                        FlowFilterChip(
+                        NeuroTubeFilterChip(
                             label = "${month.month.getDisplayName(TextStyle.SHORT_STANDALONE, locale)} ${month.year}",
                             selected = month == period.month,
                             onClick = { onPeriod(RecapPeriod.Month(month)) },
@@ -236,7 +236,7 @@ private fun RecapControls(
             is RecapPeriod.Year -> {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(ControlSpacing)) {
                     items(state.years, key = { it }) { year ->
-                        FlowFilterChip(
+                        NeuroTubeFilterChip(
                             label = year.toString(),
                             selected = year == period.year,
                             onClick = { onPeriod(RecapPeriod.Year(year)) },

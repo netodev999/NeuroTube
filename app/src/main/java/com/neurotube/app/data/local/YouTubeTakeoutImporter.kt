@@ -8,7 +8,7 @@ import com.neurotube.app.account.AccountScope
 import com.neurotube.app.data.local.entity.PlaylistEntity
 import com.neurotube.app.data.local.entity.PlaylistVideoCrossRef
 import com.neurotube.app.data.local.entity.VideoEntity
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.utils.ThumbnailUrlResolver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -258,7 +258,7 @@ internal class YouTubeTakeoutImporter(
         }
         subscriptions.subscribeAll(imported)
         val names = rows.map { it.channelName }.filter { it.isNotEmpty() }
-        if (names.isNotEmpty()) runCatching { FlowNeuroEngine.bootstrapFromSubscriptions(context, names) }
+        if (names.isNotEmpty()) runCatching { NeuroEngine.bootstrapFromSubscriptions(context, names) }
         return imported.size
     }
 

@@ -38,7 +38,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.components.shared.pressScale
 import com.neurotube.app.ui.theme.PlayerScrimAffordance
 import com.neurotube.app.ui.theme.PlayerScrimContent
@@ -159,7 +159,7 @@ internal fun PlayerTransportControls(
                     label = "transportIcon",
                 ) { icon ->
                     if (icon == TransportIcon.Buffering) {
-                        FlowLoadingIndicator(modifier = Modifier.size(BufferingIndicatorSlot))
+                        NeuroTubeLoadingIndicator(modifier = Modifier.size(BufferingIndicatorSlot))
                     } else {
                         Icon(
                             imageVector =

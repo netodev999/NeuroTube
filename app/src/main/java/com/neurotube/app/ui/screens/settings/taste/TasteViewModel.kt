@@ -10,8 +10,8 @@ import com.neurotube.app.data.local.PlayerPreferences
 import com.neurotube.app.data.local.dao.WatchHistoryDao
 import com.neurotube.app.data.recommendation.ChannelMemoryRepository
 import com.neurotube.app.data.recommendation.ContentVector
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
-import com.neurotube.app.data.recommendation.FlowPersona
+import com.neurotube.app.data.recommendation.NeuroEngine
+import com.neurotube.app.data.recommendation.NeuroPersona
 import com.neurotube.app.data.recommendation.NeighbourChannelsRepository
 import com.neurotube.app.data.recommendation.TimeBucket
 import com.neurotube.app.data.recommendation.UserBrain
@@ -100,7 +100,7 @@ data class HiddenContent(
 @Immutable
 data class TasteState(
     val loading: Boolean = true,
-    val persona: FlowPersona? = null,
+    val persona: NeuroPersona? = null,
     val maturity: Float = 0f,
     val profile: TasteTraits? = null,
     val now: TasteTraits? = null,
@@ -162,16 +162,16 @@ class TasteViewModel
             topic: String,
             preferred: Boolean,
         ) = act {
-            if (preferred) FlowNeuroEngine.addPreferredTopic(context, topic) else FlowNeuroEngine.removePreferredTopic(context, topic)
+            if (preferred) NeuroEngine.addPreferredTopic(context, topic) else NeuroEngine.removePreferredTopic(context, topic)
         }
 
-        fun blockTopic(topic: String) = act { FlowNeuroEngine.addBlockedTopic(context, topic) }
+        fun blockTopic(topic: String) = act { NeuroEngine.addBlockedTopic(context, topic) }
 
-        fun unblockTopic(topic: String) = act { FlowNeuroEngine.removeBlockedTopic(context, topic) }
+        fun unblockTopic(topic: String) = act { NeuroEngine.removeBlockedTopic(context, topic) }
 
-        fun blockChannel(channelId: String) = act { FlowNeuroEngine.blockChannel(context, channelId) }
+        fun blockChannel(channelId: String) = act { NeuroEngine.blockChannel(context, channelId) }
 
-        fun unblockChannel(channelId: String) = act { FlowNeuroEngine.unblockChannel(context, channelId) }
+        fun unblockChannel(channelId: String) = act { NeuroEngine.unblockChannel(context, channelId) }
 
         fun unblockArtist(artistKey: String) = act { musicBrain.unblockArtist(artistKey) }
 
@@ -181,7 +181,7 @@ class TasteViewModel
 
         fun resetVideoProfile() =
             act {
-                FlowNeuroEngine.resetBrain(context)
+                NeuroEngine.resetBrain(context)
                 preferences.setOnboardingDone(false)
                 homeSnapshots.clear()
                 neighbours.clear()
@@ -207,24 +207,24 @@ class TasteViewModel
         }
 
         private suspend fun load(): TasteState {
-            FlowNeuroEngine.initialize(context)
-            val brain = FlowNeuroEngine.getSavedBrainSnapshot()
+            NeuroEngine.initialize(context)
+            val brain = NeuroEngine.getSavedBrainSnapshot()
             val names = channelNames()
             val profile = runCatching { musicBrain.tasteProfile() }.getOrNull()
             return TasteState(
                 loading = false,
-                persona = FlowNeuroEngine.getPersona(brain),
+                persona = NeuroEngine.getPersona(brain),
                 maturity = (brain.totalInteractions / MATURE_INTERACTIONS).coerceIn(0f, 1f),
                 profile = brain.globalVector.traits(),
                 now = (brain.timeVectors[TimeBucket.current()] ?: ContentVector()).traits(),
-                picks = tastePicks(brain, FlowNeuroEngine.pickKeysByLabel(brain)),
-                topics = tasteTopics(brain, TOPIC_COUNT, FlowNeuroEngine.pickKeys(brain), FlowNeuroEngine::specificity),
+                picks = tastePicks(brain, NeuroEngine.pickKeysByLabel(brain)),
+                topics = tasteTopics(brain, TOPIC_COUNT, NeuroEngine.pickKeys(brain), NeuroEngine::specificity),
                 groups =
                     tasteGroups(
                         brain,
-                        runCatching { FlowNeuroEngine.interestClusters(brain) }.getOrDefault(emptyList()),
-                        FlowNeuroEngine.pickKeys(brain),
-                        FlowNeuroEngine::specificity,
+                        runCatching { NeuroEngine.interestClusters(brain) }.getOrDefault(emptyList()),
+                        NeuroEngine.pickKeys(brain),
+                        NeuroEngine::specificity,
                         GROUP_COUNT,
                     ),
                 channels =

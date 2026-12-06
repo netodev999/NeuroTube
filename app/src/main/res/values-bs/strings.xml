@@ -165,7 +165,7 @@
     <string name="new_update_available">Novo ažuriranje dostupno</string>
     <string name="update_available_template">%1$s je sada dostupno</string>
     <string name="release_notes">Bilješke o izdanju</string>
-    <string name="update_flow">Ažuriraj NeuroTube</string>
+    <string name="update_neurotube">Ažuriraj NeuroTube</string>
     <string name="maybe_later">Možda kasnije</string>
     <string name="nav_home">Početna</string>
     <string name="nav_shorts">Shorts</string>
@@ -268,7 +268,7 @@
     <string name="peace_and_quiet">Mir i tišina</string>
     <string name="notifications_empty_body">Pregledali ste sve! Nova ažuriranja iz vaših pretplata pojavit će se ovdje.</string>
     <string name="settings_title">Postavke</string>
-    <string name="settings_flow_engine_header">NeuroTube Engine</string>
+    <string name="settings_neurotube_engine_header">NeuroTube Engine</string>
     <string name="settings_active_learning">AKTIVNO UČENJE</string>
     <string name="settings_reset_brain_title">Resetiraj osobinu NeuroTube-a?</string>
     <string name="settings_reset_brain_body">Ovo će potpuno obrisati vaš profil interesa \'NeuroTube Brain\'.\n\n• Sve naučene teme će biti zaboravljene.\n• Osobine ličnosti će biti resetovane na neutralno.\n• Preporuke će se vratiti na zadane vrijednosti.\n\nOva radnja se ne može poništiti.</string>
@@ -347,8 +347,8 @@
     <string name="settings_item_export_data_subtitle">Napravite sigurnosnu kopiju svojih podataka</string>
     <string name="settings_item_import_data">Uvoz podataka</string>
     <string name="settings_item_import_data_subtitle">Obnovite iz sigurnosne kopije ili uvezite iz drugih aplikacija</string>
-    <string name="settings_item_about_flow">O NeuroTube-u</string>
-    <string name="settings_item_about_flow_subtitle">Verzija, Licenca, Doprinosioci</string>
+    <string name="settings_item_about_neurotube">O NeuroTube-u</string>
+    <string name="settings_item_about_neurotube_subtitle">Verzija, Licenca, Doprinosioci</string>
     <string name="settings_region_dialog_title">Odaberite regiju</string>
     <string name="settings_export_success">Podaci uspješno izvezani</string>
     <string name="tap_to_close">Dodirnite da zatvorite</string>
@@ -402,7 +402,7 @@
     <string name="app_icon_picker_subtitle">Odaberite stil ikone pokretača. Promjena stupa na snagu odmah i pokretač će se nakratko osvježiti.</string>
     <string name="app_icon_picker_warning">⚠ Oprez: promjena ikona koristi mehanizam Android sistema koji može nakratko ukloniti prečac aplikacije s početnog ekrana. Dugo pritisnite launcher da ga vratite ako je potrebno.</string>
     <string name="app_icon_apply_toast">Ikona je ažurirana — vaš launcher će se osvježiti</string>
-    <string name="icon_name_flow_red">NeuroTube Crvena</string>
+    <string name="icon_name_neurotube_red">NeuroTube Crvena</string>
     <string name="icon_name_amoled">AMOLED Tamna</string>
     <string name="icon_name_monochrome">Monochrome</string>
     <string name="icon_name_ghost">Duh</string>

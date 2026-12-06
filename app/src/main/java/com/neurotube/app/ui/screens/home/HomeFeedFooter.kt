@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 
 @Composable
-internal fun FlowFeedFooter(
+internal fun NeuroTubeFeedFooter(
     videoCount: Int,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,

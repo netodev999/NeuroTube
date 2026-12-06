@@ -47,7 +47,7 @@ enum class SettingsDestination(
     NOTIFICATIONS("notifications", R.string.settings_header_notifications),
     NETWORK("network", R.string.settings_network_title),
     WELLBEING("wellbeing", R.string.settings_wellbeing_title),
-    ABOUT("about", R.string.settings_item_about_flow),
+    ABOUT("about", R.string.settings_item_about_neurotube),
     DIAGNOSTICS("diagnostics", R.string.settings_item_diagnostics),
     ;
 

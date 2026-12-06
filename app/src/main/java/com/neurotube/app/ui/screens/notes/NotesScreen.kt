@@ -60,11 +60,11 @@ import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
 import com.neurotube.app.ui.components.layout.floatAboveBottomChrome
 import com.neurotube.app.ui.components.layout.navigation.LocalMediaNavigator
 import com.neurotube.app.ui.components.layout.rememberFlowPaneScaffoldDirective
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowNoteEditorDialog
-import com.neurotube.app.ui.components.shared.FlowSelectionAction
-import com.neurotube.app.ui.components.shared.FlowSelectionToolbar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeNoteEditorDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionAction
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionToolbar
 import kotlinx.coroutines.launch
 
 private val PaneCornerInset = 16.dp
@@ -150,11 +150,11 @@ internal fun NotesScreen(
         topBar = {
             when {
                 reordering -> {
-                    FlowTopBar(title = stringResource(R.string.notes_reorder_title), onBack = { reordering = false })
+                    NeuroTubeTopBar(title = stringResource(R.string.notes_reorder_title), onBack = { reordering = false })
                 }
 
                 selecting -> {
-                    FlowTopBar(
+                    NeuroTubeTopBar(
                         title = pluralStringResource(R.plurals.selected_count_template, selectedKeys.size, selectedKeys.size),
                         onBack = ::exitSelection,
                         actions = {
@@ -169,7 +169,7 @@ internal fun NotesScreen(
                 }
 
                 else -> {
-                    FlowTopBar(
+                    NeuroTubeTopBar(
                         title = if (showingDetailAlone) "" else stringResource(R.string.notes_title),
                         onBack = if (showingDetailAlone) ::back else onBackClick,
                         actions = {
@@ -238,7 +238,7 @@ internal fun NotesScreen(
                                 }
                             val note = openNote
                             if (note == null) {
-                                FlowEmptyState(
+                                NeuroTubeEmptyState(
                                     title = stringResource(R.string.notes_pick_title),
                                     icon = Icons.Outlined.StickyNote2,
                                     modifier = paneModifier.fillMaxSize(),
@@ -256,14 +256,14 @@ internal fun NotesScreen(
                     },
                 )
             }
-            FlowSelectionToolbar(
+            NeuroTubeSelectionToolbar(
                 visible = selecting && selectedKeys.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedKeys.size, selectedKeys.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) { delete(selectedNotes) },
-                        FlowSelectionAction(Icons.Outlined.Share, stringResource(R.string.action_share)) { share(selectedNotes) },
-                        FlowSelectionAction(Icons.Default.SwapVert, stringResource(R.string.notes_reorder)) {
+                        NeuroTubeSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) { delete(selectedNotes) },
+                        NeuroTubeSelectionAction(Icons.Outlined.Share, stringResource(R.string.action_share)) { share(selectedNotes) },
+                        NeuroTubeSelectionAction(Icons.Default.SwapVert, stringResource(R.string.notes_reorder)) {
                             exitSelection()
                             viewModel.startReordering()
                             reordering = true
@@ -276,7 +276,7 @@ internal fun NotesScreen(
 
     val editing = editingKey?.let { key -> state.all?.firstOrNull { it.key == key } }
     if (editing != null) {
-        FlowNoteEditorDialog(
+        NeuroTubeNoteEditorDialog(
             initialText = editing.text,
             title = stringResource(if (editing.kind == NoteKind.Video) R.string.note_video_title else R.string.note_channel_title),
             onSave = { text -> viewModel.save(editing, text) },

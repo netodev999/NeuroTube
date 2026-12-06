@@ -44,7 +44,7 @@ import com.neurotube.app.data.model.toVideo
 import com.neurotube.app.data.music.model.MusicTrack
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
 import com.neurotube.app.ui.components.shared.FastScrollbar
-import com.neurotube.app.ui.components.shared.FlowFilterChip
+import com.neurotube.app.ui.components.shared.NeuroTubeFilterChip
 import com.neurotube.app.ui.components.shared.MediaRowAction
 import com.neurotube.app.ui.components.shared.MediaShortCard
 import com.neurotube.app.ui.components.shared.MediaThumbnailDefaults
@@ -89,7 +89,7 @@ internal fun HistoryFilterRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(items = visibleFilters, key = { it.name }) { filter ->
-            FlowFilterChip(
+            NeuroTubeFilterChip(
                 label = filter.label(),
                 selected = selectedFilter == filter,
                 onClick = { onFilterSelected(filter) },
@@ -98,7 +98,7 @@ internal fun HistoryFilterRow(
 
         item(key = "sort") {
             Box {
-                FlowFilterChip(
+                NeuroTubeFilterChip(
                     label = selectedSort.label(),
                     selected = selectedSort != HistorySort.Newest,
                     onClick = { sortExpanded = true },
@@ -122,7 +122,7 @@ internal fun HistoryFilterRow(
 
         item(key = "year") {
             Box {
-                FlowFilterChip(
+                NeuroTubeFilterChip(
                     label = selectedYear?.toString() ?: stringResource(R.string.history_filter_all_years),
                     selected = selectedYear != null,
                     onClick = { yearExpanded = true },

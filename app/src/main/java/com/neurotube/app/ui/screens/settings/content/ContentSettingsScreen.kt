@@ -17,9 +17,9 @@ import com.neurotube.app.ui.components.settings.SettingsTarget
 import com.neurotube.app.ui.components.settings.choice
 import com.neurotube.app.ui.components.settings.nav
 import com.neurotube.app.ui.components.settings.switch
-import com.neurotube.app.ui.components.shared.FlowChoice
+import com.neurotube.app.ui.components.shared.NeuroTubeChoice
 import com.neurotube.app.ui.components.shared.FlowChoiceDialog
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
 import com.neurotube.app.ui.screens.settings.index.ContentIndex
 import com.neurotube.app.ui.screens.settings.index.DestinationIndex
 
@@ -78,7 +78,7 @@ internal fun ContentSettingsScreen(
         group(key = "content.shorts", header = R.string.content_settings_header_shorts) {
             switch(ContentIndex.shortsContent, viewModel.shortsContent, viewModel::setShortsContent)
             row(ContentIndex.channelShortsTab.key) { shape ->
-                FlowSwitchRow(
+                NeuroTubeSwitchRow(
                     title = stringResource(ContentIndex.channelShortsTab.title),
                     supportingText = stringResource(R.string.content_settings_channel_shorts_tab_subtitle),
                     checked = channelShortsTab || shortsContent,
@@ -124,7 +124,7 @@ internal fun ContentSettingsScreen(
                     WatchedThreshold.PERCENT_99,
                     WatchedThreshold.PERCENT_95,
                     WatchedThreshold.PERCENT_90,
-                ).map { FlowChoice(it, watchedThresholdLabel(it)) },
+                ).map { NeuroTubeChoice(it, watchedThresholdLabel(it)) },
             selected = threshold,
             onSelect = viewModel::setWatchedThreshold,
             onDismiss = { showThresholdDialog = false },

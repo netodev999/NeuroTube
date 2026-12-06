@@ -1,7 +1,7 @@
 package com.neurotube.app.utils
 
 import android.util.Log
-import com.neurotube.app.FlowTubeApplication
+import com.neurotube.app.NeuroTubeApplication
 import com.neurotube.app.data.local.MusicAudioQuality
 import com.neurotube.app.data.local.PlayerPreferences
 import com.neurotube.app.innertube.models.YouTubeClient
@@ -64,13 +64,13 @@ object MusicPlayerUtils {
     )
 
     private suspend fun loadAudioSelectionPreferences(): AudioSelectionPreferences {
-        val playerPreferences = PlayerPreferences(FlowTubeApplication.appContext)
+        val playerPreferences = PlayerPreferences(NeuroTubeApplication.appContext)
         return AudioSelectionPreferences(
             preferredAudioLanguage = playerPreferences.preferredAudioLanguage.first(),
             musicAudioQuality =
                 playerPreferences.musicAudioQuality
                     .first()
-                    .resolve(onWifi = NetworkState.isOnWifi(FlowTubeApplication.appContext)),
+                    .resolve(onWifi = NetworkState.isOnWifi(NeuroTubeApplication.appContext)),
         )
     }
 

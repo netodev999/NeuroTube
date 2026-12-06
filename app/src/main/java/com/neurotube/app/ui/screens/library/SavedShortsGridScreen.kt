@@ -23,9 +23,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.R
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.rememberFeedGridLayout
-import com.neurotube.app.ui.components.shared.FlowEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
 import com.neurotube.app.ui.components.shared.MediaShortCard
 import com.neurotube.app.ui.components.shared.ShortCardDefaults
 
@@ -44,7 +44,7 @@ fun SavedShortsGridScreen(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = stringResource(R.string.library_saved_shorts_label),
                 onBack = onBackClick,
             )
@@ -52,7 +52,7 @@ fun SavedShortsGridScreen(
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         if (savedShorts.isEmpty()) {
-            FlowEmptyState(
+            NeuroTubeEmptyState(
                 modifier = Modifier.padding(padding),
                 title = stringResource(R.string.empty_saved_shorts),
                 icon = Icons.Default.PlayArrow,

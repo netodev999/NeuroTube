@@ -244,7 +244,7 @@
     <string name="new_update_available">有新更新</string>
     <string name="update_available_template">%1$s 现已可用</string>
     <string name="release_notes">发行说明</string>
-    <string name="update_flow">更新NeuroTube</string>
+    <string name="update_neurotube">更新NeuroTube</string>
     <string name="maybe_later">也许稍后</string>
     <string name="nav_home">首页</string>
     <string name="nav_shorts">Shorts</string>
@@ -383,7 +383,7 @@
     <string name="peace_and_quiet">一片安静</string>
     <string name="notifications_empty_body">都处理完了！订阅的新动态会显示在这里。</string>
     <string name="settings_title">设置</string>
-    <string name="settings_flow_engine_header">NeuroTube 引擎</string>
+    <string name="settings_neurotube_engine_header">NeuroTube 引擎</string>
     <string name="settings_active_learning">主动学习</string>
     <string name="settings_reset_brain_title">重置 NeuroTube 个性画像？</string>
     <string name="settings_reset_brain_body">这会彻底清除您的“NeuroTube Brain”兴趣画像。\n\n• 所有已学习的主题都会被遗忘。\n• 个性特征会重置为中性。\n• 推荐会恢复为默认状态。\n\n此操作无法撤销。</string>
@@ -476,8 +476,8 @@
     <string name="settings_item_export_data_subtitle">备份您的数据</string>
     <string name="settings_item_import_data">导入数据</string>
     <string name="settings_item_import_data_subtitle">从备份恢复或从其他应用程序导入</string>
-    <string name="settings_item_about_flow">关于NeuroTube</string>
-    <string name="settings_item_about_flow_subtitle">版本、许可证、贡献者</string>
+    <string name="settings_item_about_neurotube">关于NeuroTube</string>
+    <string name="settings_item_about_neurotube_subtitle">版本、许可证、贡献者</string>
     <string name="settings_region_dialog_title">选择地区</string>
     <string name="settings_language_dialog_title">选择应用程序语言</string>
     <string name="settings_language_system_default">系统默认</string>
@@ -553,9 +553,9 @@
     <string name="app_icon_picker_subtitle">选择启动器图标样式。更改立即生效，启动器将短暂刷新。</string>
     <string name="app_icon_picker_warning">注意：切换图标使用 Android 系统机制，可能会暂时从主屏幕上删除应用程序快捷方式。如果需要，长按启动器可将其添加回来。</string>
     <string name="app_icon_apply_toast">图标已更新 - 您的启动器将刷新</string>
-    <string name="icon_name_flow_red">NeuroTube 红色</string>
-    <string name="icon_name_flow_light">NeuroTube Light</string>
-    <string name="icon_name_flow_play">NeuroTube Play</string>
+    <string name="icon_name_neurotube_red">NeuroTube 红色</string>
+    <string name="icon_name_neurotube_light">NeuroTube Light</string>
+    <string name="icon_name_neurotube_play">NeuroTube Play</string>
     <string name="icon_name_amoled">AMOLED 深色</string>
     <string name="icon_name_monochrome">单色</string>
     <string name="icon_name_ghost">幽灵</string>
@@ -1097,12 +1097,12 @@
     <string name="period_six_months">6个月</string>
     <string name="period_one_year">1年</string>
     <string name="import_data_title">导入数据</string>
-    <string name="import_flow_backup_success">NeuroTube 备份导入成功</string>
-    <string name="import_flow_backup_failed_template">无法导入 NeuroTube 备份：%1$s</string>
+    <string name="import_neurotube_backup_success">NeuroTube 备份导入成功</string>
+    <string name="import_neurotube_backup_failed_template">无法导入 NeuroTube 备份：%1$s</string>
     <string name="import_newpipe_failed_template">无法导入 NewPipe 备份：%1$s</string>
     <string name="import_youtube_failed_template">无法导入 YouTube 备份：%1$s</string>
-    <string name="import_flow_backup_item_title">导入NeuroTube备份</string>
-    <string name="import_flow_backup_desc">从 NeuroTube 备份文件恢复您的历史记录、设置和订阅。</string>
+    <string name="import_neurotube_backup_item_title">导入NeuroTube备份</string>
+    <string name="import_neurotube_backup_desc">从 NeuroTube 备份文件恢复您的历史记录、设置和订阅。</string>
     <string name="import_from_newpipe">从 NewPipe 导入</string>
     <string name="import_from_newpipe_desc">从 NewPipe 导出文件 (JSON) 导入订阅。</string>
     <string name="import_from_libretube">从 LibreTube 导入</string>
@@ -1193,7 +1193,7 @@
     <string name="newpipe_extractor_subtitle">核心提取库</string>
     <string name="about_license">许可证</string>
     <string name="about_changelog">变更日志</string>
-    <string name="whats_new_in_flow">NeuroTube 的新功能</string>
+    <string name="whats_new_in_neurotube">NeuroTube 的新功能</string>
     <string name="about_device_info">设备信息</string>
     <string name="gnu_license_full_title">GNU 通用公共许可证</string>
     <string name="loading_ellipsis">加载中...</string>
@@ -1241,7 +1241,7 @@
     <string name="playlist_sort_date_published_oldest">发布日期（最旧）</string>
     <string name="remove_selected_playlist_text">它们将从该播放列表中删除。</string>
     <string name="remove_selected_watch_later_text">它们将从“稍后观看”中移除。</string>
-    <string name="welcome_to_flow">欢迎来到NeuroTube</string>
+    <string name="welcome_to_neurotube">欢迎来到NeuroTube</string>
     <string name="onboarding_subtitle">告诉我们您对什么感兴趣</string>
     <string name="onboarding_instructions">选择至少 3 个主题来个性化您的体验</string>
     <string name="onboarding_interests_title">你喜欢什么？</string>
@@ -1278,7 +1278,7 @@
     <string name="category_creative">创意</string>
     <string name="category_science_nature">科学与自然</string>
     <string name="category_news_current_events">新闻与时事</string>
-    <string name="flow_control_center">NeuroTube 控制中心</string>
+    <string name="neurotube_control_center">NeuroTube 控制中心</string>
     <string name="action_refresh">刷新</string>
     <string name="loading_neural_matrix">正在加载神经矩阵...</string>
     <string name="neural_interest_map_subtitle">你的神经兴趣图</string>
@@ -1322,7 +1322,7 @@
     <string name="stats_topics">主题</string>
     <string name="empty_bubble_cloud_message">观看一些视频来填充您的兴趣星云！</string>
     <string name="export_profile_data">导出画像数据</string>
-    <string name="flow_neural_profile_export_subject">NeuroTube 神经画像导出</string>
+    <string name="neurotube_neural_profile_export_subject">NeuroTube 神经画像导出</string>
     <string name="screen_title_music_library">音乐库</string>
     <string name="header_your_collection">您的收藏</string>
     <string name="subtitle_liked_music">你喜欢的歌曲</string>
@@ -1530,7 +1530,7 @@
     <string name="check_for_updates">检查更新</string>
     <string name="check_for_updates_subtitle">点击查看最新版本</string>
     <string name="checking_for_updates">正在检查更新...</string>
-    <string name="flow_is_up_to_date">NeuroTube 已更新！</string>
+    <string name="neurotube_is_up_to_date">NeuroTube 已更新！</string>
     <string name="update_check_failed">无法检查更新。检查您的连接。</string>
     <string name="export_engine_data">导出引擎画像</string>
     <string name="export_engine_data_subtitle">备份您的 AI 个性和学习数据</string>
@@ -1606,7 +1606,7 @@
     <string name="sync_error_peer_also_receive">另一个设备也设置为接收。将其设置为发送，然后再次扫描。</string>
     <string name="sync_error_qr_expired">此 QR 码已过期。请让另一台设备显示新代码。</string>
     <string name="sync_error_qr_wrong_version">其他设备上的应用程序版本不兼容。</string>
-    <string name="sync_error_qr_not_flow">这看起来不像 NeuroTube 同步代码。</string>
+    <string name="sync_error_qr_not_neurotube">这看起来不像 NeuroTube 同步代码。</string>
     <string name="sync_error_qr_bad_address">同步代码缺少有效的网络地址。</string>
     <string name="auto_backup_title">自动备份</string>
     <string name="auto_backup_subtitle">安排自动备份到文件夹</string>
@@ -1861,7 +1861,7 @@
     <string name="no_match_found">未找到匹配项</string>
     <string name="recognition_error">识别失败</string>
     <string name="try_again">再试一次</string>
-    <string name="search_in_flow">搜索NeuroTube</string>
+    <string name="search_in_neurotube">搜索NeuroTube</string>
     <string name="recognition_search_history">搜索已识别的歌曲</string>
     <string name="recognition_history_empty">已识别的歌曲将出现在此处</string>
     <string name="recognition_clear_history">清除历史记录？</string>

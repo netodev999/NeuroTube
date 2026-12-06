@@ -46,8 +46,8 @@ import com.neurotube.app.R
 import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.nav
 import com.neurotube.app.ui.components.settings.toggleGroup
-import com.neurotube.app.ui.components.shared.FlowColorPickerDialog
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeColorPickerDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.screens.settings.appearance.themeVariantLabel
 import com.neurotube.app.ui.screens.settings.index.CustomThemeIndex
 import com.neurotube.app.ui.theme.CustomTheme
@@ -94,7 +94,7 @@ internal fun CustomThemeEditorScreen(
 
     val savedMessage = stringResource(R.string.settings_custom_theme_saved)
     val useLabel = stringResource(R.string.settings_custom_theme_use)
-    val variantOptions = ThemeVariant.entries.map { FlowToggleOption(it, stringResource(themeVariantLabel(it))) }
+    val variantOptions = ThemeVariant.entries.map { NeuroTubeToggleOption(it, stringResource(themeVariantLabel(it))) }
     val colors = current?.colorsFor(editing)
     val scheme = remember(colors, editing) { colors?.toColorScheme(editing) }
 
@@ -143,7 +143,7 @@ internal fun CustomThemeEditorScreen(
 
     val theme = current ?: return
     pickingRole?.let { role ->
-        FlowColorPickerDialog(
+        NeuroTubeColorPickerDialog(
             title = stringResource(role.labelRes),
             initialArgb = role.read(theme.colorsFor(editing)).toArgb().toLong() and 0xFFFFFFFFL,
             onDismiss = { pickingRole = null },

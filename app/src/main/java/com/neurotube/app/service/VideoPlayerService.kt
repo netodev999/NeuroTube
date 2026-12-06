@@ -18,7 +18,7 @@ import com.neurotube.app.player.EnhancedPlayerManager
 import com.neurotube.app.player.GlobalPlayerState
 import com.neurotube.app.player.PopupPlayerWindow
 import com.neurotube.app.player.error.PlayerDiagnostics
-import com.neurotube.app.utils.FlowCrashHandler
+import com.neurotube.app.utils.NeuroTubeCrashHandler
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -82,17 +82,17 @@ class VideoPlayerService : MediaSessionService() {
         setMediaNotificationProvider(notificationProvider)
         recordForegroundStartFailures("video-service")
 
-        FlowCrashHandler.recordPhase("video-service", "onCreate")
+        NeuroTubeCrashHandler.recordPhase("video-service", "onCreate")
         serviceLog("onCreate")
 
         try {
             val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
-            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FlowTube:VideoPlayerWakeLock")
+            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "NeuroTube:VideoPlayerWakeLock")
             wakeLock?.setReferenceCounted(false)
 
             val wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
             @Suppress("DEPRECATION")
-            wifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL, "FlowTube:VideoPlayerWifiLock")
+            wifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL, "NeuroTube:VideoPlayerWifiLock")
             wifiLock?.setReferenceCounted(false)
         } catch (e: Exception) {
             Log.e(TAG, "Failed to create locks", e)
@@ -125,7 +125,7 @@ class VideoPlayerService : MediaSessionService() {
         startId: Int,
     ): Int {
         val startResult = super.onStartCommand(intent, flags, startId)
-        FlowCrashHandler.recordPhase(
+        NeuroTubeCrashHandler.recordPhase(
             "video-service",
             "onStartCommand action=${intent?.action} startId=$startId",
         )

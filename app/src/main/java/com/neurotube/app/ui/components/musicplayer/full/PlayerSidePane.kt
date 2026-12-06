@@ -24,7 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.ui.components.shared.FlowConnectedToggleGroup
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 
 /** What the side pane beside the wide player shows. */
 internal enum class PlayerSidePaneTab { UP_NEXT, LYRICS }
@@ -57,12 +57,12 @@ internal fun PlayerSidePane(
                 FlowConnectedToggleGroup(
                     options =
                         listOf(
-                            FlowToggleOption(
+                            NeuroTubeToggleOption(
                                 PlayerSidePaneTab.UP_NEXT,
                                 stringResource(R.string.music_player_tab_up_next),
                                 Icons.AutoMirrored.Rounded.QueueMusic,
                             ),
-                            FlowToggleOption(
+                            NeuroTubeToggleOption(
                                 PlayerSidePaneTab.LYRICS,
                                 stringResource(R.string.music_player_tab_lyrics),
                                 Icons.Rounded.Lyrics,

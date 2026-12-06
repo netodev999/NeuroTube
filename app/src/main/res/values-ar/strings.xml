@@ -75,7 +75,7 @@
     <string name="new_update_available">تحديث جديد متاح</string>
     <string name="update_available_template">الإصدار %1$s متاح الأن</string>
     <string name="release_notes">معلومات الإصدار</string>
-    <string name="update_flow">حدث NeuroTube</string>
+    <string name="update_neurotube">حدث NeuroTube</string>
     <string name="maybe_later">لاحقا</string>
     <string name="nav_home">المنزل</string>
     <string name="nav_subs">الإشتراكات</string>
@@ -163,7 +163,7 @@
     <string name="clear_all_notifications">مسح كل الإشعارات</string>
     <string name="delete">حذف</string>
     <string name="settings_title">الإعدادات</string>
-    <string name="settings_flow_engine_header">محرك NeuroTube</string>
+    <string name="settings_neurotube_engine_header">محرك NeuroTube</string>
     <string name="settings_active_learning">التعلم النشط</string>
     <string name="settings_reset_brain_title">إعادة ضبط طابع NeuroTube؟</string>
     <string name="settings_reset_brain_body">سيؤدي هذا إلى مسح ملفك الشخصي في NeuroTube Brain.\n\n• سيتم نسيان المواضيع التي تعلّمها.\n• ستُعاد سمات الشخصية إلى الإعدادات الافتراضية.\n• ستعود التوصيات إلى الإعدادات الافتراضية.\n\nلا يمكن التراجع عن هذا الإجراء.</string>
@@ -223,8 +223,8 @@
     <string name="settings_item_export_data_subtitle">قم بعمل نسخة احتياطية لبياناتك</string>
     <string name="settings_item_import_data">إسترداد البيانات</string>
     <string name="settings_item_import_data_subtitle">استعادة من نسخة احتياطية أو استيراد من تطبيقات أخرى</string>
-    <string name="settings_item_about_flow">عن NeuroTube</string>
-    <string name="settings_item_about_flow_subtitle">الإصدار، الترخيص، المساهمون</string>
+    <string name="settings_item_about_neurotube">عن NeuroTube</string>
+    <string name="settings_item_about_neurotube_subtitle">الإصدار، الترخيص، المساهمون</string>
     <string name="settings_region_dialog_title">إختر البلد</string>
     <string name="settings_export_success">تم تصدير البيانات بنجاح</string>
     <string name="settings_export_failed">فشل التصدير: %1$s</string>
@@ -600,12 +600,12 @@
     <string name="period_six_months">6 أشهر</string>
     <string name="period_one_year">1 سنة</string>
     <string name="import_data_title">استيراد البيانات</string>
-    <string name="import_flow_backup_success">تم استيراد النسخة الاحتياطية من NeuroTube بنجاح</string>
-    <string name="import_flow_backup_failed_template">فشل استيراد نسخة NeuroTube الاحتياطية: %1$s</string>
+    <string name="import_neurotube_backup_success">تم استيراد النسخة الاحتياطية من NeuroTube بنجاح</string>
+    <string name="import_neurotube_backup_failed_template">فشل استيراد نسخة NeuroTube الاحتياطية: %1$s</string>
     <string name="import_newpipe_failed_template">فشل في استرداد نسخة NewPipe الاحتياطية: %1$s</string>
     <string name="import_youtube_failed_template">فشل في استيراد نسخة احتياطية من يوتيوب: %1$s</string>
-    <string name="import_flow_backup_item_title">استيراد نسخة احتياطية من NeuroTube</string>
-    <string name="import_flow_backup_desc">استرد سجلك، إعداداتك و إشتراكاتك من ملف النسخ الاحتياطي لـ NeuroTube.</string>
+    <string name="import_neurotube_backup_item_title">استيراد نسخة احتياطية من NeuroTube</string>
+    <string name="import_neurotube_backup_desc">استرد سجلك، إعداداتك و إشتراكاتك من ملف النسخ الاحتياطي لـ NeuroTube.</string>
     <string name="import_from_newpipe">استرداد من NewPipe</string>
     <string name="import_from_newpipe_desc">إسترداد الإشتراكات من ملف استرداد NewPipe بصيغة (JSON).</string>
     <string name="import_from_libretube">استيراد من LibreTube</string>
@@ -668,7 +668,7 @@
     <string name="newpipe_extractor_subtitle">مكتبة الاستخراج الأساسية</string>
     <string name="about_license">رخصة</string>
     <string name="about_changelog">سجل التغييرات</string>
-    <string name="whats_new_in_flow">ما الجديد في NeuroTube</string>
+    <string name="whats_new_in_neurotube">ما الجديد في NeuroTube</string>
     <string name="about_device_info">معلومات الجهاز</string>
     <string name="gnu_license_full_title">رخصة GNU General Public</string>
     <string name="loading_ellipsis">تحميل…</string>
@@ -707,7 +707,7 @@
     <string name="playlist_empty_desc">أضف مقاطع الفيديو من مشغل الفيديو\nلإنشاء قائمة التشغيل الخاصة بك</string>
     <string name="delete_playlist_dialog_title">هل تريد حذف قائمة التشغيل؟</string>
     <string name="delete_playlist_dialog_text">سيؤدي هذا إلى حذف \'%1$s\' وجميع مقاطع الفيديو فيه بشكل دائم.</string>
-    <string name="welcome_to_flow">مرحبا بك في NeuroTube</string>
+    <string name="welcome_to_neurotube">مرحبا بك في NeuroTube</string>
     <string name="onboarding_subtitle">أخبرنا بما يثير اهتمامك</string>
     <string name="onboarding_instructions">إختر 3 مواضيع على الأقل لتخصيص تجربتك</string>
     <string name="btn_skip_for_now">تخطي الآن</string>
@@ -724,7 +724,7 @@
     <string name="category_creative">الإبداع</string>
     <string name="category_science_nature">العلوم و الطبيعة</string>
     <string name="category_news_current_events">الأخبار و الأحداث الجارية</string>
-    <string name="flow_control_center">مركز تحكم NeuroTube</string>
+    <string name="neurotube_control_center">مركز تحكم NeuroTube</string>
     <string name="action_refresh">إعادة التحميل</string>
     <string name="loading_neural_matrix">جار تحميل دماغ المحتوى…</string>
     <string name="neural_interest_map_subtitle">خريطة إهتماماتك العصبية</string>
@@ -747,7 +747,7 @@
     <string name="stats_topics">المواضيع</string>
     <string name="empty_bubble_cloud_message">شاهد بعض الفيديوهات لتوسيع دائرة اهتمامك!</string>
     <string name="export_profile_data">تصدير بيانات الملف الشخصي</string>
-    <string name="flow_neural_profile_export_subject">تصدير ملف تعريف التدفق العصبي لNeuroTube</string>
+    <string name="neurotube_neural_profile_export_subject">تصدير ملف تعريف التدفق العصبي لNeuroTube</string>
     <string name="screen_title_music_library">مكتبة الموسيقى</string>
     <string name="header_your_collection">مجموعتك</string>
     <string name="subtitle_liked_music">الأغاني المفضلة لديك</string>
@@ -895,7 +895,7 @@
     <string name="check_for_updates">التحقق من وجود تحديثات</string>
     <string name="check_for_updates_subtitle">انقر للتحقق من أحدث إصدار</string>
     <string name="checking_for_updates">جارٍ التحقق من وجود تحديثات…</string>
-    <string name="flow_is_up_to_date">NeuroTube محدث لأخر إصدار!</string>
+    <string name="neurotube_is_up_to_date">NeuroTube محدث لأخر إصدار!</string>
     <string name="update_check_failed">تعذر التحقق من وجود تحديثات. يرجى التحقق من اتصالك بالإنترنت.</string>
     <string name="export_engine_data">تصدير ملف تعريف المحرك</string>
     <string name="export_engine_data_subtitle">قم بعمل نسخة احتياطية من بيانات شخصية الذكاء الاصطناعي وبيانات التعلم الخاصة بك</string>
@@ -1056,7 +1056,7 @@
     <string name="settings_item_time_management">إدارة الوقت</string>
     <string name="settings_item_time_management_subtitle">إحصائيات الاستخدام، تذكيرات وقت النوم</string>
     <string name="app_icon_apply_toast">تم تحديث الأيقونة - سيتم تحديث مشغل التطبيقات الخاص بك</string>
-    <string name="icon_name_flow_red">أحمر NeuroTube</string>
+    <string name="icon_name_neurotube_red">أحمر NeuroTube</string>
     <string name="icon_name_dynamic">ألوان ديناميكية</string>
     <string name="player_nav_btn_subtitle">إظهار أزرار الفيديو التالي و السابق في المشغل المصغر</string>
     <string name="lyrics_provider_title">مُقدّم كلمات الأغاني</string>
@@ -1418,7 +1418,7 @@
     <string name="appearance_system_defaults_subtitle">إختر السمة التي سيتم استخدامها عند تبديل جهازك بين الوضع الفاتح والوضع الداكن.</string>
     <string name="appearance_system_light_theme">الوضع الفاتح</string>
     <string name="appearance_system_dark_theme">الوضع الداكن</string>
-    <string name="icon_name_flow_light">فاتح NeuroTube</string>
+    <string name="icon_name_neurotube_light">فاتح NeuroTube</string>
     <string name="icon_name_material_sky">سماوي Material</string>
     <string name="icon_name_material_mint">نعناع Material</string>
     <string name="theme_name_material_you">الألوان الديناميكية</string>
@@ -1618,7 +1618,7 @@
     <string name="content_settings_share_without_text_subtitle">شارك فقط رابط الفيديو، بدون رسالة \"شاهد هذا الفيديو\"</string>
     <string name="deep_focus_save_history_title">حفظ إلي سجل المشاهدة</string>
     <string name="deep_focus_save_history_subtitle">الاحتفاظ بسجل المشاهدة دون استخدامه لتحسين التوصيات</string>
-    <string name="icon_name_flow_play">زر تشغيل</string>
+    <string name="icon_name_neurotube_play">زر تشغيل</string>
     <string name="player_appearance_controls_while_loading_subtitle">إظهار عناصر التحكم قبل اكتمال تحميل الفيديو</string>
     <string name="content_settings_watched_threshold_90">تم تشغيل 90%</string>
     <string name="content_settings_watched_threshold_95">تم تشغيل 95%</string>
@@ -1644,7 +1644,7 @@
     <string name="no_match_found">لم يتم العثور على تطابق</string>
     <string name="recognition_error">فشل التعرف</string>
     <string name="try_again">إعادة المحاولة</string>
-    <string name="search_in_flow">ابحث في NeuroTube</string>
+    <string name="search_in_neurotube">ابحث في NeuroTube</string>
     <string name="player_appearance_controls_while_loading_title">التحكم أثناء تحميل الفيديو</string>
     <string name="content_settings_watched_threshold_title">وضع علامة تمت مشاهدته عند</string>
     <string name="content_settings_watched_threshold_dialog_body">مقدار ما يجب مشاهدته من الفيديو حتى يُحتسب كمشاهد.</string>
@@ -1720,7 +1720,7 @@
     <string name="sync_error_peer_also_receive">الجهاز الآخر جاهز أيضاً على وضع الاستقبال. قم بضبطه على وضع الإرسال، ثم قم بالمسح الضوئي مرة أخرى.</string>
     <string name="sync_error_qr_expired">انتهت صلاحية هذا الرمز. اطلب من الجهاز الآخر إنشاء رمز جديد. إذا استمرت صلاحية الرموز في الانتهاء على الفور، فتحقق من صحة التاريخ والوقت على كلا الجهازين.</string>
     <string name="sync_error_qr_wrong_version">إصدار التطبيق غير متوافق على الجهاز الآخر.</string>
-    <string name="sync_error_qr_not_flow">هذه ليست بيانات اتصال صالحة لـ NeuroTube.</string>
+    <string name="sync_error_qr_not_neurotube">هذه ليست بيانات اتصال صالحة لـ NeuroTube.</string>
     <string name="sync_error_qr_bad_address">بيانات الاتصال تفتقد إلى عنوان شبكة صالح.</string>
     <string name="upcoming_video_starts_in">يبدأ خلال</string>
     <string name="player_settings_header_video">فيديو</string>
@@ -1910,7 +1910,7 @@
     <string name="ui_in_library">في المكتبة</string>
     <string name="ui_options">الخيارات</string>
     <string name="ui_selected">محدد</string>
-    <string name="ui_flowtube_logo">شعار NeuroTube</string>
+    <string name="ui_neurotube_logo">شعار NeuroTube</string>
     <string name="ui_back">تراجع</string>
     <string name="ui_add_songs">إضافة أغاني</string>
     <string name="ui_close_search">إغلاق البحث</string>
@@ -2109,7 +2109,7 @@
     <string name="discord_error_not_initialized">لم يتم تهيئة ميزة \"الحضور الغني\" في ديسكورد.</string>
     <string name="discord_error_enable_before_connect">‏قم بتفعيل خاصية \"الحضور الغني\" في ديسكورد قبل ربط الحساب.</string>
     <string name="discord_error_unavailable">خاصية \"الحضور الغني\" في ديسكورد غير متاحة في هذه النسخة.</string>
-    <string name="discord_error_open_flow">افتح تطبيق NeuroTube قبل الاتصال بـ Discord.</string>
+    <string name="discord_error_open_neurotube">افتح تطبيق NeuroTube قبل الاتصال بـ Discord.</string>
     <string name="discord_error_connection_in_progress">‎تم بالفعل إنشاء اتصال عبر ديسكورد.</string>
     <string name="discord_error_login_timeout">انتهت مهلة تسجيل الدخول إلى Discord.</string>
     <string name="discord_error_login_cancelled">تم إلغاء اتصال Discord.</string>
@@ -2188,7 +2188,7 @@
     <string name="tv_music_no_lyrics">لم يتم العثور على كلمات</string>
     <string name="tv_music_radio">Radio</string>
     <string name="tv_settings_appearance">المظهر</string>
-    <string name="tv_settings_flow_engine">محرك NeuroTube</string>
+    <string name="tv_settings_neurotube_engine">محرك NeuroTube</string>
     <string name="tv_settings_sync">مزامنة الأجهزة</string>
     <string name="tv_player_queue">‪قائمة الانتظار</string>
     <string name="tv_sync_qr_session_active">يبقى هذا الرمز نشطًا طالما أن هذه الشاشة مفتوحة.</string>
@@ -3046,7 +3046,7 @@
         <item quantity="other">ستتم إزالة %d إشعار. لا يمكنك التراجع عن ذلك.</item>
     </plurals>
     <string name="onboarding_channels_results_header">القنوات</string>
-    <string name="onboarding_import_source_flow">النسخ الاحتياطي لـ NeuroTube</string>
+    <string name="onboarding_import_source_neurotube">النسخ الاحتياطي لـ NeuroTube</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">كل شئ هنا اختياري. تحتوي الإعدادات على نفس خيارات الاستيراد.</string>
     <string name="onboarding_import_done">تم الاستيراد</string>
@@ -3605,7 +3605,7 @@
     <string name="settings_backup_tab_auto">تلقائي</string>
     <string name="settings_backup_full">نسخة احتياطية كاملة</string>
     <string name="settings_backup_individual">عمليات تصدير منفصلة</string>
-    <string name="settings_backup_restore_flow">استعادة من NeuroTube</string>
+    <string name="settings_backup_restore_neurotube">استعادة من NeuroTube</string>
     <string name="settings_backup_source_youtube">YouTube و Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

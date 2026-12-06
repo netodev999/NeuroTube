@@ -6,11 +6,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
 
 @Composable
 internal fun HomeFeedDisabledState(modifier: Modifier = Modifier) {
-    FlowEmptyState(
+    NeuroTubeEmptyState(
         title = stringResource(R.string.content_settings_home_feed_disabled_title),
         subtitle = stringResource(R.string.content_settings_home_feed_disabled_body),
         icon = Icons.Outlined.SmartDisplay,

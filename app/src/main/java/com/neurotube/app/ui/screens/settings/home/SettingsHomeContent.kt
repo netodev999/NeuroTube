@@ -4,22 +4,22 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.stringResource
 import com.neurotube.app.BuildConfig
 import com.neurotube.app.R
-import com.neurotube.app.data.recommendation.FlowPersona
+import com.neurotube.app.data.recommendation.NeuroPersona
 import com.neurotube.app.ui.components.settings.SettingsDestination
 import com.neurotube.app.ui.components.settings.SettingsGroupScope
 import com.neurotube.app.ui.components.settings.SettingsListScope
 import com.neurotube.app.ui.components.settings.SettingsTarget
 import com.neurotube.app.ui.components.settings.nav
 import com.neurotube.app.ui.components.settings.switch
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
 import com.neurotube.app.ui.screens.settings.index.DestinationIndex
 import com.neurotube.app.ui.screens.settings.index.HomeIndex
 
 @Immutable
 internal data class SettingsHomeState(
     val selected: SettingsDestination?,
-    val persona: FlowPersona?,
+    val persona: NeuroPersona?,
     val deepFocus: DeepFocusState,
     /** Name of the signed-in YouTube account, or null when signed out. */
     val accountName: String?,
@@ -68,9 +68,9 @@ internal fun SettingsListScope.homeContent(
         )
     }
 
-    group(key = "home.engine", header = R.string.settings_flow_engine_header) {
+    group(key = "home.engine", header = R.string.settings_neurotube_engine_header) {
         row(HomeIndex.deepFocus.key) { shape ->
-            FlowSwitchRow(
+            NeuroTubeSwitchRow(
                 title = stringResource(HomeIndex.deepFocus.title),
                 supportingText = deepFocusStatus(state.deepFocus) ?: stringResource(R.string.deep_focus_mode_subtitle),
                 checked = state.deepFocus.active,
@@ -80,7 +80,7 @@ internal fun SettingsListScope.homeContent(
             )
         }
         row(HomeIndex.deepFocusDuration.key) { shape ->
-            FlowNavRow(
+            NeuroTubeNavRow(
                 title = stringResource(HomeIndex.deepFocusDuration.title),
                 supportingText = deepFocusDurationLabel(state.deepFocus.expireHours),
                 onClick = actions.onDurationClick,

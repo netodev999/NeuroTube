@@ -41,11 +41,11 @@ import com.neurotube.app.ui.components.settings.SettingsGroupScope
 import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.notice
 import com.neurotube.app.ui.components.settings.switch
-import com.neurotube.app.ui.components.shared.FlowActionButton
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowMorphingPortrait
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowProgressBanner
+import com.neurotube.app.ui.components.shared.NeuroTubeActionButton
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeMorphingPortrait
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeProgressBanner
 import com.neurotube.app.ui.screens.settings.index.HomeIndex
 
 private val PortraitSize = 72.dp
@@ -110,7 +110,7 @@ internal fun YouTubeAccountScreen(
         }
         (importState as? AccountImportState.Running)?.let { running ->
             item("account.import.progress") {
-                FlowProgressBanner(
+                NeuroTubeProgressBanner(
                     headline = stringResource(running.step.titleRes()),
                     current = running.current,
                     total = running.total,
@@ -192,13 +192,13 @@ internal fun YouTubeAccountScreen(
     confirmRemove?.let { id ->
         val target = accounts.firstOrNull { it.identity() == id }
         if (target != null) {
-            FlowAlertDialog(
+            NeuroTubeAlertDialog(
                 onDismissRequest = { confirmRemove = null },
                 icon = { Icon(Icons.Outlined.DeleteOutline, contentDescription = null) },
                 title = { Text(stringResource(R.string.youtube_account_remove_confirm, target.name)) },
                 text = { Text(stringResource(R.string.youtube_account_remove_confirm_body)) },
                 confirmButton = {
-                    FlowActionButton(
+                    NeuroTubeActionButton(
                         text = stringResource(R.string.youtube_account_remove),
                         onClick = {
                             confirmRemove = null
@@ -218,13 +218,13 @@ internal fun YouTubeAccountScreen(
     }
 
     if (confirmSignOut) {
-        FlowAlertDialog(
+        NeuroTubeAlertDialog(
             onDismissRequest = { confirmSignOut = false },
             icon = { Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null) },
             title = { Text(stringResource(R.string.youtube_account_sign_out_confirm)) },
             text = { Text(stringResource(R.string.youtube_account_sign_out_confirm_body)) },
             confirmButton = {
-                FlowActionButton(
+                NeuroTubeActionButton(
                     text = stringResource(R.string.youtube_account_sign_out),
                     onClick = {
                         confirmSignOut = false
@@ -252,7 +252,7 @@ private fun AccountStatus(
         verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
     ) {
         if (account != null) {
-            FlowMorphingPortrait(
+            NeuroTubeMorphingPortrait(
                 imageUrl = account.thumbnailUrl.orEmpty(),
                 fallback = account.name,
                 diameter = PortraitSize,
@@ -290,7 +290,7 @@ private fun SettingsGroupScope.signInRow(
     enabled: Boolean,
     onClick: () -> Unit,
 ) = row(HomeIndex.account.key) { shape ->
-    FlowNavRow(
+    NeuroTubeNavRow(
         title = stringResource(R.string.youtube_account_sign_in),
         supportingText = stringResource(R.string.youtube_account_subtitle),
         onClick = onClick,
@@ -302,7 +302,7 @@ private fun SettingsGroupScope.signInRow(
 
 private fun SettingsGroupScope.signOutRow(onClick: () -> Unit) =
     row("account.sign_out") { shape ->
-        FlowNavRow(
+        NeuroTubeNavRow(
             title = stringResource(R.string.youtube_account_sign_out),
             onClick = onClick,
             showChevron = false,
@@ -320,7 +320,7 @@ private fun SettingsGroupScope.importRow(
     onClick: () -> Unit,
 ) = row("account.import") { shape ->
     val running = state as? AccountImportState.Running
-    FlowNavRow(
+    NeuroTubeNavRow(
         title = stringResource(R.string.youtube_account_import_title),
         supportingText =
             running

@@ -50,7 +50,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
 import com.neurotube.app.utils.readPlainText
 import kotlinx.coroutines.launch
 
@@ -119,7 +119,7 @@ internal fun SyncSelectContent(
 
     SyncRowGroup(count = COLLECTION_KEYS.size) { index, shape ->
         val key = COLLECTION_KEYS[index]
-        FlowSwitchRow(
+        NeuroTubeSwitchRow(
             title = collectionLabel(key),
             supportingText = collectionDescription(key),
             checked = key in selected,

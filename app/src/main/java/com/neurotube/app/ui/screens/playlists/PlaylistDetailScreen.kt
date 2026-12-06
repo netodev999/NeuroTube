@@ -40,11 +40,11 @@ import com.neurotube.app.ui.components.library.PlaylistHeaderPane
 import com.neurotube.app.ui.components.library.PlaylistSearchBar
 import com.neurotube.app.ui.components.library.PlaylistSortChip
 import com.neurotube.app.ui.components.library.PlaylistSortOrder
-import com.neurotube.app.ui.components.shared.FlowErrorState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowSelectionAction
-import com.neurotube.app.ui.components.shared.FlowSelectionToolbar
-import com.neurotube.app.ui.components.shared.FlowSidePanes
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionAction
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionToolbar
+import com.neurotube.app.ui.components.shared.NeuroTubeSidePanes
 import com.neurotube.app.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import com.neurotube.app.ui.components.shared.rememberFlowPaneState
 import com.neurotube.app.ui.components.shared.rememberReorderableLazyListState
@@ -205,11 +205,11 @@ fun PlaylistDetailScreen(
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 uiState.isLoading -> {
-                    FlowLoadingIndicator()
+                    NeuroTubeLoadingIndicator()
                 }
 
                 uiState.errorMessage != null -> {
-                    FlowErrorState(error = uiState.errorMessage.orEmpty(), onRetry = viewModel::retry)
+                    NeuroTubeErrorState(error = uiState.errorMessage.orEmpty(), onRetry = viewModel::retry)
                 }
 
                 else -> {
@@ -249,7 +249,7 @@ fun PlaylistDetailScreen(
                             header = header,
                         )
                     }
-                    FlowSidePanes(
+                    NeuroTubeSidePanes(
                         panes = panes,
                         sidePaneWidth = HeaderPaneWidth,
                         sidePane = {
@@ -270,12 +270,12 @@ fun PlaylistDetailScreen(
                     )
                 }
             }
-            FlowSelectionToolbar(
+            NeuroTubeSelectionToolbar(
                 visible = selectionMode && selectedIds.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.remove)) {
+                        NeuroTubeSelectionAction(Icons.Outlined.Delete, stringResource(R.string.remove)) {
                             dialog = PlaylistDialog.RemoveSelected(selectedIds)
                         },
                     ),

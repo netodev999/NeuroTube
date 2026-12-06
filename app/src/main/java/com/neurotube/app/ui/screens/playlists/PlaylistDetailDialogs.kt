@@ -22,7 +22,7 @@ import com.neurotube.app.data.model.PlaylistInfo
 import com.neurotube.app.ui.components.shared.CollectionEditDialog
 import com.neurotube.app.ui.components.shared.CollectionTarget
 import com.neurotube.app.ui.components.shared.DeleteCollectionDialog
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
 import com.neurotube.app.ui.components.shared.MergeIntoCollectionSheet
 
 /** The dialog or sheet the playlist page has open, if any. */
@@ -114,7 +114,7 @@ internal fun PlaylistDetailDialogs(
 
         PlaylistDialog.DownloadAll -> {
             val count = uiState.videos.size
-            FlowAlertDialog(
+            NeuroTubeAlertDialog(
                 onDismissRequest = onDismiss,
                 icon = { Icon(Icons.Default.Download, contentDescription = null) },
                 title = { Text(stringResource(R.string.download_all)) },
@@ -133,7 +133,7 @@ internal fun PlaylistDetailDialogs(
 
         is PlaylistDialog.RemoveSelected -> {
             val count = dialog.ids.size
-            FlowAlertDialog(
+            NeuroTubeAlertDialog(
                 onDismissRequest = onDismiss,
                 icon = { Icon(Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                 title = { Text(pluralStringResource(R.plurals.remove_selected_videos_title, count, count)) },

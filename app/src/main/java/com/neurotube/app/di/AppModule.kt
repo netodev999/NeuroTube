@@ -15,7 +15,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import com.neurotube.app.BuildConfig
 import com.neurotube.app.data.localmedia.MediaStoreThumbnailFetcher
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.innertube.YouTube
 import com.neurotube.app.player.cache.PlayerCacheManager
 import okhttp3.OkHttpClient
@@ -37,9 +37,9 @@ object AppModule {
     /** Delegates to the legacy singleton so injected consumers share the one engine the app already runs. */
     @Provides
     @Singleton
-    fun provideFlowNeuroEngine(
+    fun provideNeuroEngine(
         @ApplicationContext context: Context,
-    ): FlowNeuroEngine = FlowNeuroEngine.getInstance(context)
+    ): NeuroEngine = NeuroEngine.getInstance(context)
 
     @Provides
     @Singleton

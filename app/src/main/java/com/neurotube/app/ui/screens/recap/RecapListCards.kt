@@ -23,7 +23,7 @@ import com.neurotube.app.data.stats.RankedKind
 import com.neurotube.app.data.stats.VideoRecap
 import com.neurotube.app.data.stats.ViewFormat
 import com.neurotube.app.ui.components.layout.navigation.LocalMediaNavigator
-import com.neurotube.app.ui.components.shared.FlowSegmentedGap
+import com.neurotube.app.ui.components.shared.NeuroTubeSegmentedGap
 import com.neurotube.app.ui.components.shared.flowArtistShape
 import com.neurotube.app.ui.components.shared.flowRowGroupShape
 import com.neurotube.app.ui.components.stats.StatBigNumber
@@ -63,7 +63,7 @@ private fun RankedRows(
     value: @Composable (RankedItem) -> String,
 ) {
     val navigator = LocalMediaNavigator.current
-    Column(verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap)) {
+    Column(verticalArrangement = Arrangement.spacedBy(NeuroTubeSegmentedGap)) {
         items.forEachIndexed { index, item ->
             val link = item.link()
             StatRankRow(

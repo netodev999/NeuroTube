@@ -18,7 +18,7 @@ import com.neurotube.app.data.model.ShortLinkedVideo
 import com.neurotube.app.data.model.ShortVideo
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.model.toVideo
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.InteractionType
 import com.neurotube.app.data.repository.YouTubeRepository
 import com.neurotube.app.data.shorts.ShortAudioTrack
@@ -405,7 +405,7 @@ class ShortsViewModel
                 } else {
                     playlistRepository.addToSavedShorts(video)
                     runCatching {
-                        FlowNeuroEngine.onVideoInteraction(video.copy(isShort = true), InteractionType.SAVED)
+                        NeuroEngine.onVideoInteraction(video.copy(isShort = true), InteractionType.SAVED)
                     }
                 }
             }
@@ -447,8 +447,8 @@ class ShortsViewModel
                 )
                 signal ?: return@launch
                 runCatching {
-                    FlowNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
-                    FlowNeuroEngine.recordSeenShorts(listOf(video.id))
+                    NeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
+                    NeuroEngine.recordSeenShorts(listOf(video.id))
                 }.onFailure { e -> Log.w(TAG, "Failed to record abandoned short in FlowNeuro", e) }
             }
         }
@@ -465,8 +465,8 @@ class ShortsViewModel
                 watchHistory.save(short, signal.position, signal.safeDuration)
 
                 runCatching {
-                    FlowNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
-                    FlowNeuroEngine.recordSeenShorts(listOf(video.id))
+                    NeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
+                    NeuroEngine.recordSeenShorts(listOf(video.id))
                 }.onFailure { e -> Log.w(TAG, "Failed to record watched short in FlowNeuro", e) }
             }
         }
@@ -506,7 +506,7 @@ class ShortsViewModel
         fun wantMoreLikeThis(short: ShortVideo) {
             viewModelScope.launch(PerformanceDispatcher.networkIO) {
                 try {
-                    FlowNeuroEngine.onVideoInteraction(short.toVideo(), InteractionType.LIKED)
+                    NeuroEngine.onVideoInteraction(short.toVideo(), InteractionType.LIKED)
                     val page = feed.chainFrom(short)
                     if (queue?.mergeDiscovery(page) != ShortsQueueChange.None) publishQueue()
                     _snackbarMessage.value = context.getString(R.string.shorts_showing_more_like_this)
@@ -533,7 +533,7 @@ class ShortsViewModel
                 try {
                     val channelId = short.channelId
                     check(channelId.isNotBlank()) { context.getString(R.string.channel_metadata_unavailable) }
-                    FlowNeuroEngine.blockChannel(context, channelId)
+                    NeuroEngine.blockChannel(context, channelId)
                     videoStats.onAction(LedgerAction.BLOCK_CHANNEL)
                     dropChannel(channelId)
                     FeedInvalidationBus.emit(FeedInvalidationBus.Event.ChannelBlocked(channelId, short.id))
@@ -554,7 +554,7 @@ class ShortsViewModel
             viewModelScope.launch(PerformanceDispatcher.networkIO) {
                 try {
                     val video = short.toVideo()
-                    FlowNeuroEngine.markNotInterested(video)
+                    NeuroEngine.markNotInterested(video)
                     videoStats.onAction(LedgerAction.NOT_INTERESTED)
                     FeedInvalidationBus.emit(FeedInvalidationBus.Event.NotInterested(video.id, video.channelId))
 

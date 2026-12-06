@@ -41,7 +41,7 @@ import com.neurotube.app.account.titleRes
 import com.neurotube.app.data.backup.BackupOperation
 import com.neurotube.app.data.backup.ImportKind
 import com.neurotube.app.data.backup.ImportSource
-import com.neurotube.app.ui.components.shared.FlowProgressBanner
+import com.neurotube.app.ui.components.shared.NeuroTubeProgressBanner
 
 private val TileSpacing = 10.dp
 private val TilePadding = 16.dp
@@ -86,7 +86,7 @@ internal fun ImportStep(
             header()
             (importOperation as? BackupOperation.Running)?.let { running ->
                 item(key = "progress") {
-                    FlowProgressBanner(
+                    NeuroTubeProgressBanner(
                         headline = running.headline,
                         current = running.current,
                         total = running.total,
@@ -96,7 +96,7 @@ internal fun ImportStep(
             }
             (accountImportState as? AccountImportState.Running)?.let { running ->
                 item(key = "account.progress") {
-                    FlowProgressBanner(
+                    NeuroTubeProgressBanner(
                         headline = stringResource(running.step.titleRes()),
                         current = running.current,
                         total = running.total,

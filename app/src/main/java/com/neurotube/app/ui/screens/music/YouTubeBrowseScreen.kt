@@ -30,14 +30,14 @@ import com.neurotube.app.innertube.models.PlaylistItem
 import com.neurotube.app.innertube.models.SongItem
 import com.neurotube.app.ui.components.currentGridThumbnailHeight
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.music.item.MusicCollectionCard
 import com.neurotube.app.ui.components.music.item.MusicItemDensity
 import com.neurotube.app.ui.components.music.item.MusicTrackItem
 import com.neurotube.app.ui.components.music.section.MusicShelf
 import com.neurotube.app.ui.components.music.section.MusicTrackShelf
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
 import com.neurotube.app.ui.components.shared.ShimmerGridItem
 import com.neurotube.app.ui.components.shared.ShimmerHost
 import com.neurotube.app.ui.components.shared.ShimmerSectionTitle
@@ -63,7 +63,7 @@ fun YouTubeBrowseScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = uiState.title ?: stringResource(R.string.title_browse),
                 onBack = onBackClick,
             )
@@ -105,14 +105,14 @@ fun YouTubeBrowseScreen(
                 }
 
                 uiState.error != null -> {
-                    FlowErrorState(
+                    NeuroTubeErrorState(
                         error = uiState.error ?: stringResource(R.string.unknown_error),
                         onRetry = { viewModel.retry() },
                     )
                 }
 
                 uiState.sections.isEmpty() -> {
-                    FlowEmptyState(title = stringResource(R.string.empty_browse_content))
+                    NeuroTubeEmptyState(title = stringResource(R.string.empty_browse_content))
                 }
 
                 else -> {

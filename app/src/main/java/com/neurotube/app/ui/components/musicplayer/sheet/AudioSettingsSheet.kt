@@ -29,12 +29,12 @@ import com.neurotube.app.player.EnhancedMusicPlayerManager
 import com.neurotube.app.ui.components.equalizer.EqQuickPanel
 import com.neurotube.app.ui.components.equalizer.PanelRow
 import com.neurotube.app.ui.components.layout.navigation.LocalMediaNavigator
-import com.neurotube.app.ui.components.shared.FlowModalSheetDefaults
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowRowGroup
-import com.neurotube.app.ui.components.shared.FlowSectionHeader
-import com.neurotube.app.ui.components.shared.FlowSheetHeader
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeModalSheetDefaults
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeRowGroup
+import com.neurotube.app.ui.components.shared.NeuroTubeSectionHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSheetHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
 import com.neurotube.app.ui.components.shared.flowRowGroupShape
 import com.neurotube.app.ui.components.shared.rememberFlowSheetState
 import kotlinx.coroutines.launch
@@ -60,8 +60,8 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberFlowSheetState(),
-        modifier = FlowModalSheetDefaults.modifier,
-        contentWindowInsets = FlowModalSheetDefaults.contentWindowInsets,
+        modifier = NeuroTubeModalSheetDefaults.modifier,
+        contentWindowInsets = NeuroTubeModalSheetDefaults.contentWindowInsets,
     ) {
         Column(
             modifier =
@@ -70,9 +70,9 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = 24.dp),
         ) {
-            FlowSheetHeader(title = stringResource(R.string.audio_settings_title), onClose = onDismiss, showDragHandle = false)
+            NeuroTubeSheetHeader(title = stringResource(R.string.audio_settings_title), onClose = onDismiss, showDragHandle = false)
 
-            FlowSectionHeader(stringResource(R.string.equalizer))
+            NeuroTubeSectionHeader(stringResource(R.string.equalizer))
             EqQuickPanel(
                 onEdit = {
                     onDismiss()
@@ -80,8 +80,8 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                 },
             )
 
-            FlowSectionHeader(stringResource(R.string.label_tempo_pitch))
-            FlowRowGroup {
+            NeuroTubeSectionHeader(stringResource(R.string.label_tempo_pitch))
+            NeuroTubeRowGroup {
                 PanelRow(shape = flowRowGroupShape(0, TEMPO_ROWS)) {
                     SliderRow(
                         label = stringResource(R.string.template_speed, (speed * 100).roundToInt()),
@@ -100,7 +100,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                         steps = PITCH_STEPS,
                     )
                 }
-                FlowNavRow(
+                NeuroTubeNavRow(
                     title = stringResource(R.string.action_reset),
                     onClick = {
                         EnhancedMusicPlayerManager.setPlaybackSpeed(1f)
@@ -112,8 +112,8 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                 )
             }
 
-            FlowRowGroup(modifier = Modifier.padding(top = 16.dp)) {
-                FlowSwitchRow(
+            NeuroTubeRowGroup(modifier = Modifier.padding(top = 16.dp)) {
+                NeuroTubeSwitchRow(
                     title = stringResource(R.string.music_normalize_volume_title),
                     supportingText = stringResource(R.string.music_normalize_volume_desc),
                     checked = normalizationEnabled,

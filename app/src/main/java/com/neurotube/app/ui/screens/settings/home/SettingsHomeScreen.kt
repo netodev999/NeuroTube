@@ -31,10 +31,10 @@ import com.neurotube.app.ui.components.settings.SettingEntry
 import com.neurotube.app.ui.components.settings.SettingsDestination
 import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.SettingsTarget
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowChoice
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeChoice
 import com.neurotube.app.ui.components.shared.FlowChoiceDialog
-import com.neurotube.app.ui.components.shared.FlowSearchField
+import com.neurotube.app.ui.components.shared.NeuroTubeSearchField
 import com.neurotube.app.ui.screens.settings.index.DestinationIndex
 import com.neurotube.app.ui.screens.settings.index.HomeIndex
 import com.neurotube.app.ui.screens.settings.index.SettingsSearch
@@ -96,7 +96,7 @@ internal fun SettingsHomeScreen(
         highlight = highlight,
         snackbarHostState = snackbarHostState,
         header = {
-            FlowSearchField(
+            NeuroTubeSearchField(
                 query = query,
                 onQueryChange = { query = it },
                 placeholder = stringResource(R.string.ui_search_settings),
@@ -140,7 +140,7 @@ internal fun SettingsHomeScreen(
             title = stringResource(R.string.deep_focus_dialog_title),
             description = stringResource(R.string.deep_focus_dialog_body),
             icon = Icons.Outlined.Timer,
-            options = DeepFocusDurations.map { FlowChoice(it, deepFocusDurationLabel(it)) },
+            options = DeepFocusDurations.map { NeuroTubeChoice(it, deepFocusDurationLabel(it)) },
             selected = deepFocus.expireHours,
             onSelect = viewModel::setDeepFocusExpireHours,
             onDismiss = { showDurationDialog = false },
@@ -161,7 +161,7 @@ private fun UpdateCheckFeedback(
     snackbarHostState: SnackbarHostState,
     onConsumed: () -> Unit,
 ) {
-    val upToDate = stringResource(R.string.flow_is_up_to_date)
+    val upToDate = stringResource(R.string.neurotube_is_up_to_date)
     val failed = stringResource(R.string.update_check_failed)
     LaunchedEffect(state) {
         val message =

@@ -19,8 +19,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.innertube.pages.renderer.CommunityPost
-import com.neurotube.app.ui.components.shared.FlowFeedProgress
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeFeedProgress
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.screens.channel.ChannelRequestErrorState
 
 @Composable
@@ -47,7 +47,7 @@ internal fun ChannelCommunityPosts(
         when {
             isLoading && posts.isEmpty() -> {
                 item(key = "posts_loading") {
-                    FlowLoadingIndicator(modifier = Modifier.fillParentMaxSize())
+                    NeuroTubeLoadingIndicator(modifier = Modifier.fillParentMaxSize())
                 }
             }
 
@@ -102,7 +102,7 @@ internal fun ChannelCommunityPosts(
                     item(key = "posts_load_more") {
                         LaunchedEffect(posts.size) { onLoadMore() }
                         if (isLoadingMore) {
-                            FlowFeedProgress()
+                            NeuroTubeFeedProgress()
                         } else {
                             Spacer(Modifier.height(16.dp))
                         }

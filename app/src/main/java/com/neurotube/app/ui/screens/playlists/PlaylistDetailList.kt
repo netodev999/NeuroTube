@@ -22,8 +22,8 @@ import com.neurotube.app.data.model.Video
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
 import com.neurotube.app.ui.components.library.PlaylistVideoRow
 import com.neurotube.app.ui.components.library.libraryListThumbnailWidth
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.components.shared.ReorderableLazyListState
 import com.neurotube.app.ui.components.shared.animateMediaListItem
 
@@ -62,7 +62,7 @@ internal fun PlaylistDetailList(
             if (header != null) item(key = "playlist-header", contentType = "header") { header() }
             if (videos.isEmpty() && mode.searchQuery.isNotBlank()) {
                 item(key = "playlist-no-results", contentType = "empty") {
-                    FlowEmptyState(
+                    NeuroTubeEmptyState(
                         title = stringResource(R.string.playlist_search_no_results, mode.searchQuery.trim()),
                         icon = Icons.Outlined.SearchOff,
                     )
@@ -71,7 +71,7 @@ internal fun PlaylistDetailList(
                 item(key = "playlist-empty", contentType = "empty") {
                     when {
                         mode.isLikes -> {
-                            FlowEmptyState(
+                            NeuroTubeEmptyState(
                                 title = stringResource(R.string.liked_videos_empty_title),
                                 subtitle = stringResource(R.string.liked_videos_empty_body),
                                 icon = Icons.Outlined.ThumbUp,
@@ -79,7 +79,7 @@ internal fun PlaylistDetailList(
                         }
 
                         mode.isWatchLater -> {
-                            FlowEmptyState(
+                            NeuroTubeEmptyState(
                                 title = stringResource(R.string.no_videos_saved),
                                 subtitle = stringResource(R.string.no_videos_saved_body),
                                 icon = Icons.Default.WatchLater,
@@ -87,7 +87,7 @@ internal fun PlaylistDetailList(
                         }
 
                         else -> {
-                            FlowEmptyState(
+                            NeuroTubeEmptyState(
                                 title = stringResource(R.string.playlist_empty_title),
                                 subtitle = stringResource(R.string.playlist_empty_desc),
                                 icon = Icons.AutoMirrored.Filled.PlaylistPlay,
@@ -116,7 +116,7 @@ internal fun PlaylistDetailList(
             }
             if (isLoadingMore) {
                 item(key = "playlist-loading-more", contentType = "loading") {
-                    FlowLoadingIndicator(modifier = Modifier.padding(vertical = 24.dp))
+                    NeuroTubeLoadingIndicator(modifier = Modifier.padding(vertical = 24.dp))
                 }
             }
         }

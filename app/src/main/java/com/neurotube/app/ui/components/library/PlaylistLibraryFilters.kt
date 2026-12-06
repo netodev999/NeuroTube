@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.data.model.PlaylistInfo
 import com.neurotube.app.data.playlist.PlaylistListOrder
-import com.neurotube.app.ui.components.shared.FlowFilterChip
+import com.neurotube.app.ui.components.shared.NeuroTubeFilterChip
 import com.neurotube.app.ui.components.shared.FlowSortChip
 import com.neurotube.app.ui.components.shared.MediaKind
 
@@ -69,7 +69,7 @@ internal fun PlaylistLibraryFilterRow(
             items = if (showKinds) MediaKind.entries else emptyList(),
             key = { it.name },
         ) { kind ->
-            FlowFilterChip(
+            NeuroTubeFilterChip(
                 label = stringResource(kind.labelRes),
                 selected = selectedKind == kind,
                 onClick = { onKindSelected(kind) },
@@ -78,7 +78,7 @@ internal fun PlaylistLibraryFilterRow(
 
         item(key = "ownership-filter") {
             Box {
-                FlowFilterChip(
+                NeuroTubeFilterChip(
                     label = selectedOwnership.label(),
                     selected = selectedOwnership != PlaylistOwnershipFilter.All,
                     onClick = { ownershipExpanded = true },

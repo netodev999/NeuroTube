@@ -7,7 +7,7 @@
 
 package com.neurotube.app.data.recommendation.eval
 
-import com.neurotube.app.data.recommendation.FlowPersona
+import com.neurotube.app.data.recommendation.NeuroPersona
 import com.neurotube.app.data.recommendation.NeuroClusters
 import com.neurotube.app.data.recommendation.NeuroDiscovery
 import com.neurotube.app.data.recommendation.NeuroMaintenance
@@ -104,7 +104,7 @@ internal object BrainDiagnostic {
         val brain = NeuroMaintenance.runIfNeeded(rawBrain, tokenizer)
         val discovery = NeuroDiscovery(NeuroTopicCatalog.TOPIC_CATEGORIES, tokenizer)
         val persona =
-            FlowPersona.entries.find { it.name == brain.lastPersona } ?: FlowPersona.EXPLORER
+            NeuroPersona.entries.find { it.name == brain.lastPersona } ?: NeuroPersona.EXPLORER
 
         // ── Clusters, exactly as production builds them ──
         val clusters =

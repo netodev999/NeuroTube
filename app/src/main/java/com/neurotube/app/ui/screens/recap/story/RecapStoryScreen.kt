@@ -61,7 +61,7 @@ import com.neurotube.app.R
 import com.neurotube.app.data.stats.RecapPeriod
 import com.neurotube.app.data.stats.RecapSummary
 import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.components.shared.drawSegmentedProgress
 import com.neurotube.app.ui.components.stats.spentTimeLabel
 import com.neurotube.app.ui.screens.recap.RecapSource
@@ -96,7 +96,7 @@ internal fun RecapStoryScreen(
     val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
 
     if (summary == null) {
-        Box(Modifier.fillMaxSize()) { FlowLoadingIndicator() }
+        Box(Modifier.fillMaxSize()) { NeuroTubeLoadingIndicator() }
     } else {
         StoryPager(summary, periodLabel(period, locale), locale, onClose)
     }

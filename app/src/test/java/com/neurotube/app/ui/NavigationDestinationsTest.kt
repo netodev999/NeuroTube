@@ -1,6 +1,6 @@
 package com.neurotube.app.ui
 
-import com.neurotube.app.ui.components.layout.navigation.FlowTab
+import com.neurotube.app.ui.components.layout.navigation.NeuroTubeTab
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -10,24 +10,24 @@ import org.junit.Test
 class NavigationDestinationsTest {
     @Test
     fun tabRootsMapToTheirTab() {
-        FlowTab.entries.filter { it != FlowTab.Shorts }.forEach { tab ->
+        NeuroTubeTab.entries.filter { it != NeuroTubeTab.Shorts }.forEach { tab ->
             assertEquals(tab, flowTabForDestination(tab.route, shortsSourceArg = null))
         }
     }
 
     @Test
     fun onlyTheShortsFeedIsTheShortsTab() {
-        assertEquals(FlowTab.Shorts, flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = null))
-        assertEquals(FlowTab.Shorts, flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "feed"))
+        assertEquals(NeuroTubeTab.Shorts, flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = null))
+        assertEquals(NeuroTubeTab.Shorts, flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "feed"))
         assertNull(flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "feed:dQw4w9WgXcQ"))
         assertNull(flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "saved:"))
     }
 
     @Test
     fun aVideoOpenedFromShortsPlaysOverTheFirstOtherTab() {
-        assertEquals("music", shortsExitRoute(listOf(FlowTab.Shorts, FlowTab.Music, FlowTab.Library)))
-        assertEquals("home", shortsExitRoute(listOf(FlowTab.Home, FlowTab.Shorts)))
-        assertEquals("home", shortsExitRoute(listOf(FlowTab.Shorts)))
+        assertEquals("music", shortsExitRoute(listOf(NeuroTubeTab.Shorts, NeuroTubeTab.Music, NeuroTubeTab.Library)))
+        assertEquals("home", shortsExitRoute(listOf(NeuroTubeTab.Home, NeuroTubeTab.Shorts)))
+        assertEquals("home", shortsExitRoute(listOf(NeuroTubeTab.Shorts)))
         assertEquals("home", shortsExitRoute(emptyList()))
     }
 
@@ -40,8 +40,8 @@ class NavigationDestinationsTest {
 
     @Test
     fun routesFromOutsideTheGraphResolveToTheirTab() {
-        assertEquals(FlowTab.Search, flowTabForRoute("search"))
-        assertEquals(FlowTab.Music, flowTabForRoute("music"))
+        assertEquals(NeuroTubeTab.Search, flowTabForRoute("search"))
+        assertEquals(NeuroTubeTab.Music, flowTabForRoute("music"))
         listOf("downloads", "history", "musicRecognize", "musicPlayer/abc", "settings").forEach { route ->
             assertNull(flowTabForRoute(route))
         }
@@ -49,9 +49,9 @@ class NavigationDestinationsTest {
 
     @Test
     fun searchIsTheOnlyTabWithoutTheBar() {
-        FlowTab.entries.forEach { tab -> assertEquals(tab != FlowTab.Search, tab.showsNavigationBar()) }
-        assertFalse((null as FlowTab?).showsNavigationBar())
-        assertTrue(FlowTab.Home.showsNavigationBar())
+        NeuroTubeTab.entries.forEach { tab -> assertEquals(tab != NeuroTubeTab.Search, tab.showsNavigationBar()) }
+        assertFalse((null as NeuroTubeTab?).showsNavigationBar())
+        assertTrue(NeuroTubeTab.Home.showsNavigationBar())
     }
 
     @Test

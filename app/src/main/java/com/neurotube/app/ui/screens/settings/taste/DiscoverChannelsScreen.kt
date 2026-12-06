@@ -16,10 +16,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.R
 import com.neurotube.app.ui.components.settings.SettingsListScope
 import com.neurotube.app.ui.components.settings.SettingsPage
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowQuickSearchChips
-import com.neurotube.app.ui.components.shared.FlowSearchField
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeQuickSearchChips
+import com.neurotube.app.ui.components.shared.NeuroTubeSearchField
 import com.neurotube.app.ui.components.shared.MediaChannelSubscribeRow
 import com.neurotube.app.utils.formatSubscriberCount
 
@@ -37,7 +37,7 @@ internal fun DiscoverChannelsScreen(
 
     SettingsPage(title = stringResource(R.string.discover_channels_title), onBack = onBack, highlight = highlight) {
         item("discover.search") {
-            FlowSearchField(
+            NeuroTubeSearchField(
                 query = query,
                 onQueryChange = viewModel::onQueryChange,
                 placeholder = stringResource(R.string.onboarding_channels_search_placeholder),
@@ -49,7 +49,7 @@ internal fun DiscoverChannelsScreen(
         }
         if (state.quickSearches.isNotEmpty()) {
             item("discover.quick") {
-                FlowQuickSearchChips(searches = state.quickSearches, query = query, onQueryChange = viewModel::onQueryChange)
+                NeuroTubeQuickSearchChips(searches = state.quickSearches, query = query, onQueryChange = viewModel::onQueryChange)
             }
         }
         if (query.isBlank()) suggestions(state, viewModel) else results(state, query, viewModel)
@@ -134,12 +134,12 @@ private fun SettingsListScope.results(
     val results = state.results
     when {
         results == null -> {
-            item("discover.loading") { FlowLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
+            item("discover.loading") { NeuroTubeLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
         }
 
         results.isEmpty() -> {
             item("discover.none") {
-                FlowEmptyState(
+                NeuroTubeEmptyState(
                     title = stringResource(R.string.onboarding_channels_no_results, query),
                     icon = Icons.Outlined.PersonSearch,
                 )

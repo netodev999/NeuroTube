@@ -14,7 +14,7 @@ internal object HomeIndex {
             key = "home.persona",
             title = R.string.taste_title,
             summary = R.string.taste_summary,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_neurotube_engine_header,
             destination = home,
         )
     val deepFocus =
@@ -22,14 +22,14 @@ internal object HomeIndex {
             key = "home.deep_focus",
             title = R.string.deep_focus_mode_title,
             summary = R.string.deep_focus_mode_subtitle,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_neurotube_engine_header,
             destination = home,
         )
     val deepFocusDuration =
         SettingEntry(
             key = "home.deep_focus_duration",
             title = R.string.deep_focus_expire_duration_title,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_neurotube_engine_header,
             destination = home,
         )
     val deepFocusHistory =
@@ -37,7 +37,7 @@ internal object HomeIndex {
             key = "home.deep_focus_history",
             title = R.string.deep_focus_save_history_title,
             summary = R.string.deep_focus_save_history_subtitle,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_neurotube_engine_header,
             destination = home,
         )
     val deepFocusScrobble =
@@ -45,7 +45,7 @@ internal object HomeIndex {
             key = "home.deep_focus_scrobble",
             title = R.string.deep_focus_scrobble_title,
             summary = R.string.deep_focus_scrobble_subtitle,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_neurotube_engine_header,
             destination = home,
         )
     val checkForUpdates =

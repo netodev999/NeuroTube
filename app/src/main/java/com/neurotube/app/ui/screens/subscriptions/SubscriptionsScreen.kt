@@ -56,8 +56,8 @@ import com.neurotube.app.data.shorts.queue.ShortsQueueSource
 import com.neurotube.app.ui.TabScrollEventBus
 import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
 import com.neurotube.app.ui.components.layout.floatAboveBottomChrome
-import com.neurotube.app.ui.components.layout.topbar.FlowSearchTopBar
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeSearchTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
@@ -165,7 +165,7 @@ fun SubscriptionsScreen(
     Scaffold(
         topBar = {
             if (isManagingSubs) {
-                FlowSearchTopBar(
+                NeuroTubeSearchTopBar(
                     query = searchQuery,
                     onQueryChange = { searchQuery = it },
                     onClose = {
@@ -218,7 +218,7 @@ fun SubscriptionsScreen(
                     },
                 )
             } else {
-                FlowTopBar(
+                NeuroTubeTopBar(
                     title = stringResource(R.string.top_bar_subscriptions_title),
                     actions = {
                         IconButton(onClick = { viewModel.toggleViewMode() }) {

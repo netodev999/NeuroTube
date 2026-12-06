@@ -48,14 +48,14 @@ import com.neurotube.app.R
 import com.neurotube.app.data.localmedia.LocalMediaItem
 import com.neurotube.app.data.localmedia.toMusicTrack
 import com.neurotube.app.data.localmedia.toVideo
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.library.LibraryKindHeader
 import com.neurotube.app.ui.components.library.LibrarySelection
-import com.neurotube.app.ui.components.shared.FlowErrorState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowSelectionAction
-import com.neurotube.app.ui.components.shared.FlowSelectionToolbar
-import com.neurotube.app.ui.components.shared.FlowSidePanes
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionAction
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionToolbar
+import com.neurotube.app.ui.components.shared.NeuroTubeSidePanes
 import com.neurotube.app.ui.components.shared.MediaKind
 import com.neurotube.app.ui.components.shared.dismissKeyboardOnPress
 import com.neurotube.app.ui.components.shared.flowGridColumns
@@ -283,11 +283,11 @@ fun LocalMediaScreen(
                         }
 
                         state.isLoading -> {
-                            FlowLoadingIndicator()
+                            NeuroTubeLoadingIndicator()
                         }
 
                         state.failed -> {
-                            FlowErrorState(error = stringResource(R.string.local_load_failed), onRetry = viewModel::refresh)
+                            NeuroTubeErrorState(error = stringResource(R.string.local_load_failed), onRetry = viewModel::refresh)
                         }
 
                         else -> {
@@ -312,7 +312,7 @@ fun LocalMediaScreen(
                                 )
                             }
                             if (twoPaneFolders) {
-                                FlowSidePanes(
+                                NeuroTubeSidePanes(
                                     panes = panes,
                                     sidePaneWidth = FolderPaneWidth,
                                     sidePane = { LocalFolderList(state, isVideos, onOpenFolder = viewModel::openFolder) },
@@ -325,19 +325,19 @@ fun LocalMediaScreen(
                     }
                 }
             }
-            FlowSelectionToolbar(
+            NeuroTubeSelectionToolbar(
                 visible = selectionMode && selectedIds.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.QueuePlayNext, stringResource(R.string.add_to_queue)) {
+                        NeuroTubeSelectionAction(Icons.Outlined.QueuePlayNext, stringResource(R.string.add_to_queue)) {
                             state.items.filter { it.mediaId in selectedIds }.forEach(fileActions.onAddToQueue)
                             exitSelection()
                         },
-                        FlowSelectionAction(Icons.Outlined.Share, stringResource(R.string.share)) {
+                        NeuroTubeSelectionAction(Icons.Outlined.Share, stringResource(R.string.share)) {
                             shareFiles(state.items.filter { it.mediaId in selectedIds })
                         },
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) {
+                        NeuroTubeSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) {
                             deleteFiles(state.items.filter { it.mediaId in selectedIds })
                         },
                     ),
@@ -362,7 +362,7 @@ private fun LocalMediaTopBar(
     onToggleGrid: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    FlowTopBar(
+    NeuroTubeTopBar(
         title = title,
         onBack = onBack,
         actions = {
@@ -370,7 +370,7 @@ private fun LocalMediaTopBar(
                 IconButton(
                     onClick = onSelectAll,
                 ) { Icon(Icons.Default.SelectAll, contentDescription = stringResource(R.string.select_all)) }
-                return@FlowTopBar
+                return@NeuroTubeTopBar
             }
             if (showGridToggle) {
                 IconButton(onClick = onToggleGrid) {

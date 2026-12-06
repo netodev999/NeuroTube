@@ -35,7 +35,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
 import com.neurotube.app.ui.theme.SponsorBlockSegmentPresets
 import com.neurotube.app.utils.sponsorCategoryLabelRes
 
@@ -56,7 +56,7 @@ internal fun IntegrationsDialogs(
     when (dialog) {
         IntegrationsDialog.USER_ID -> {
             var input by rememberSaveable { mutableStateOf(userId.orEmpty()) }
-            FlowAlertDialog(
+            NeuroTubeAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.sb_user_id_dialog_title)) },
                 text = {
@@ -81,7 +81,7 @@ internal fun IntegrationsDialogs(
         }
 
         IntegrationsDialog.DISCORD_RISK -> {
-            FlowAlertDialog(
+            NeuroTubeAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.discord_presence_risk_dialog_title)) },
                 text = { Text(stringResource(R.string.discord_presence_risk_dialog_body)) },
@@ -110,7 +110,7 @@ internal fun SegmentColourDialog(
     onDismiss: () -> Unit,
 ) {
     val label = sponsorCategoryLabelRes(category)?.let { stringResource(it) } ?: category
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.sb_color_picker_title)) },
         text = {

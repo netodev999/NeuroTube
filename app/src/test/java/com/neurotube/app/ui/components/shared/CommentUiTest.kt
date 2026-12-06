@@ -72,7 +72,7 @@ class CommentUiTest {
     ) {
         rule.setContent {
             MaterialTheme {
-                FlowCommentItem(
+                NeuroTubeCommentItem(
                     comment = comment,
                     onSeekMs = onSeekMs,
                     onLoadReplies = {},

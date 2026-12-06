@@ -45,10 +45,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.neurotube.app.ui.components.shared.FlowModalSheetDefaults
-import com.neurotube.app.ui.components.shared.FlowRowGroup
-import com.neurotube.app.ui.components.shared.FlowSectionHeader
-import com.neurotube.app.ui.components.shared.FlowSheetHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeModalSheetDefaults
+import com.neurotube.app.ui.components.shared.NeuroTubeRowGroup
+import com.neurotube.app.ui.components.shared.NeuroTubeSectionHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSheetHeader
 import com.neurotube.app.ui.components.shared.connectedButtonShapes
 import com.neurotube.app.ui.components.shared.flowRowGroupShape
 import com.neurotube.app.ui.components.shared.rememberFlowSheetState
@@ -123,8 +123,8 @@ fun QuickActionsSheet(
         onDismissRequest = dismissRequest,
         sheetState = sheetState,
         properties = properties,
-        modifier = FlowModalSheetDefaults.modifier,
-        contentWindowInsets = FlowModalSheetDefaults.contentWindowInsets,
+        modifier = NeuroTubeModalSheetDefaults.modifier,
+        contentWindowInsets = NeuroTubeModalSheetDefaults.contentWindowInsets,
     ) {
         BackHandler(enabled = onBack != null) { onBack?.invoke() }
         Column(
@@ -188,7 +188,7 @@ fun QuickActionsPageHeader(
     onBack: () -> Unit,
     onClose: () -> Unit,
 ) {
-    FlowSheetHeader(
+    NeuroTubeSheetHeader(
         title = title,
         onClose = onClose,
         onBack = onBack,
@@ -292,8 +292,8 @@ fun QuickActionsGroup(
     rows: List<QuickActionRow>,
 ) {
     if (rows.isEmpty()) return
-    if (title != null) FlowSectionHeader(text = title)
-    FlowRowGroup {
+    if (title != null) NeuroTubeSectionHeader(text = title)
+    NeuroTubeRowGroup {
         rows.forEachIndexed { index, row ->
             key(row.key) { row.content(flowRowGroupShape(index = index, count = rows.size)) }
         }

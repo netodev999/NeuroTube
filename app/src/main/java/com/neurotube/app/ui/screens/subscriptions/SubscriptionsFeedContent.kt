@@ -38,8 +38,8 @@ import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.shorts.queue.ShortsQueueSource
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
 import com.neurotube.app.ui.components.rememberFeedGridLayout
-import com.neurotube.app.ui.components.shared.FlowFilterChip
-import com.neurotube.app.ui.components.shared.FlowPullToRefreshBox
+import com.neurotube.app.ui.components.shared.NeuroTubeFilterChip
+import com.neurotube.app.ui.components.shared.NeuroTubePullToRefreshBox
 import com.neurotube.app.ui.components.shared.MediaShortsShelf
 import com.neurotube.app.ui.components.shared.card.MediaVideoCard
 import com.neurotube.app.ui.components.shared.card.VideoCardLayout
@@ -84,7 +84,7 @@ internal fun SubscriptionsFeedContent(
         }
     }
 
-    FlowPullToRefreshBox(
+    NeuroTubePullToRefreshBox(
         isRefreshing = state.isLoading,
         onRefresh = onRefresh,
         state = pullRefreshState,
@@ -137,13 +137,13 @@ internal fun SubscriptionsFeedContent(
                             horizontalArrangement = Arrangement.spacedBy(GroupChipSpacing),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            FlowFilterChip(
+                            NeuroTubeFilterChip(
                                 label = stringResource(R.string.group_all),
                                 selected = state.selectedGroupName == null,
                                 onClick = { onGroupSelected(null) },
                             )
                             state.groups.forEach { group ->
-                                FlowFilterChip(
+                                NeuroTubeFilterChip(
                                     label = group.name,
                                     selected = state.selectedGroupName == group.name,
                                     onClick = { onGroupSelected(group.name) },

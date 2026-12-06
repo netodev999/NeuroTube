@@ -42,9 +42,9 @@ import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.model.VideoCollaborator
 import com.neurotube.app.ui.components.layout.navigation.LocalMediaNavigator
 import com.neurotube.app.ui.components.shared.ChannelAvatarStack
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowSubscribeButton
-import com.neurotube.app.ui.components.shared.FlowSubscribeButtonSize
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButton
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButtonSize
 import com.neurotube.app.ui.components.shared.MediaThumbnail
 import com.neurotube.app.ui.components.shared.SaveVideoSheet
 import com.neurotube.app.ui.components.shared.card.LocalVideoCardPreferences
@@ -237,7 +237,7 @@ private fun channelRow(
     }
 
     return QuickActionRow("channel") { shape ->
-        FlowNavRow(
+        NeuroTubeNavRow(
             title = channelLabel,
             onClick = {
                 if (isCollaboration) {
@@ -262,11 +262,11 @@ private fun channelRow(
                 } else {
                     {
                         val toggle = { viewModel.toggleSubscription(video.channelId, video.channelName, video.channelThumbnailUrl) }
-                        FlowSubscribeButton(
+                        NeuroTubeSubscribeButton(
                             isSubscribed = video.channelId in subscribedChannelIds,
                             onSubscribeClick = toggle,
                             onUnsubscribeClick = toggle,
-                            size = FlowSubscribeButtonSize.Compact,
+                            size = NeuroTubeSubscribeButtonSize.Compact,
                         )
                     }
                 },
@@ -294,7 +294,7 @@ private fun feedRows(
             onDismiss()
         },
         QuickActionRow("watched") { shape ->
-            FlowNavRow(
+            NeuroTubeNavRow(
                 title = stringResource(if (isWatched) R.string.mark_as_unwatched else R.string.mark_as_watched),
                 leadingIcon = if (isWatched) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
                 onClick = {
@@ -334,7 +334,7 @@ private fun moreRows(
     val downloadedLabel = stringResource(R.string.downloaded)
     return listOf(
         QuickActionRow("download") { shape ->
-            FlowNavRow(
+            NeuroTubeNavRow(
                 title = if (isDownloaded) downloadedLabel else stringResource(R.string.download),
                 leadingIcon = if (isDownloaded) Icons.Filled.CheckCircle else Icons.Outlined.Download,
                 onClick = {
@@ -355,7 +355,7 @@ private fun moreRows(
             }
         },
         QuickActionRow("details") { shape ->
-            FlowNavRow(
+            NeuroTubeNavRow(
                 title = stringResource(R.string.details_metadata),
                 leadingIcon = Icons.Outlined.Info,
                 onClick = onOpenDetails,
@@ -375,7 +375,7 @@ internal fun actionRow(
     onClick: () -> Unit,
 ): QuickActionRow =
     QuickActionRow(key) { shape ->
-        FlowNavRow(
+        NeuroTubeNavRow(
             title = title,
             supportingText = supporting,
             leadingIcon = icon,

@@ -34,7 +34,7 @@ import com.neurotube.app.data.local.AppUiModePreferences
 import com.neurotube.app.data.local.LocalDataManager
 import com.neurotube.app.data.playlist.PlaylistImport
 import com.neurotube.app.data.playlist.PlaylistTransfer
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.discord.DiscordPresenceRuntime
 import com.neurotube.app.notification.NotificationHelper
 import com.neurotube.app.platform.AppIconController
@@ -48,7 +48,7 @@ import com.neurotube.app.player.LifecyclePlaybackPreferences
 import com.neurotube.app.player.MemoryPressurePolicy
 import com.neurotube.app.player.PictureInPictureHelper
 import com.neurotube.app.player.PipQueueNavigation
-import com.neurotube.app.ui.FlowApp
+import com.neurotube.app.ui.NeuroTubeApp
 import com.neurotube.app.ui.LinkDestination
 import com.neurotube.app.ui.components.library.message
 import com.neurotube.app.ui.components.shared.ProvideChannelGroupLabels
@@ -59,17 +59,17 @@ import com.neurotube.app.ui.linkTextOf
 import com.neurotube.app.ui.musicCollectionRoute
 import com.neurotube.app.ui.screens.crash.CrashReportScreen
 import com.neurotube.app.ui.screens.update.UPDATE_ROUTE
-import com.neurotube.app.ui.startup.FlowTheme
+import com.neurotube.app.ui.startup.NeuroTubeTheme
 import com.neurotube.app.ui.startup.SplashController
 import com.neurotube.app.ui.startup.ThemeSettings
 import com.neurotube.app.ui.startup.splashTone
 import com.neurotube.app.ui.startup.themeSettings
-import com.neurotube.app.ui.theme.FlowFontFamily
-import com.neurotube.app.ui.theme.FlowTheme
-import com.neurotube.app.ui.tv.FlowTvApp
+import com.neurotube.app.ui.theme.NeuroTubeFontFamily
+import com.neurotube.app.ui.theme.NeuroTubeTheme
+import com.neurotube.app.ui.tv.NeuroTubeTvApp
 import com.neurotube.app.ui.utils.ProvideWindowSizeClass
 import com.neurotube.app.utils.AppLanguageManager
-import com.neurotube.app.utils.FlowCrashHandler
+import com.neurotube.app.utils.NeuroTubeCrashHandler
 import com.neurotube.app.utils.PLAYLIST_FILE_MIME_TYPE
 import com.neurotube.app.utils.parseYouTubeLink
 import kotlinx.coroutines.Dispatchers
@@ -196,13 +196,13 @@ class MainActivity : ComponentActivity() {
 
         // Initialize Neuro Engine (Recommendation System)
         lifecycleScope.launch(Dispatchers.IO) {
-            FlowNeuroEngine.initialize(applicationContext)
+            NeuroEngine.initialize(applicationContext)
         }
 
         val dataManager = LocalDataManager(applicationContext)
 
         lifecycleScope.launch {
-            com.neurotube.app.widget.core.FlowWidgets
+            com.neurotube.app.widget.core.NeuroTubeWidgets
                 .observeThemeChanges(applicationContext)
         }
         lifecycleScope.launch(Dispatchers.Default) {
@@ -237,16 +237,16 @@ class MainActivity : ComponentActivity() {
             // Check for a crash that happened last session.
             // If found, show the CrashReportScreen instead of the normal UI.
             var pendingCrashLog by remember {
-                mutableStateOf(FlowCrashHandler.getLastCrash(applicationContext))
+                mutableStateOf(NeuroTubeCrashHandler.getLastCrash(applicationContext))
             }
 
             if (pendingCrashLog != null) {
                 SideEffect { splashController.contentReady = true }
-                FlowTheme(theme.copy(fontFamily = FlowFontFamily)) {
+                NeuroTubeTheme(theme.copy(fontFamily = NeuroTubeFontFamily)) {
                     CrashReportScreen(
                         report = pendingCrashLog!!,
                         onContinue = {
-                            FlowCrashHandler.clearLastCrash(applicationContext)
+                            NeuroTubeCrashHandler.clearLastCrash(applicationContext)
                             pendingCrashLog = null
                         },
                     )
@@ -256,11 +256,11 @@ class MainActivity : ComponentActivity() {
 
             // Initialize NeuroTube Neuro Engine
             LaunchedEffect(Unit) {
-                com.neurotube.app.data.recommendation.FlowNeuroEngine
+                com.neurotube.app.data.recommendation.NeuroEngine
                     .initialize(applicationContext)
             }
 
-            FlowTheme(theme) {
+            NeuroTubeTheme(theme) {
                 val splashTone = splashTone(MaterialTheme.colorScheme.background)
                 LaunchedEffect(splashTone) { splashController.rememberTheme(splashTone, appIconController.activeSuffix()) }
 
@@ -288,14 +288,14 @@ class MainActivity : ComponentActivity() {
 
                                 if (appUiRoot == AppUiRoot.TV) {
                                     SideEffect { splashController.contentReady = true }
-                                    FlowTvApp(
+                                    NeuroTubeTvApp(
                                         deeplinkVideoId = deeplinkVideoId,
                                         isShort = isDeeplinkShort,
                                         onDeeplinkConsumed = { consumeDeeplink() },
                                     )
                                 } else {
                                     ProvideChannelGroupLabels {
-                                        FlowApp(
+                                        NeuroTubeApp(
                                             currentTheme = theme.themeMode,
                                             themeVariant = theme.themeVariant,
                                             systemLightThemeMode = theme.systemLightThemeMode,
@@ -532,7 +532,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        FlowCrashHandler.recordPhase("activity", "onResume pip=$isInPictureInPictureMode")
+        NeuroTubeCrashHandler.recordPhase("activity", "onResume pip=$isInPictureInPictureMode")
         videoLifecycleLog("onResume")
         // GlobalPlayerState outlives this Activity, so an instance destroyed straight out of PiP
         // without an onPictureInPictureModeChanged(false) would leave the flag latched true for
@@ -594,7 +594,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         DiscordPresenceRuntime.setAppForeground(false)
         super.onStop()
-        FlowCrashHandler.recordPhase(
+        NeuroTubeCrashHandler.recordPhase(
             "activity",
             "onStop pip=$isInPictureInPictureMode " +
                 "backgroundPlay=${lifecyclePlaybackPreferences.settings.backgroundPlayEnabled} " +
@@ -632,7 +632,7 @@ class MainActivity : ComponentActivity() {
         if (cachedAppUiRoot == AppUiRoot.TV) return
         val explicitBackgroundPlaybackActive =
             GlobalPlayerState.isExplicitBackgroundPlaybackActive.value
-        FlowCrashHandler.recordPhase(
+        NeuroTubeCrashHandler.recordPhase(
             "activity",
             "onUserLeaveHint autoPip=${lifecyclePlaybackPreferences.settings.autoPipEnabled} " +
                 "explicitBackground=$explicitBackgroundPlaybackActive",
@@ -680,7 +680,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        FlowCrashHandler.recordPhase("memory", "MainActivity.onTrimMemory level=$level")
+        NeuroTubeCrashHandler.recordPhase("memory", "MainActivity.onTrimMemory level=$level")
         videoPlayerManager.get().handleMemoryPressure(
             trimLevel = level,
             videoVisible = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || isInPictureInPictureMode,
@@ -718,7 +718,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handOffVideoPlaybackToBackground() {
-        FlowCrashHandler.recordPhase("background-handoff", "handOffVideoPlaybackToBackground")
+        NeuroTubeCrashHandler.recordPhase("background-handoff", "handOffVideoPlaybackToBackground")
         videoLifecycleLog("handOffVideoPlaybackToBackground")
         val playerManager =
             com.neurotube.app.player.EnhancedPlayerManager
@@ -740,7 +740,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleBackgroundPlaybackOnStop() {
-        FlowCrashHandler.recordPhase("background-handoff", "handleBackgroundPlaybackOnStop")
+        NeuroTubeCrashHandler.recordPhase("background-handoff", "handleBackgroundPlaybackOnStop")
         videoLifecycleLog("handleBackgroundPlaybackOnStop")
         val playerManager =
             com.neurotube.app.player.EnhancedPlayerManager

@@ -8,7 +8,7 @@ import com.neurotube.app.data.local.SearchFilter
 import com.neurotube.app.data.local.SearchHistoryRepository
 import com.neurotube.app.data.local.SortType
 import com.neurotube.app.data.local.UploadDate
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.search.SearchSuggestionsRepository
 import com.neurotube.app.data.shorts.ShortsContentFilter
 import com.neurotube.app.data.shorts.queue.ShortsQueueHandoff
@@ -54,8 +54,8 @@ class SearchViewModelTest {
         Dispatchers.setMain(testDispatcher)
         // A real engine built on the mocked context reads DataStore on its own scope and fails there,
         // which surfaces as an uncaught exception in whichever runTest comes next.
-        mockkObject(FlowNeuroEngine.Companion)
-        coEvery { FlowNeuroEngine.onSearchQuery(any(), any()) } just runs
+        mockkObject(NeuroEngine.Companion)
+        coEvery { NeuroEngine.onSearchQuery(any(), any()) } just runs
     }
 
     @After

@@ -47,7 +47,7 @@ import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.paging.SearchResultItem
 import com.neurotube.app.data.shorts.queue.ShortsQueueSource
 import com.neurotube.app.ui.OnTabReselected
-import com.neurotube.app.ui.components.layout.navigation.FlowTab
+import com.neurotube.app.ui.components.layout.navigation.NeuroTubeTab
 import com.neurotube.app.ui.components.layout.navigation.LocalMediaNavigator
 import com.neurotube.app.ui.components.rememberFeedGridLayout
 import com.neurotube.app.ui.components.search.SearchFilterBar
@@ -59,8 +59,8 @@ import com.neurotube.app.ui.components.search.SearchSuggestionsPanel
 import com.neurotube.app.ui.components.search.SearchTopBar
 import com.neurotube.app.ui.components.search.SearchTopBarActions
 import com.neurotube.app.ui.components.shared.FeedGridSkeleton
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
 import com.neurotube.app.ui.components.shared.quickactions.QuickActionsViewModel
 import com.neurotube.app.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import com.neurotube.app.utils.YouTubeLink
@@ -90,7 +90,7 @@ fun SearchScreen(
     val subscribedIds by quickActions.subscribedChannelIds.collectAsStateWithLifecycle()
     val pagingItems = viewModel.searchResults.collectAsLazyPagingItems()
     val gridState = rememberLazyGridState()
-    OnTabReselected(FlowTab.Search.route) { gridState.animateScrollToItem(0) }
+    OnTabReselected(NeuroTubeTab.Search.route) { gridState.animateScrollToItem(0) }
     var showFilters by rememberSaveable { mutableStateOf(false) }
 
     val mediaNavigator = LocalMediaNavigator.current
@@ -233,14 +233,14 @@ fun SearchScreen(
                     }
 
                     refreshState is LoadState.Error && pagingItems.itemCount == 0 -> {
-                        FlowErrorState(
+                        NeuroTubeErrorState(
                             error = refreshState.error.localizedMessage ?: stringResource(R.string.search_failed),
                             onRetry = pagingItems::retry,
                         )
                     }
 
                     pagingItems.itemCount == 0 -> {
-                        FlowEmptyState(
+                        NeuroTubeEmptyState(
                             title = stringResource(R.string.no_results_found),
                             icon = Icons.Rounded.Search,
                         )

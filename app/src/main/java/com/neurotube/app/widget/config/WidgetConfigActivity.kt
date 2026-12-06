@@ -13,7 +13,7 @@ import com.neurotube.app.data.local.AppFontPreferences
 import com.neurotube.app.data.local.LocalDataManager
 import com.neurotube.app.ui.screens.widgets.PlaylistConfigScreen
 import com.neurotube.app.ui.screens.widgets.QuickActionsConfigScreen
-import com.neurotube.app.ui.startup.FlowTheme
+import com.neurotube.app.ui.startup.NeuroTubeTheme
 import com.neurotube.app.ui.startup.themeSettings
 import com.neurotube.app.widget.playlist.PlaylistWidgetReceiver
 import com.neurotube.app.widget.quickactions.QuickActionsWidgetReceiver
@@ -50,7 +50,7 @@ class WidgetConfigActivity : ComponentActivity() {
         val theme = LocalDataManager(applicationContext).themeSettings(appFontPreferences)
         setContent {
             val settings = theme.collectAsState(initial = null).value ?: return@setContent
-            FlowTheme(settings) {
+            NeuroTubeTheme(settings) {
                 when (provider) {
                     QuickActionsWidgetReceiver::class.java.name -> QuickActionsConfigScreen(glanceId, onDone = ::done)
                     PlaylistWidgetReceiver::class.java.name -> PlaylistConfigScreen(glanceId, onDone = ::done)

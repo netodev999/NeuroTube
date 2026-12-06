@@ -38,11 +38,11 @@ import com.neurotube.app.data.audio.eq.EqMode
 import com.neurotube.app.data.audio.eq.EqPreset
 import com.neurotube.app.data.audio.eq.EqState
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowRowGroup
-import com.neurotube.app.ui.components.shared.FlowSectionHeader
-import com.neurotube.app.ui.components.shared.FlowSegmentedGap
-import com.neurotube.app.ui.components.shared.FlowSelectionRow
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeRowGroup
+import com.neurotube.app.ui.components.shared.NeuroTubeSectionHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSegmentedGap
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionRow
 import com.neurotube.app.ui.components.shared.flowRowGroupShape
 
 private val ItemInset = 12.dp
@@ -63,13 +63,13 @@ internal fun EqualizerPresetsPage(
     val selectedId = state.active.presetId
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap),
+        verticalArrangement = Arrangement.spacedBy(NeuroTubeSegmentedGap),
         contentPadding = PaddingValues(top = 8.dp, bottom = bottom),
     ) {
         item("import") {
             EqFramed {
-                FlowRowGroup {
-                    FlowNavRow(
+                NeuroTubeRowGroup {
+                    NeuroTubeNavRow(
                         title = stringResource(R.string.eq_import_file),
                         supportingText = stringResource(R.string.eq_import_file_desc),
                         onClick = onImportFile,
@@ -77,7 +77,7 @@ internal fun EqualizerPresetsPage(
                         showChevron = false,
                         shape = flowRowGroupShape(0, 2),
                     )
-                    FlowNavRow(
+                    NeuroTubeNavRow(
                         title = stringResource(R.string.eq_paste_text),
                         onClick = onPaste,
                         leadingIcon = Icons.Outlined.ContentPaste,
@@ -88,7 +88,7 @@ internal fun EqualizerPresetsPage(
             }
         }
         if (state.userPresets.isNotEmpty()) {
-            item("yours-header") { EqFramed { FlowSectionHeader(stringResource(R.string.eq_your_presets)) } }
+            item("yours-header") { EqFramed { NeuroTubeSectionHeader(stringResource(R.string.eq_your_presets)) } }
             itemsIndexed(state.userPresets, key = { _, preset -> preset.id }) { index, preset ->
                 EqFramed(Modifier.padding(horizontal = ItemInset)) {
                     UserPresetRow(
@@ -107,10 +107,10 @@ internal fun EqualizerPresetsPage(
                 }
             }
         }
-        item("built-in-header") { EqFramed { FlowSectionHeader(stringResource(R.string.eq_built_in)) } }
+        item("built-in-header") { EqFramed { NeuroTubeSectionHeader(stringResource(R.string.eq_built_in)) } }
         itemsIndexed(BuiltInEqPresets.all, key = { _, preset -> preset.id }) { index, preset ->
             EqFramed(Modifier.padding(horizontal = ItemInset)) {
-                FlowSelectionRow(
+                NeuroTubeSelectionRow(
                     title = stringResource(preset.nameRes),
                     selected = preset.id == selectedId,
                     onClick = {
@@ -141,7 +141,7 @@ private fun UserPresetRow(
             preset.mode == EqMode.GRAPHIC -> stringResource(R.string.eq_mode_graphic)
             else -> pluralStringResource(R.plurals.eq_band_total, preset.curve.bands.size, preset.curve.bands.size)
         }
-    FlowNavRow(
+    NeuroTubeNavRow(
         title = preset.name,
         supportingText = summary,
         onClick = onClick,

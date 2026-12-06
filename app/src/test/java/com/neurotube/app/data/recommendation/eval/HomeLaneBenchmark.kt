@@ -9,7 +9,7 @@ package com.neurotube.app.data.recommendation.eval
 
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.recommendation.FeedExclusions
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.GraphSeedInput
 import com.neurotube.app.data.recommendation.GraphSeedSelector
 import com.neurotube.app.data.recommendation.GraphSeedSource
@@ -138,7 +138,7 @@ internal object HomeLaneBenchmark {
         return (guitar + comedy).sortedByDescending { it.timestamp }
     }
 
-    private suspend fun FlowNeuroEngine.watchHistory() =
+    private suspend fun NeuroEngine.watchHistory() =
         with(NeuroLearningBenchmark) {
             for (i in 0 until 38) watch(comedy(i), 0.45f)
             watch(guitar(0), 1f)

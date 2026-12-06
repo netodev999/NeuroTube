@@ -29,8 +29,8 @@ import com.neurotube.app.R
 import com.neurotube.app.data.music.model.MusicTrack
 import com.neurotube.app.ui.components.music.item.MusicItemDensity
 import com.neurotube.app.ui.components.music.item.MusicTrackItem
-import com.neurotube.app.ui.components.shared.FlowSearchField
-import com.neurotube.app.ui.components.shared.FlowSegmentedGap
+import com.neurotube.app.ui.components.shared.NeuroTubeSearchField
+import com.neurotube.app.ui.components.shared.NeuroTubeSegmentedGap
 import com.neurotube.app.ui.components.shared.flowSegmentShape
 import com.neurotube.app.ui.theme.Dimensions
 
@@ -56,7 +56,7 @@ internal fun MusicAddSongsSheet(
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
         )
-        FlowSearchField(
+        NeuroTubeSearchField(
             query = search.query,
             onQueryChange = onQueryChange,
             placeholder = stringResource(R.string.ui_search_songs_to_add),
@@ -81,7 +81,7 @@ internal fun MusicAddSongsSheet(
                 }
 
                 else -> {
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap)) {
+                    LazyColumn(verticalArrangement = Arrangement.spacedBy(NeuroTubeSegmentedGap)) {
                         itemsIndexed(search.results, key = { index, track -> "${track.videoId}#$index" }) { index, track ->
                             val added = track.videoId in inPlaylist
                             val tint = if (added) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant

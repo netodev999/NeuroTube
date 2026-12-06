@@ -23,7 +23,7 @@ enum class TvSettingsCategory(
     QUALITY(R.string.quality, Icons.Outlined.Tune),
     CONTENT(R.string.settings_header_content_playback, Icons.Outlined.Shield),
     APPEARANCE(R.string.tv_settings_appearance, Icons.Outlined.Palette),
-    FLOW_ENGINE(R.string.tv_settings_flow_engine, Icons.Outlined.Psychology),
+    FLOW_ENGINE(R.string.tv_settings_neurotube_engine, Icons.Outlined.Psychology),
     INTERFACE(R.string.interface_mode_title, Icons.Outlined.Tv),
     REMOTE_GUIDE(R.string.tv_remote_guide_title, Icons.Outlined.SettingsRemote),
     SYNC(R.string.tv_settings_sync, Icons.Outlined.Devices),

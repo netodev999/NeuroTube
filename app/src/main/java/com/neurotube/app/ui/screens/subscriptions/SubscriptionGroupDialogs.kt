@@ -44,8 +44,8 @@ import com.neurotube.app.R
 import com.neurotube.app.data.model.Channel
 import com.neurotube.app.data.model.SubscriptionGroup
 import com.neurotube.app.ui.components.shared.ChannelAvatarImage
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowSearchField
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeSearchField
 import com.neurotube.app.ui.components.shared.ReorderHandle
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -67,7 +67,7 @@ internal fun SubscriptionGroupsManagerDialog(
     onDelete: (SubscriptionGroup) -> Unit,
     onReorder: (Int, Int) -> Unit,
 ) {
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.manage_groups)) },
         text = {
@@ -184,7 +184,7 @@ internal fun SubscriptionCreateEditGroupDialog(
             }
         }
 
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
@@ -200,7 +200,7 @@ internal fun SubscriptionCreateEditGroupDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                FlowSearchField(
+                NeuroTubeSearchField(
                     query = searchQuery,
                     onQueryChange = { searchQuery = it },
                     placeholder = stringResource(R.string.search_channels_hint),

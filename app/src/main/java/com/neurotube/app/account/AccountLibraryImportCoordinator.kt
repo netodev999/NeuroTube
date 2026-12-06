@@ -75,7 +75,7 @@ class AccountLibraryImportCoordinator
 
         /**
          * Starts watching for a signed-in account and importing its library once. Called once from
-         * `FlowTubeApplication.onCreate`; safe to call again.
+         * `NeuroTubeApplication.onCreate`; safe to call again.
          */
         fun start() {
             if (started) return

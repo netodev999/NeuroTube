@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.data.local.DoubleTapSeekZone
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
 
 private const val DIAGRAM_ASPECT_RATIO = 16f / 9f
 private val SectionSpacing = 12.dp
@@ -71,7 +71,7 @@ internal fun SeekZoneWidthDialog(
     onSelect: (DoubleTapSeekZone) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(R.string.player_settings_seek_zone_width)) },
         text = {

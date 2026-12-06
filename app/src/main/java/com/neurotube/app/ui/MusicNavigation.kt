@@ -15,7 +15,7 @@ import com.neurotube.app.data.localmedia.toVideo
 import com.neurotube.app.data.music.model.MusicTrack
 import com.neurotube.app.data.music.model.toMusicTrack
 import com.neurotube.app.data.music.model.toVideo
-import com.neurotube.app.ui.components.layout.navigation.FlowTab
+import com.neurotube.app.ui.components.layout.navigation.NeuroTubeTab
 import com.neurotube.app.ui.components.layout.navigation.MediaNavigator
 import com.neurotube.app.ui.screens.music.ArtistPage
 import com.neurotube.app.ui.screens.music.EnhancedMusicScreen
@@ -64,8 +64,8 @@ internal fun NavGraphBuilder.musicRoutes(
                 navController.navigate("playlists?kind=${com.neurotube.app.ui.components.shared.MediaKind.Music.name}")
             },
             onAllSubscriptionsClick = {
-                currentRoute.value = FlowTab.Subscriptions.route
-                navController.navigateToTab(FlowTab.Subscriptions, defaultStartRoute)
+                currentRoute.value = NeuroTubeTab.Subscriptions.route
+                navController.navigateToTab(NeuroTubeTab.Subscriptions, defaultStartRoute)
                 navController.currentBackStackEntry?.savedStateHandle?.set(OPEN_MUSIC_SUBSCRIPTIONS, true)
             },
             onMoodsClick = { item ->

@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.neurotube.app.ui.components.music.card.MusicHeroCaptionHeight
 import com.neurotube.app.ui.components.music.header.MusicSectionAction
 import com.neurotube.app.ui.components.music.header.MusicSectionHeader
-import com.neurotube.app.ui.components.shared.FlowSegmentedGap
+import com.neurotube.app.ui.components.shared.NeuroTubeSegmentedGap
 import com.neurotube.app.ui.components.shared.flowLaneItemWidth
 import com.neurotube.app.ui.components.shared.flowSegmentShape
 import com.neurotube.app.ui.theme.Dimensions
@@ -166,10 +166,10 @@ fun <T> MusicTrackShelf(
             state = state,
             contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
             horizontalArrangement = Arrangement.spacedBy(TrackShelfColumnSpacing),
-            verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap),
+            verticalArrangement = Arrangement.spacedBy(NeuroTubeSegmentedGap),
             modifier =
                 Modifier
-                    .height(rowHeight * rows + FlowSegmentedGap * (rows - 1))
+                    .height(rowHeight * rows + NeuroTubeSegmentedGap * (rows - 1))
                     .fillMaxWidth(),
         ) {
             itemsIndexed(items = uniqueItems, key = { _, item -> key(item) }) { index, item ->

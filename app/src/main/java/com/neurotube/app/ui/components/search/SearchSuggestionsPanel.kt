@@ -28,7 +28,7 @@ import com.neurotube.app.data.local.SearchHistoryItem
 import com.neurotube.app.data.local.SearchType
 import com.neurotube.app.innertube.pages.search.SearchSuggestion
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.shared.FlowSuggestionRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSuggestionRow
 
 /**
  * What the search screen shows before a query is submitted: the user's own history first, then
@@ -59,7 +59,7 @@ fun SearchSuggestionsPanel(
         )
 
         items(suggestions, key = { "suggestion:${it.text}" }) { suggestion ->
-            FlowSuggestionRow(
+            NeuroTubeSuggestionRow(
                 text = suggestion.text,
                 leadingIcon = Icons.Rounded.Search,
                 onClick = { onSubmit(suggestion.text) },
@@ -100,7 +100,7 @@ fun LazyListScope.searchHistoryItems(
         }
     }
     items(history, key = { "history:${it.id}" }) { item ->
-        FlowSuggestionRow(
+        NeuroTubeSuggestionRow(
             text = item.query,
             leadingIcon = if (item.type == SearchType.VOICE) Icons.Rounded.Mic else Icons.Rounded.History,
             onClick = { onSelect(item) },

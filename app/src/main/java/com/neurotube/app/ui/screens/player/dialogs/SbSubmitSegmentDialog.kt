@@ -15,7 +15,7 @@ import com.neurotube.app.R
 import com.neurotube.app.data.local.PlayerPreferences
 import com.neurotube.app.data.model.SponsorBlockCategories
 import com.neurotube.app.data.repository.SponsorBlockRepository
-import com.neurotube.app.ui.components.shared.FlowDialogDefaults
+import com.neurotube.app.ui.components.shared.NeuroTubeDialogDefaults
 import com.neurotube.app.utils.formatDurationMillis
 import com.neurotube.app.utils.parseTimestampMs
 import com.neurotube.app.utils.sponsorCategoryLabelRes
@@ -58,12 +58,12 @@ internal fun SbSubmitSegmentDialog(
                     Modifier
                         .fillMaxWidth()
                         .padding(
-                            start = FlowDialogDefaults.ContentPadding,
-                            top = FlowDialogDefaults.ContentPadding,
-                            end = FlowDialogDefaults.ContentPadding,
-                            bottom = FlowDialogDefaults.BottomPadding,
+                            start = NeuroTubeDialogDefaults.ContentPadding,
+                            top = NeuroTubeDialogDefaults.ContentPadding,
+                            end = NeuroTubeDialogDefaults.ContentPadding,
+                            bottom = NeuroTubeDialogDefaults.BottomPadding,
                         ),
-                verticalArrangement = Arrangement.spacedBy(FlowDialogDefaults.ActionsSpacing),
+                verticalArrangement = Arrangement.spacedBy(NeuroTubeDialogDefaults.ActionsSpacing),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     // Title

@@ -39,13 +39,13 @@ import com.neurotube.app.ui.components.categories.CategoryPagedGrid
 import com.neurotube.app.ui.components.categories.CategoryShelfPage
 import com.neurotube.app.ui.components.categories.CategorySubTabMenu
 import com.neurotube.app.ui.components.categories.CategoryTabBar
-import com.neurotube.app.ui.components.layout.navigation.FlowTab
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.navigation.NeuroTubeTab
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.rememberFeedGridLayout
 import com.neurotube.app.ui.components.shared.FeedGridSkeleton
-import com.neurotube.app.ui.components.shared.FlowChoice
+import com.neurotube.app.ui.components.shared.NeuroTubeChoice
 import com.neurotube.app.ui.components.shared.FlowChoiceDialog
-import com.neurotube.app.ui.components.shared.FlowErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
 import com.neurotube.app.utils.RegionCatalog
 
 /**
@@ -70,7 +70,7 @@ fun CategoriesScreen(
 
     val shelfState = rememberLazyGridState()
     val gridState = rememberLazyGridState()
-    OnTabReselected(FlowTab.Explore.route) {
+    OnTabReselected(NeuroTubeTab.Explore.route) {
         val isGridSection =
             uiState.sectionKind == ExploreSectionKind.CHART || uiState.sectionKind == ExploreSectionKind.GRID
         if (uiState.openShelfTitle == null && isGridSection) gridState.animateScrollToItem(0) else shelfState.animateScrollToItem(0)
@@ -80,7 +80,7 @@ fun CategoriesScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = uiState.openShelfTitle ?: stringResource(R.string.categories_title),
                 onBack = uiState.openShelfTitle?.let { { viewModel.closeShelf() } },
                 actions = {
@@ -131,7 +131,7 @@ fun CategoriesScreen(
                     }
 
                     uiState.error != null -> {
-                        FlowErrorState(error = uiState.error!!, onRetry = viewModel::refresh)
+                        NeuroTubeErrorState(error = uiState.error!!, onRetry = viewModel::refresh)
                     }
 
                     uiState.sectionKind == ExploreSectionKind.CHART -> {
@@ -174,7 +174,7 @@ fun CategoriesScreen(
     }
 
     if (showRegionDialog) {
-        val regionOptions = remember { RegionCatalog.sorted().map { (code, name) -> FlowChoice(code, name) } }
+        val regionOptions = remember { RegionCatalog.sorted().map { (code, name) -> NeuroTubeChoice(code, name) } }
         FlowChoiceDialog(
             title = stringResource(R.string.settings_region_dialog_title),
             options = regionOptions,

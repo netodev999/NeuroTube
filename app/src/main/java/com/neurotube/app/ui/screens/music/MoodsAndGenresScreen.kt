@@ -22,10 +22,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.neurotube.app.R
 import com.neurotube.app.innertube.pages.MoodAndGenres
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.music.section.MoodCategorySection
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
 import com.neurotube.app.ui.components.shared.ShimmerHost
 import com.neurotube.app.ui.components.shared.ShimmerMoodButton
 import com.neurotube.app.ui.components.shared.flowGridColumns
@@ -45,7 +45,7 @@ fun MoodsAndGenresScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = stringResource(R.string.section_moods_and_genres),
                 onBack = onBackClick,
             )
@@ -93,14 +93,14 @@ fun MoodsAndGenresScreen(
                 }
 
                 error != null && moodAndGenresList == null -> {
-                    FlowErrorState(
+                    NeuroTubeErrorState(
                         error = error ?: stringResource(R.string.unknown_error),
                         onRetry = { viewModel.retry() },
                     )
                 }
 
                 moodAndGenresList.isNullOrEmpty() -> {
-                    FlowEmptyState(title = stringResource(R.string.empty_moods_genres))
+                    NeuroTubeEmptyState(title = stringResource(R.string.empty_moods_genres))
                 }
 
                 else -> {

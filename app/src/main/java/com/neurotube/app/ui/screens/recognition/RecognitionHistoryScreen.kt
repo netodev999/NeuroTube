@@ -37,11 +37,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.R
 import com.neurotube.app.data.local.entity.RecognitionHistoryEntity
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.music.common.MusicThumbnail
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowSearchField
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeSearchField
 
 private val HistoryArtworkSize = 56.dp
 
@@ -57,7 +57,7 @@ fun RecognitionHistoryScreen(
     var showClearDialog by remember { mutableStateOf(false) }
 
     if (showClearDialog) {
-        FlowAlertDialog(
+        NeuroTubeAlertDialog(
             onDismissRequest = { showClearDialog = false },
             title = { Text(stringResource(R.string.recognition_clear_history)) },
             text = { Text(stringResource(R.string.recognition_clear_history_body)) },
@@ -77,7 +77,7 @@ fun RecognitionHistoryScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = stringResource(R.string.recognition_history),
                 onBack = onBackClick,
                 actions = {
@@ -98,7 +98,7 @@ fun RecognitionHistoryScreen(
                     .fillMaxSize()
                     .padding(padding),
         ) {
-            FlowSearchField(
+            NeuroTubeSearchField(
                 query = query,
                 onQueryChange = viewModel::onQueryChange,
                 placeholder = stringResource(R.string.recognition_search_history),
@@ -115,7 +115,7 @@ fun RecognitionHistoryScreen(
             )
 
             if (history.isEmpty()) {
-                FlowEmptyState(
+                NeuroTubeEmptyState(
                     title = stringResource(R.string.recognition_history_empty),
                     icon = Icons.Rounded.History,
                 )

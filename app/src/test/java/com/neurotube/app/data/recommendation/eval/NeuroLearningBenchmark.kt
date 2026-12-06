@@ -8,7 +8,7 @@
 package com.neurotube.app.data.recommendation.eval
 
 import com.neurotube.app.data.model.Video
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.IdfSnapshot
 import com.neurotube.app.data.recommendation.InteractionType
 import com.neurotube.app.data.recommendation.NeuroCategoryStore
@@ -26,7 +26,7 @@ import kotlinx.coroutines.runBlocking
 import kotlin.math.ln
 
 /**
- * Offline model of how the engine LEARNS, driving the real [FlowNeuroEngine] (learning, rejection,
+ * Offline model of how the engine LEARNS, driving the real [NeuroEngine] (learning, rejection,
  * ranking and discovery) with storage mocked out. It answers the #907 reports in numbers:
  *  - retention: months of comedy, tech and cooking, then a Shorts binge and two guitar playalongs.
  *    Does comedy survive, and does guitar take over?
@@ -326,7 +326,7 @@ internal object NeuroLearningBenchmark {
         random: java.util.Random = java.util.Random(JITTER_SEED),
         categoryStore: NeuroCategoryStore = NeuroCategoryStore(mockk(relaxed = true)),
         coWatchStore: NeuroCoWatchStore = NeuroCoWatchStore(mockk(relaxed = true)),
-    ): FlowNeuroEngine {
+    ): NeuroEngine {
         val storage: NeuroStorage =
             mockk(relaxed = true) {
                 coEvery { load() } returns brain
@@ -335,7 +335,7 @@ internal object NeuroLearningBenchmark {
             mockk(relaxed = true) {
                 every { topicsFor(any()) } returns null
             }
-        return FlowNeuroEngine(mockk(relaxed = true), storage, contentStore, categoryStore, coWatchStore, learningPaused = {
+        return NeuroEngine(mockk(relaxed = true), storage, contentStore, categoryStore, coWatchStore, learningPaused = {
             false
         }, rankRandom = random)
     }
@@ -345,7 +345,7 @@ internal object NeuroLearningBenchmark {
             override fun nextDouble() = 0.0
         }
 
-    suspend fun FlowNeuroEngine.watch(
+    suspend fun NeuroEngine.watch(
         video: Video,
         percent: Float = 0.9f,
     ) {
@@ -354,7 +354,7 @@ internal object NeuroLearningBenchmark {
     }
 
     /** Months of mixed watching: comedy, tech and cooking interleaved, 40 of each. */
-    suspend fun FlowNeuroEngine.longHistory() {
+    suspend fun NeuroEngine.longHistory() {
         for (i in 0 until 40) {
             watch(comedy(i))
             watch(tech(i))
@@ -364,12 +364,12 @@ internal object NeuroLearningBenchmark {
 
     private val profile = setOf(Family.COMEDY, Family.TECH, Family.COOKING)
 
-    suspend fun FlowNeuroEngine.shareInTop(
+    suspend fun NeuroEngine.shareInTop(
         family: Family,
         n: Int = TOP_N,
     ): Double = shareInTop(setOf(family), n)
 
-    suspend fun FlowNeuroEngine.shareInTop(
+    suspend fun NeuroEngine.shareInTop(
         families: Set<Family>,
         n: Int = TOP_N,
     ): Double {
@@ -454,7 +454,7 @@ internal object NeuroLearningBenchmark {
 
     private fun noveltyWeight(brain: UserBrain): Double = 0.2 + (brain.consecutiveSkips / 20.0).coerceIn(0.0, 0.5)
 
-    private suspend fun phonkWatcher(): FlowNeuroEngine {
+    private suspend fun phonkWatcher(): NeuroEngine {
         val engine = engine()
         engine.longHistory()
         for (i in 0 until 3) engine.watch(phonk(i), percent = 0.6f)

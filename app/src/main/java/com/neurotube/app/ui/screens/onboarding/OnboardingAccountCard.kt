@@ -21,8 +21,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.account.YouTubeAccount
-import com.neurotube.app.ui.components.shared.FlowActionButton
-import com.neurotube.app.ui.components.shared.FlowMorphingPortrait
+import com.neurotube.app.ui.components.shared.NeuroTubeActionButton
+import com.neurotube.app.ui.components.shared.NeuroTubeMorphingPortrait
 
 private val CardPadding = 16.dp
 private val CardSpacing = 12.dp
@@ -56,7 +56,7 @@ internal fun OnboardingAccountCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(CardSpacing)) {
                 if (account != null) {
-                    FlowMorphingPortrait(
+                    NeuroTubeMorphingPortrait(
                         imageUrl = account.thumbnailUrl.orEmpty(),
                         fallback = account.name,
                         diameter = PortraitSize,
@@ -96,7 +96,7 @@ internal fun OnboardingAccountCard(
                     )
                 }
             }
-            FlowActionButton(
+            NeuroTubeActionButton(
                 text = stringResource(if (account != null) R.string.youtube_account_sign_out else R.string.youtube_account_sign_in),
                 onClick = if (account != null) onSignOut else onSignIn,
                 enabled = !working,

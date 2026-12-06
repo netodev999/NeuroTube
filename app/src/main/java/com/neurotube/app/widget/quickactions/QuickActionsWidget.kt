@@ -37,7 +37,7 @@ import androidx.glance.layout.width
 import androidx.glance.text.Text
 import com.neurotube.app.R
 import com.neurotube.app.widget.core.action.WidgetDeepLink
-import com.neurotube.app.widget.core.theme.FlowGlanceTheme
+import com.neurotube.app.widget.core.theme.NeuroTubeGlanceTheme
 import com.neurotube.app.widget.core.theme.WidgetDimens
 import com.neurotube.app.widget.core.theme.WidgetText
 import com.neurotube.app.widget.core.theme.widgetColorsFlow
@@ -56,7 +56,7 @@ class QuickActionsWidget : GlanceAppWidget() {
         widgetCategory: Int,
     ) {
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { QuickActionsContent(QuickShortcut.DEFAULT) } }
+        provideContent { NeuroTubeGlanceTheme(colors) { QuickActionsContent(QuickShortcut.DEFAULT) } }
     }
 
     override suspend fun provideGlance(
@@ -68,7 +68,7 @@ class QuickActionsWidget : GlanceAppWidget() {
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
             val shortcuts = QuickShortcut.from(currentState<Preferences>())
-            FlowGlanceTheme(colors) {
+            NeuroTubeGlanceTheme(colors) {
                 QuickActionsContent(shortcuts)
             }
         }
@@ -123,7 +123,7 @@ private fun SearchPill(
         )
         Spacer(GlanceModifier.width(10.dp))
         Text(
-            text = context.getString(if (compact) R.string.nav_search else R.string.search_in_flow),
+            text = context.getString(if (compact) R.string.nav_search else R.string.search_in_neurotube),
             style = WidgetText.titleSmall(GlanceTheme.colors.onPrimaryContainer),
             maxLines = 1,
         )

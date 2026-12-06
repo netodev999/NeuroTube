@@ -42,7 +42,7 @@ import com.neurotube.app.widget.core.component.WidgetRowThumb
 import com.neurotube.app.widget.core.image.WidgetImageSpec
 import com.neurotube.app.widget.core.image.preloadWidgetImages
 import com.neurotube.app.widget.core.image.rememberWidgetImages
-import com.neurotube.app.widget.core.theme.FlowGlanceTheme
+import com.neurotube.app.widget.core.theme.NeuroTubeGlanceTheme
 import com.neurotube.app.widget.core.theme.WidgetDimens
 import com.neurotube.app.widget.core.theme.bakedCornerRadiusPx
 import com.neurotube.app.widget.core.theme.dpToPx
@@ -66,7 +66,7 @@ class RecentlyPlayedWidget : GlanceAppWidget() {
     ) {
         val entries = withContext(Dispatchers.IO) { widgetEntryPoint(context).recentlyPlayedSource().entries() }
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { ContinueWatchingContent(entries.map { it.toItem(context, emptyMap()) }) } }
+        provideContent { NeuroTubeGlanceTheme(colors) { ContinueWatchingContent(entries.map { it.toItem(context, emptyMap()) }) } }
     }
 
     override suspend fun provideGlance(
@@ -83,7 +83,7 @@ class RecentlyPlayedWidget : GlanceAppWidget() {
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
             val images by rememberWidgetImages(context, specs, preloaded)
-            FlowGlanceTheme(colors) {
+            NeuroTubeGlanceTheme(colors) {
                 ContinueWatchingContent(entries.map { it.toItem(context, images) })
             }
         }

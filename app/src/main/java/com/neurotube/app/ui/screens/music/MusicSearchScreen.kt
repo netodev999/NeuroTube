@@ -54,10 +54,10 @@ import com.neurotube.app.ui.components.music.section.MusicMoodsShelf
 import com.neurotube.app.ui.components.music.sheet.LocalMusicMenus
 import com.neurotube.app.ui.components.music.sheet.toCollectionActionItem
 import com.neurotube.app.ui.components.search.searchHistoryItems
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowErrorState
-import com.neurotube.app.ui.components.shared.FlowFeedProgress
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeFeedProgress
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import kotlinx.coroutines.delay
 
 private const val FOCUS_DELAY_MS = 100L
@@ -268,9 +268,9 @@ fun MusicSearchScreen(
 
                 val error = uiState.error
                 if (uiState.isLoading) {
-                    FlowLoadingIndicator()
+                    NeuroTubeLoadingIndicator()
                 } else if (!hasResults && error != null) {
-                    FlowErrorState(
+                    NeuroTubeErrorState(
                         error = error,
                         onRetry = {
                             val filter = uiState.activeFilter
@@ -278,7 +278,7 @@ fun MusicSearchScreen(
                         },
                     )
                 } else if (!hasResults) {
-                    FlowEmptyState(
+                    NeuroTubeEmptyState(
                         title = stringResource(R.string.music_search_no_results, query),
                         icon = Icons.Rounded.SearchOff,
                     )
@@ -349,7 +349,7 @@ fun MusicSearchScreen(
                                     viewModel.loadMore()
                                 }
                                 if (uiState.isMoreLoading) {
-                                    FlowFeedProgress()
+                                    NeuroTubeFeedProgress()
                                 }
                             }
                         }

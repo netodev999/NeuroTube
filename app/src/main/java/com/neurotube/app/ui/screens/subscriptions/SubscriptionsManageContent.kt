@@ -37,7 +37,7 @@ import com.neurotube.app.R
 import com.neurotube.app.data.model.Channel
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
 import com.neurotube.app.ui.components.shared.FlowConnectedToggleGroup
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 
 private val ContentHorizontalPadding = 16.dp
 private val SelectorVerticalPadding = 8.dp
@@ -89,12 +89,12 @@ internal fun SubscriptionsManageContent(
         FlowConnectedToggleGroup(
             options =
                 listOf(
-                    FlowToggleOption(
+                    NeuroTubeToggleOption(
                         value = 0,
                         label = stringResource(R.string.subscriptions_video_section_title),
                         icon = Icons.Default.OndemandVideo,
                     ),
-                    FlowToggleOption(
+                    NeuroTubeToggleOption(
                         value = 1,
                         label = stringResource(R.string.subscriptions_music_section_title),
                         icon = Icons.Default.MusicNote,

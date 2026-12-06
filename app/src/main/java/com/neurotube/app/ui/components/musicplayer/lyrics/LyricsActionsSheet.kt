@@ -46,10 +46,10 @@ import com.neurotube.app.R
 import com.neurotube.app.data.local.LYRICS_ALIGN_CENTER
 import com.neurotube.app.data.local.LYRICS_ALIGN_LEFT
 import com.neurotube.app.data.local.LYRICS_ALIGN_RIGHT
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowSectionHeader
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSectionHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
 import com.neurotube.app.ui.components.shared.quickactions.QuickActionRow
 import com.neurotube.app.ui.components.shared.quickactions.QuickActionsGroup
 import com.neurotube.app.ui.components.shared.quickactions.QuickActionsSheet
@@ -116,7 +116,7 @@ internal fun LyricsActionsSheet(
                     }
                 },
         )
-        FlowSectionHeader(stringResource(R.string.lyrics_display_header))
+        NeuroTubeSectionHeader(stringResource(R.string.lyrics_display_header))
         Row(
             modifier =
                 Modifier
@@ -221,7 +221,7 @@ private fun lyricsRow(
     onClick: () -> Unit,
 ): QuickActionRow =
     QuickActionRow(key) { shape ->
-        FlowNavRow(title = title, supportingText = supporting, leadingIcon = icon, onClick = onClick, showChevron = false, shape = shape)
+        NeuroTubeNavRow(title = title, supportingText = supporting, leadingIcon = icon, onClick = onClick, showChevron = false, shape = shape)
     }
 
 private fun lyricsSwitchRow(
@@ -234,7 +234,7 @@ private fun lyricsSwitchRow(
     onCheckedChange: (Boolean) -> Unit,
 ): QuickActionRow =
     QuickActionRow(key) { shape ->
-        FlowSwitchRow(
+        NeuroTubeSwitchRow(
             title = title,
             checked = checked,
             onCheckedChange = onCheckedChange,
@@ -291,7 +291,7 @@ internal fun LyricsEditDialog(
     onDismiss: () -> Unit,
 ) {
     var text by remember(initialText) { mutableStateOf(initialText) }
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.lyrics_edit)) },
         text = {

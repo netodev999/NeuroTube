@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
-import com.neurotube.app.data.recommendation.FlowPersona
+import com.neurotube.app.data.recommendation.NeuroPersona
 import com.neurotube.app.ui.screens.settings.taste.PersonaEmblem
 
 private val CardPadding = 16.dp
@@ -32,7 +32,7 @@ private val EmblemSize = 56.dp
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun PersonaEntryCard(
-    persona: FlowPersona?,
+    persona: NeuroPersona?,
     selected: Boolean,
     onOpen: () -> Unit,
 ) {

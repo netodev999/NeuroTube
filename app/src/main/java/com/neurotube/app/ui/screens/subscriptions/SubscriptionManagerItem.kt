@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.neurotube.app.data.model.Channel
 import com.neurotube.app.ui.components.shared.ChannelAvatarImage
 import com.neurotube.app.ui.components.shared.ChannelGroupBadge
-import com.neurotube.app.ui.components.shared.FlowSubscribeButton
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButton
 
 private val RowPadding = 12.dp
 private val AvatarSize = 48.dp
@@ -85,7 +85,7 @@ internal fun SubscriptionManagerItem(
 
         Spacer(modifier = Modifier.width(TitleActionSpacing))
 
-        FlowSubscribeButton(
+        NeuroTubeSubscribeButton(
             isSubscribed = true,
             onSubscribeClick = {},
             isNotificationsEnabled = isNotificationsEnabled,

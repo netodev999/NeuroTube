@@ -37,8 +37,8 @@ import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.innertube.pages.channel.ChannelHeader
 import com.neurotube.app.ui.components.shared.ChannelAvatarImage
-import com.neurotube.app.ui.components.shared.FlowNoteCard
-import com.neurotube.app.ui.components.shared.FlowSubscribeButton
+import com.neurotube.app.ui.components.shared.NeuroTubeNoteCard
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButton
 import com.neurotube.app.ui.components.shared.FullSizeImageDialog
 import com.neurotube.app.ui.theme.extendedColors
 import com.neurotube.app.utils.ThumbnailUrlResolver
@@ -99,7 +99,7 @@ internal fun ChannelHeaderSection(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            FlowSubscribeButton(
+            NeuroTubeSubscribeButton(
                 isSubscribed = isSubscribed,
                 isNotificationsEnabled = isNotificationsEnabled,
                 onSubscribeClick = onSubscribeClick,
@@ -137,7 +137,7 @@ internal fun ChannelHeaderSection(
             }
 
             if (!note.isNullOrBlank() && onEditNote != null) {
-                FlowNoteCard(
+                NeuroTubeNoteCard(
                     text = note,
                     onEdit = onEditNote,
                     modifier = Modifier.padding(top = 8.dp),

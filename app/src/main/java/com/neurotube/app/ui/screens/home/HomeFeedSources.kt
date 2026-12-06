@@ -7,7 +7,7 @@ import com.neurotube.app.data.local.LikedVideosRepository
 import com.neurotube.app.data.local.PlaylistRepository
 import com.neurotube.app.data.local.ViewHistory
 import com.neurotube.app.data.model.Video
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.GraphSeedInput
 import com.neurotube.app.data.recommendation.GraphSeedSelector
 import com.neurotube.app.data.recommendation.GraphSeedSource
@@ -54,7 +54,7 @@ class HomeFeedSources
         private val viewHistory: ViewHistory,
         private val likedVideosRepository: LikedVideosRepository,
         private val playlistRepository: PlaylistRepository,
-        private val neuroEngine: FlowNeuroEngine,
+        private val neuroEngine: NeuroEngine,
         private val accountManager: YouTubeAccountManager,
     ) {
         private data class CachedRelated(

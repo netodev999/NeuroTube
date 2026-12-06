@@ -25,7 +25,7 @@ import com.neurotube.app.ui.components.PlaylistCardLayout
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
 import com.neurotube.app.ui.components.library.MusicPlaylistLibraryCard
 import com.neurotube.app.ui.components.library.libraryGridLayoutFor
-import com.neurotube.app.ui.components.shared.FlowEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
 import com.neurotube.app.ui.components.shared.MediaKind
 
 private val GridCellMinWidth = 160.dp
@@ -96,12 +96,12 @@ private fun LazyGridScope.emptyPlaylists(kind: MediaKind) {
         contentType = "empty",
     ) {
         if (kind == MediaKind.Videos) {
-            FlowEmptyState(
+            NeuroTubeEmptyState(
                 title = stringResource(R.string.no_playlists_found),
                 icon = Icons.AutoMirrored.Outlined.PlaylistPlay,
             )
         } else {
-            FlowEmptyState(
+            NeuroTubeEmptyState(
                 title = stringResource(R.string.empty_music_playlists),
                 icon = Icons.Default.MusicNote,
             )

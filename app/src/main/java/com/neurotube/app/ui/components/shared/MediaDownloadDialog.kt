@@ -59,10 +59,10 @@ fun MediaDownloadDialog(
             Column(
                 modifier =
                     Modifier.padding(
-                        start = FlowDialogDefaults.ContentPadding,
-                        top = FlowDialogDefaults.ContentPadding,
-                        end = FlowDialogDefaults.ContentPadding,
-                        bottom = FlowDialogDefaults.BottomPadding,
+                        start = NeuroTubeDialogDefaults.ContentPadding,
+                        top = NeuroTubeDialogDefaults.ContentPadding,
+                        end = NeuroTubeDialogDefaults.ContentPadding,
+                        bottom = NeuroTubeDialogDefaults.BottomPadding,
                     ),
             ) {
                 Text(
@@ -294,7 +294,7 @@ fun MediaDownloadDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(FlowDialogDefaults.ActionsSpacing))
+                Spacer(modifier = Modifier.height(NeuroTubeDialogDefaults.ActionsSpacing))
 
                 TextButton(
                     onClick = onDismiss,

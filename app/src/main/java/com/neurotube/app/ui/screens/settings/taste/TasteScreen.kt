@@ -26,8 +26,8 @@ import com.neurotube.app.data.backup.BackupOperation
 import com.neurotube.app.ui.components.settings.SettingsDestination
 import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.SettingsTarget
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.screens.settings.home.deepFocusStatus
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -121,7 +121,7 @@ internal fun TasteScreen(
         snackbarHostState = snackbarHostState,
     ) {
         if (state.loading) {
-            item("taste.loading") { FlowLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
+            item("taste.loading") { NeuroTubeLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
         } else {
             pausedStatus?.let { learningPaused(pausedLabel, it) }
             tasteContent(state, hiddenLabel, noQueriesLabel, startersLabel, actions)
@@ -132,7 +132,7 @@ internal fun TasteScreen(
         val video = kind == ResetKind.VIDEO
         val title = if (video) R.string.reset_profile_dialog_title else R.string.taste_reset_music_title
         val body = if (video) R.string.taste_reset_video_body else R.string.taste_reset_music_body
-        FlowAlertDialog(
+        NeuroTubeAlertDialog(
             onDismissRequest = { confirmReset = null },
             title = { Text(stringResource(title)) },
             text = { Text(stringResource(body)) },

@@ -6,8 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.neurotube.app.BuildConfig
 import com.neurotube.app.account.YouTubeAccountManager
 import com.neurotube.app.data.local.PlayerPreferences
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
-import com.neurotube.app.data.recommendation.FlowPersona
+import com.neurotube.app.data.recommendation.NeuroEngine
+import com.neurotube.app.data.recommendation.NeuroPersona
 import com.neurotube.app.data.update.AppRelease
 import com.neurotube.app.data.update.UpdateRepository
 import com.neurotube.app.player.DeepFocusManager
@@ -76,8 +76,8 @@ class SettingsHomeViewModel
                 DeepFocusState(active, activatedAt, expireHours, saveToHistory, scrobble)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DeepFocusState())
 
-        private val _persona = MutableStateFlow<FlowPersona?>(null)
-        val persona: StateFlow<FlowPersona?> = _persona.asStateFlow()
+        private val _persona = MutableStateFlow<NeuroPersona?>(null)
+        val persona: StateFlow<NeuroPersona?> = _persona.asStateFlow()
 
         private val _updateCheck = MutableStateFlow<UpdateCheckState>(UpdateCheckState.Idle)
         val updateCheck: StateFlow<UpdateCheckState> = _updateCheck.asStateFlow()
@@ -89,7 +89,7 @@ class SettingsHomeViewModel
         /** Re-reads the persona; the engine exposes no stream, so the list refreshes it when shown. */
         fun refreshPersona() {
             viewModelScope.launch {
-                _persona.value = runCatching { FlowNeuroEngine.getPersona(FlowNeuroEngine.getBrainSnapshot()) }.getOrNull()
+                _persona.value = runCatching { NeuroEngine.getPersona(NeuroEngine.getBrainSnapshot()) }.getOrNull()
             }
         }
 

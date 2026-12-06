@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.R
 import com.neurotube.app.player.stream.CaptionTrackResolver
-import com.neurotube.app.ui.components.shared.FlowChoice
+import com.neurotube.app.ui.components.shared.NeuroTubeChoice
 import com.neurotube.app.ui.components.shared.FlowChoiceDialog
 import com.neurotube.app.utils.LanguageCatalog
 import kotlin.math.roundToInt
@@ -37,7 +37,7 @@ internal fun PlaybackDialogs(
             FlowChoiceDialog(
                 title = stringResource(R.string.player_settings_autoplay_countdown_title),
                 description = stringResource(R.string.player_settings_autoplay_countdown_dialog_body),
-                options = AutoplayCountdownOptions.map { FlowChoice(it, countdownLabel(it)) },
+                options = AutoplayCountdownOptions.map { NeuroTubeChoice(it, countdownLabel(it)) },
                 selected = seconds,
                 onSelect = viewModel::setAutoplayCountdown,
                 onDismiss = onDismiss,
@@ -48,7 +48,7 @@ internal fun PlaybackDialogs(
             val speed by viewModel.longPressSpeed.collectAsStateWithLifecycle()
             FlowChoiceDialog(
                 title = stringResource(R.string.player_appearance_long_press_speed_title),
-                options = LongPressSpeedOptions.map { FlowChoice(it, longPressSpeedLabel(it)) },
+                options = LongPressSpeedOptions.map { NeuroTubeChoice(it, longPressSpeedLabel(it)) },
                 selected = if (speed <= 0f) 0f else speed,
                 onSelect = viewModel::setLongPressSpeed,
                 onDismiss = onDismiss,
@@ -60,7 +60,7 @@ internal fun PlaybackDialogs(
             FlowChoiceDialog(
                 title = stringResource(R.string.player_settings_double_tap_seek_dialog_title),
                 description = stringResource(R.string.player_settings_double_tap_seek_dialog_body),
-                options = DoubleTapSeekOptions.map { FlowChoice(it, doubleTapSeekLabel(it)) },
+                options = DoubleTapSeekOptions.map { NeuroTubeChoice(it, doubleTapSeekLabel(it)) },
                 selected = seconds,
                 onSelect = viewModel::setDoubleTapSeek,
                 onDismiss = onDismiss,
@@ -85,7 +85,7 @@ internal fun PlaybackDialogs(
                 description = stringResource(R.string.player_settings_audio_language_dialog_body),
                 options =
                     listOf(
-                        FlowChoice(
+                        NeuroTubeChoice(
                             PlaybackSettingsViewModel.ORIGINAL_AUDIO,
                             stringResource(R.string.player_settings_audio_original),
                             stringResource(R.string.player_settings_audio_original_desc),
@@ -104,7 +104,7 @@ internal fun PlaybackDialogs(
                 description = stringResource(R.string.player_settings_subtitle_language_dialog_body),
                 options =
                     listOf(
-                        FlowChoice(
+                        NeuroTubeChoice(
                             CaptionTrackResolver.NO_PREFERRED_LANGUAGE,
                             stringResource(R.string.player_settings_subtitle_language_none),
                             stringResource(R.string.player_settings_subtitle_language_none_desc),
@@ -127,13 +127,13 @@ internal fun PlaybackDialogs(
 }
 
 @Composable
-private fun languageChoices(): List<FlowChoice<String>> =
+private fun languageChoices(): List<NeuroTubeChoice<String>> =
     remember {
         LanguageCatalog.codes
             .map { code ->
                 val localized = LanguageCatalog.displayName(code)
                 val native = LanguageCatalog.nativeName(code)
-                FlowChoice(code, localized, native.takeIf { it != localized })
+                NeuroTubeChoice(code, localized, native.takeIf { it != localized })
             }.sortedBy { it.label }
     }
 
@@ -154,9 +154,9 @@ private fun ShortsModeDialog(
         description = stringResource(R.string.player_settings_shorts_playback_mode_dialog_body),
         options =
             listOf(
-                FlowChoice(ShortsPlaybackModes.LOOP, stringResource(R.string.player_settings_shorts_playback_mode_loop)),
-                FlowChoice(ShortsPlaybackModes.AUTO_NEXT, stringResource(R.string.player_settings_shorts_playback_mode_auto_next)),
-                FlowChoice(ShortsPlaybackModes.AUTO_INTERVAL, stringResource(R.string.player_settings_shorts_playback_mode_auto_interval)),
+                NeuroTubeChoice(ShortsPlaybackModes.LOOP, stringResource(R.string.player_settings_shorts_playback_mode_loop)),
+                NeuroTubeChoice(ShortsPlaybackModes.AUTO_NEXT, stringResource(R.string.player_settings_shorts_playback_mode_auto_next)),
+                NeuroTubeChoice(ShortsPlaybackModes.AUTO_INTERVAL, stringResource(R.string.player_settings_shorts_playback_mode_auto_interval)),
             ),
         selected = mode,
         onSelect = viewModel::setShortsPlaybackMode,

@@ -31,7 +31,7 @@ import com.neurotube.app.ui.components.settings.nav
 import com.neurotube.app.ui.components.settings.slider
 import com.neurotube.app.ui.components.settings.switch
 import com.neurotube.app.ui.components.settings.toggleGroup
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.components.shared.labelRes
 import com.neurotube.app.ui.screens.settings.index.PlayerAppearanceIndex
 import kotlin.math.roundToInt
@@ -90,23 +90,23 @@ internal fun PlayerAppearanceScreen(
             DEFAULT_FULLSCREEN_SEEKBAR_PADDING_DP,
             MAX_FULLSCREEN_SEEKBAR_PADDING_DP,
         )
-    val portraitOptions = PortraitSeekbarModes.map { FlowToggleOption(it, stringResource(seekbarModeLabel(it))) }
-    val fullscreenOptions = FullscreenSeekbarModes.map { FlowToggleOption(it, stringResource(seekbarModeLabel(it))) }
+    val portraitOptions = PortraitSeekbarModes.map { NeuroTubeToggleOption(it, stringResource(seekbarModeLabel(it))) }
+    val fullscreenOptions = FullscreenSeekbarModes.map { NeuroTubeToggleOption(it, stringResource(seekbarModeLabel(it))) }
     val scrubOptions =
         listOf(
-            FlowToggleOption(ScrubPreviewStyle.STRIP, stringResource(R.string.player_appearance_scrub_preview_strip)),
-            FlowToggleOption(ScrubPreviewStyle.FRAME, stringResource(R.string.player_appearance_scrub_preview_frame)),
+            NeuroTubeToggleOption(ScrubPreviewStyle.STRIP, stringResource(R.string.player_appearance_scrub_preview_strip)),
+            NeuroTubeToggleOption(ScrubPreviewStyle.FRAME, stringResource(R.string.player_appearance_scrub_preview_frame)),
         )
-    val shortsOptions = ShortsPlayerUiMode.entries.map { FlowToggleOption(it, stringResource(shortsUiModeLabel(it))) }
+    val shortsOptions = ShortsPlayerUiMode.entries.map { NeuroTubeToggleOption(it, stringResource(shortsUiModeLabel(it))) }
     val plainControlOptions =
         listOf(
-            FlowToggleOption(
+            NeuroTubeToggleOption(
                 MusicPlainControlColors.MONOCHROME,
                 stringResource(R.string.player_appearance_plain_control_colors_monochrome),
             ),
-            FlowToggleOption(MusicPlainControlColors.APP_THEME, stringResource(R.string.player_appearance_plain_control_colors_app)),
+            NeuroTubeToggleOption(MusicPlainControlColors.APP_THEME, stringResource(R.string.player_appearance_plain_control_colors_app)),
         )
-    val miniPlayerOptions = MiniPlayerSize.entries.map { FlowToggleOption(it, stringResource(miniPlayerSizeLabel(it))) }
+    val miniPlayerOptions = MiniPlayerSize.entries.map { NeuroTubeToggleOption(it, stringResource(miniPlayerSizeLabel(it))) }
     val portraitSummary = stringResource(R.string.player_fullscreen_seekbar_width_subtitle, portraitPadding)
     val fullscreenSummary = stringResource(R.string.player_fullscreen_seekbar_width_subtitle, fullscreenPadding)
     val sliderLabel = stringResource(sliderStyleLabel(sliderStyle))

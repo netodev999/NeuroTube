@@ -6,7 +6,7 @@ import com.neurotube.app.data.local.PlaylistRepository
 import com.neurotube.app.data.local.ViewHistory
 import com.neurotube.app.data.local.WatchLaterCleanup
 import com.neurotube.app.data.model.Video
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.InteractionType
 import com.neurotube.app.data.repository.YouTubeRepository
 import com.neurotube.app.data.stats.LedgerAction
@@ -43,7 +43,7 @@ class VideoFeedbackUseCase
             }
             playlistRepository.addToWatchLater(video)
             videoStats.onAction(LedgerAction.SAVE)
-            runCatching { FlowNeuroEngine.onVideoInteraction(context, video, InteractionType.SAVED) }
+            runCatching { NeuroEngine.onVideoInteraction(context, video, InteractionType.SAVED) }
             return true
         }
 
@@ -62,29 +62,29 @@ class VideoFeedbackUseCase
             val metadata = if (video.channelId.startsWith("UC")) null else repository.getLiveWatchMetadata(video.id)
             val channelId = metadata?.channelId.orEmpty().ifBlank { video.channelId }
             check(channelId.isNotBlank()) { "No channel id for ${video.id}" }
-            FlowNeuroEngine.blockChannel(context, channelId)
+            NeuroEngine.blockChannel(context, channelId)
             videoStats.onAction(LedgerAction.BLOCK_CHANNEL)
             FeedInvalidationBus.emit(FeedInvalidationBus.Event.ChannelBlocked(channelId, video.id))
             return BlockedChannel(channelId, metadata?.channelName.orEmpty().ifBlank { video.channelName })
         }
 
         suspend fun unblockChannel(channelId: String) {
-            FlowNeuroEngine.unblockChannel(context, channelId)
+            NeuroEngine.unblockChannel(context, channelId)
         }
 
         suspend fun markNotInterested(video: Video) {
-            FlowNeuroEngine.markNotInterested(context, video)
+            NeuroEngine.markNotInterested(context, video)
             videoStats.onAction(LedgerAction.NOT_INTERESTED)
             FeedInvalidationBus.emit(FeedInvalidationBus.Event.NotInterested(video.id, video.channelId))
         }
 
         suspend fun markInterested(video: Video) {
-            FlowNeuroEngine.onVideoInteraction(context, video, InteractionType.LIKED, percentWatched = 0f)
+            NeuroEngine.onVideoInteraction(context, video, InteractionType.LIKED, percentWatched = 0f)
         }
 
         /** Records [video] as watched to the end, so every card shows it full and the engine learns from it. */
         suspend fun markWatched(video: Video) {
-            FlowNeuroEngine.onVideoInteraction(context, video, InteractionType.WATCHED, percentWatched = 1.0f)
+            NeuroEngine.onVideoInteraction(context, video, InteractionType.WATCHED, percentWatched = 1.0f)
             val durationMs = if (video.duration > 0) video.duration * 1000L else 1000L
             viewHistory.savePlaybackPosition(
                 videoId = video.id,

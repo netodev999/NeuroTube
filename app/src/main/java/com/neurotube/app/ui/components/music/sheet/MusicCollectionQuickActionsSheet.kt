@@ -20,7 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.R
 import com.neurotube.app.ui.components.layout.navigation.LocalMediaNavigator
 import com.neurotube.app.ui.components.shared.ArtworkThumbnail
-import com.neurotube.app.ui.components.shared.FlowNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
 import com.neurotube.app.ui.components.shared.quickactions.QuickActionRow
 import com.neurotube.app.ui.components.shared.quickactions.QuickActionsDefaults
 import com.neurotube.app.ui.components.shared.quickactions.QuickActionsGroup
@@ -94,7 +94,7 @@ fun MusicCollectionQuickActionsSheet(
             rows =
                 listOf(
                     QuickActionRow("library") { shape ->
-                        FlowNavRow(
+                        NeuroTubeNavRow(
                             title = if (isSaved) savedLabel else stringResource(R.string.add_to_library),
                             leadingIcon = if (isSaved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                             onClick = { viewModel.toggleSaved(item, announce) },
@@ -108,7 +108,7 @@ fun MusicCollectionQuickActionsSheet(
                         sheet.close()
                     },
                     QuickActionRow("open") { shape ->
-                        FlowNavRow(
+                        NeuroTubeNavRow(
                             title = stringResource(R.string.open),
                             leadingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
                             onClick = {

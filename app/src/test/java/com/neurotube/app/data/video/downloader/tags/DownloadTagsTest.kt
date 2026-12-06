@@ -57,47 +57,47 @@ class DownloadTagsTest {
 
     @Test
     fun `field codec round trips everything except lyrics`() {
-        val fields = FlowTagFields.encode(full)
+        val fields = NeuroTubeTagFields.encode(full)
         assertThat(fields).doesNotContainKey("lyrics")
-        assertThat(FlowTagFields.decode(fields)).isEqualTo(full.copy(lyrics = null))
+        assertThat(NeuroTubeTagFields.decode(fields)).isEqualTo(full.copy(lyrics = null))
     }
 
     @Test
     fun `field codec omits absent values and needs id kind and title`() {
         val minimal = DownloadTags(kind = DownloadKind.MUSIC, videoId = "id", title = "t")
-        val fields = FlowTagFields.encode(minimal)
+        val fields = NeuroTubeTagFields.encode(minimal)
         assertThat(fields.keys).containsExactly("schema", "kind", "videoId", "title")
-        assertThat(FlowTagFields.decode(fields - "videoId")).isNull()
-        assertThat(FlowTagFields.decode(fields - "title")).isNull()
-        assertThat(FlowTagFields.decode(fields + ("kind" to "PODCAST"))).isNull()
+        assertThat(NeuroTubeTagFields.decode(fields - "videoId")).isNull()
+        assertThat(NeuroTubeTagFields.decode(fields - "title")).isNull()
+        assertThat(NeuroTubeTagFields.decode(fields + ("kind" to "PODCAST"))).isNull()
     }
 
     @Test
     fun `mdta keys are namespaced`() {
-        assertThat(FlowTagFields.mdtaKey("videoId")).isEqualTo("com.neurotube.app.videoId")
-        assertThat(FlowTagFields.fieldFromMdtaKey("com.neurotube.app.videoId")).isEqualTo("videoId")
-        assertThat(FlowTagFields.fieldFromMdtaKey("com.android.capture.fps")).isNull()
+        assertThat(NeuroTubeTagFields.mdtaKey("videoId")).isEqualTo("com.neurotube.app.videoId")
+        assertThat(NeuroTubeTagFields.fieldFromMdtaKey("com.neurotube.app.videoId")).isEqualTo("videoId")
+        assertThat(NeuroTubeTagFields.fieldFromMdtaKey("com.android.capture.fps")).isNull()
     }
 
     @Test
     fun `mdta keys written by the previous package are still read`() {
-        assertThat(FlowTagFields.fieldFromMdtaKey("com.flowtube.app.videoId")).isEqualTo("videoId")
-        assertThat(FlowTagFields.mdtaKey("videoId")).isNotEqualTo("com.flowtube.app.videoId")
+        assertThat(NeuroTubeTagFields.fieldFromMdtaKey("com.flowtube.app.videoId")).isEqualTo("videoId")
+        assertThat(NeuroTubeTagFields.mdtaKey("videoId")).isNotEqualTo("com.flowtube.app.videoId")
     }
 
     @Test
     fun `the previous package namespace is still recognised`() {
-        assertThat(FlowTagFields.isOwnedNamespace("com.neurotube.app")).isTrue()
-        assertThat(FlowTagFields.isOwnedNamespace("com.flowtube.app")).isTrue()
-        assertThat(FlowTagFields.isOwnedNamespace("com.apple.iTunes")).isFalse()
-        assertThat(FlowTagFields.isOwnedNamespace(null)).isFalse()
+        assertThat(NeuroTubeTagFields.isOwnedNamespace("com.neurotube.app")).isTrue()
+        assertThat(NeuroTubeTagFields.isOwnedNamespace("com.flowtube.app")).isTrue()
+        assertThat(NeuroTubeTagFields.isOwnedNamespace("com.apple.iTunes")).isFalse()
+        assertThat(NeuroTubeTagFields.isOwnedNamespace(null)).isFalse()
     }
 
     @Test
     fun `truncate never splits a surrogate pair`() {
         val text = "ab🎵cd"
-        assertThat(FlowTagFields.truncate(text, 3)).isEqualTo("ab")
-        assertThat(FlowTagFields.truncate(text, 4)).isEqualTo("ab🎵")
-        assertThat(FlowTagFields.truncate(text, 100)).isEqualTo(text)
+        assertThat(NeuroTubeTagFields.truncate(text, 3)).isEqualTo("ab")
+        assertThat(NeuroTubeTagFields.truncate(text, 4)).isEqualTo("ab🎵")
+        assertThat(NeuroTubeTagFields.truncate(text, 100)).isEqualTo(text)
     }
 }

@@ -107,13 +107,13 @@ fun TvNavRail(
                 // color scheme, so the logo follows all 28 theme modes.
                 Box {
                     Icon(
-                        painter = painterResource(R.drawable.ic_flowtube_badge_shape),
+                        painter = painterResource(R.drawable.ic_neurotube_badge_shape),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(width = 48.dp, height = 36.dp),
                     )
                     Icon(
-                        painter = painterResource(R.drawable.ic_flowtube_badge_glyph),
+                        painter = painterResource(R.drawable.ic_neurotube_badge_glyph),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(width = 48.dp, height = 36.dp),

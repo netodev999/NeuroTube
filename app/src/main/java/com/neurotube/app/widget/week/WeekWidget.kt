@@ -42,7 +42,7 @@ import com.neurotube.app.widget.core.action.WidgetDeepLink
 import com.neurotube.app.widget.core.image.ShapeDecor
 import com.neurotube.app.widget.core.image.WidgetImageLoader
 import com.neurotube.app.widget.core.image.WidgetShape
-import com.neurotube.app.widget.core.theme.FlowGlanceTheme
+import com.neurotube.app.widget.core.theme.NeuroTubeGlanceTheme
 import com.neurotube.app.widget.core.theme.WidgetDimens
 import com.neurotube.app.widget.core.theme.WidgetText
 import com.neurotube.app.widget.core.theme.dpToPx
@@ -72,7 +72,7 @@ class WeekWidget : GlanceAppWidget() {
         val initialColors = colorsFlow.first()
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
-            FlowGlanceTheme(colors) { WeekContent(week, portrait) }
+            NeuroTubeGlanceTheme(colors) { WeekContent(week, portrait) }
         }
     }
 
@@ -82,7 +82,7 @@ class WeekWidget : GlanceAppWidget() {
     ) {
         val week = withContext(Dispatchers.IO) { widgetEntryPoint(context).weekSource().load() }
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { WeekContent(week, portrait = null) } }
+        provideContent { NeuroTubeGlanceTheme(colors) { WeekContent(week, portrait = null) } }
     }
 
     internal companion object {

@@ -13,7 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.data.local.ContentType
-import com.neurotube.app.ui.components.shared.FlowFilterChip
+import com.neurotube.app.ui.components.shared.NeuroTubeFilterChip
 
 /**
  * The type chips above the results, in the order YouTube shows them — Shorts second, so the one
@@ -40,7 +40,7 @@ fun SearchFilterBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(types) { type ->
-            FlowFilterChip(
+            NeuroTubeFilterChip(
                 label = stringResource(type.labelRes()),
                 selected = selected == type,
                 onClick = { onContentTypeSelected(type) },

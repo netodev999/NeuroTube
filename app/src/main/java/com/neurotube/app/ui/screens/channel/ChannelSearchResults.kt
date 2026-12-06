@@ -23,8 +23,8 @@ import com.neurotube.app.R
 import com.neurotube.app.data.local.HomeFeedColumns
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.ui.components.rememberFeedGridLayout
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
 import com.neurotube.app.ui.components.shared.card.MediaVideoCard
 import com.neurotube.app.ui.components.shared.card.VideoCardLayout
 import com.neurotube.app.ui.components.shared.rememberFeedGridPlan
@@ -48,7 +48,7 @@ internal fun ChannelSearchResults(
                         .fillMaxSize()
                         .padding(top = topInset),
                 contentAlignment = Alignment.Center,
-            ) { FlowLoadingIndicator() }
+            ) { NeuroTubeLoadingIndicator() }
         }
 
         uiState.searchErrorLog != null -> {
@@ -75,7 +75,7 @@ internal fun ChannelSearchResults(
                         .padding(top = topInset),
                 contentAlignment = Alignment.Center,
             ) {
-                FlowEmptyState(title = stringResource(R.string.channel_search_no_results, uiState.searchQuery))
+                NeuroTubeEmptyState(title = stringResource(R.string.channel_search_no_results, uiState.searchQuery))
             }
         }
 

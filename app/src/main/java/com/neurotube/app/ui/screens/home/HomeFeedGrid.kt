@@ -20,7 +20,7 @@ import com.neurotube.app.ui.components.FeedGridLayout
 import com.neurotube.app.ui.components.home.ContinueWatchingShelf
 import com.neurotube.app.ui.components.home.ContinueWatchingShelfDefaults
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
-import com.neurotube.app.ui.components.shared.FlowFeedProgress
+import com.neurotube.app.ui.components.shared.NeuroTubeFeedProgress
 import com.neurotube.app.ui.components.shared.MediaShortsShelf
 import com.neurotube.app.ui.components.shared.card.MediaVideoCard
 import com.neurotube.app.ui.components.shared.card.VideoCardLayout
@@ -135,7 +135,7 @@ internal fun HomeFeedGrid(
                 key = "loading_indicator",
                 span = { GridItemSpan(maxLineSpan) },
             ) {
-                FlowFeedProgress()
+                NeuroTubeFeedProgress()
             }
         }
 
@@ -144,7 +144,7 @@ internal fun HomeFeedGrid(
                 key = "feed_footer",
                 span = { GridItemSpan(maxLineSpan) },
             ) {
-                FlowFeedFooter(
+                NeuroTubeFeedFooter(
                     videoCount = videos.size,
                     onRefresh = onRefresh,
                 )

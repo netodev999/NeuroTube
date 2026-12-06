@@ -23,9 +23,9 @@ import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.SettingsTabs
 import com.neurotube.app.ui.components.settings.notice
 import com.neurotube.app.ui.components.shared.FlowConnectedToggleGroup
-import com.neurotube.app.ui.components.shared.FlowPillChip
-import com.neurotube.app.ui.components.shared.FlowPillSection
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubePillChip
+import com.neurotube.app.ui.components.shared.NeuroTubePillSection
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.components.topicCategoryIcon
 import com.neurotube.app.ui.components.topicCategoryNameRes
 import com.neurotube.app.ui.screens.settings.index.TopicsIndex
@@ -58,12 +58,12 @@ internal fun TopicPreferencesScreen(
             FlowConnectedToggleGroup(
                 options =
                     listOf(
-                        FlowToggleOption(
+                        NeuroTubeToggleOption(
                             SettingsTabs.TOPICS_INTERESTS,
                             stringResource(R.string.settings_topics_tab_interests),
                             Icons.Outlined.Favorite,
                         ),
-                        FlowToggleOption(
+                        NeuroTubeToggleOption(
                             SettingsTabs.TOPICS_BLOCKED,
                             stringResource(R.string.settings_topics_tab_blocked),
                             Icons.Outlined.Block,
@@ -110,14 +110,14 @@ internal fun TopicPreferencesScreen(
             notice("topics.interests.notice", text = { stringResource(R.string.your_interests_desc) }, icon = Icons.Outlined.TipsAndUpdates)
             NeuroTopicCatalog.TOPIC_CATEGORIES.forEach { category ->
                 item("topics.category.${category.name}") {
-                    FlowPillSection(
+                    NeuroTubePillSection(
                         title = stringResource(topicCategoryNameRes(category.name)),
                         icon = topicCategoryIcon(category.icon),
                         selectedCount = category.topics.count(interests::contains),
                         modifier = Modifier.padding(vertical = SectionVerticalPadding),
                     ) {
                         category.topics.forEach { topic ->
-                            FlowPillChip(label = topic, selected = topic in interests, onClick = { viewModel.toggleInterest(topic) })
+                            NeuroTubePillChip(label = topic, selected = topic in interests, onClick = { viewModel.toggleInterest(topic) })
                         }
                     }
                 }

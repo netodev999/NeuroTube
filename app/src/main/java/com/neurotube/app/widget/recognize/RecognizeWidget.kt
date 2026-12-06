@@ -34,7 +34,7 @@ import com.neurotube.app.R
 import com.neurotube.app.widget.core.action.WidgetDeepLink
 import com.neurotube.app.widget.core.image.ShapeDecor
 import com.neurotube.app.widget.core.image.WidgetShape
-import com.neurotube.app.widget.core.theme.FlowGlanceTheme
+import com.neurotube.app.widget.core.theme.NeuroTubeGlanceTheme
 import com.neurotube.app.widget.core.theme.WidgetDimens
 import com.neurotube.app.widget.core.theme.WidgetText
 import com.neurotube.app.widget.core.theme.widgetColorsFlow
@@ -50,7 +50,7 @@ class RecognizeWidget : GlanceAppWidget() {
         widgetCategory: Int,
     ) {
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { RecognizeContent() } }
+        provideContent { NeuroTubeGlanceTheme(colors) { RecognizeContent() } }
     }
 
     override suspend fun provideGlance(
@@ -61,7 +61,7 @@ class RecognizeWidget : GlanceAppWidget() {
         val initialColors = colorsFlow.first()
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
-            FlowGlanceTheme(colors) {
+            NeuroTubeGlanceTheme(colors) {
                 RecognizeContent()
             }
         }

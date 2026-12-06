@@ -23,8 +23,8 @@ import com.neurotube.app.player.EnhancedPlayerState
 import com.neurotube.app.player.QualityOption
 import com.neurotube.app.ui.components.equalizer.EqQuickPanel
 import com.neurotube.app.ui.components.layout.navigation.LocalMediaNavigator
-import com.neurotube.app.ui.components.shared.FlowBottomSheet
-import com.neurotube.app.ui.components.shared.FlowSheetHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeBottomSheet
+import com.neurotube.app.ui.components.shared.NeuroTubeSheetHeader
 import com.neurotube.app.ui.components.shared.defaultSheetExpandedHeight
 import com.neurotube.app.ui.components.shared.rememberFlowBottomSheetState
 import com.neurotube.app.ui.components.videoplayer.subtitle.SubtitleCustomizer
@@ -100,7 +100,7 @@ fun SettingsMenuDialog(
         currentPage = initialPage
     }
 
-    FlowBottomSheet(
+    NeuroTubeBottomSheet(
         onDismiss = onDismiss,
         modifier = modifier,
         state = sheetState,
@@ -113,7 +113,7 @@ fun SettingsMenuDialog(
         onBack = backPage?.let { page -> { currentPage = page } },
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
-            FlowSheetHeader(
+            NeuroTubeSheetHeader(
                 inSidePane = !enableVerticalDismiss,
                 title = currentTitle,
                 onClose = { sheetState.dismiss() },

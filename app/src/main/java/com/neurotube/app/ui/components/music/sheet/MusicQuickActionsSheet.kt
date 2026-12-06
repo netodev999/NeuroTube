@@ -35,7 +35,7 @@ import com.neurotube.app.data.music.model.MusicTrack
 import com.neurotube.app.ui.components.layout.navigation.LocalMediaNavigator
 import com.neurotube.app.ui.components.shared.ArtworkThumbnail
 import com.neurotube.app.ui.components.shared.ChannelAvatarStack
-import com.neurotube.app.ui.components.shared.FlowNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
 import com.neurotube.app.ui.components.shared.quickactions.MediaDetailsPage
 import com.neurotube.app.ui.components.shared.quickactions.MediaDetailsSubject
 import com.neurotube.app.ui.components.shared.quickactions.QuickActionRow
@@ -148,7 +148,7 @@ fun MusicQuickActionsSheet(
                     rows =
                         listOf(
                             QuickActionRow("details") { shape ->
-                                FlowNavRow(
+                                NeuroTubeNavRow(
                                     title = stringResource(R.string.details_metadata),
                                     leadingIcon = Icons.Outlined.Info,
                                     onClick = { page = SongMenuPage.Details },
@@ -300,7 +300,7 @@ private fun goToRows(
             val several = artists.size > 1
             add(
                 QuickActionRow("artist") { shape ->
-                    FlowNavRow(
+                    NeuroTubeNavRow(
                         title = if (several) artists.joinToString { it.name } else artists.first().name.ifBlank { track.artist },
                         onClick = {
                             if (several) {
@@ -345,7 +345,7 @@ private fun artistRow(
     val navigator = LocalMediaNavigator.current
     val ringColor = MaterialTheme.colorScheme.surfaceContainerHigh
     return QuickActionRow(artist.id.orEmpty()) { shape ->
-        FlowNavRow(
+        NeuroTubeNavRow(
             title = artist.name,
             onClick = {
                 navigator.openArtist(artist.id.orEmpty())

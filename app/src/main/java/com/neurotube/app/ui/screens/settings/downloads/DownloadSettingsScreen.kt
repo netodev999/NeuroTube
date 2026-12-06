@@ -66,9 +66,9 @@ import com.neurotube.app.ui.components.settings.nav
 import com.neurotube.app.ui.components.settings.slider
 import com.neurotube.app.ui.components.settings.switch
 import com.neurotube.app.ui.components.settings.toggleGroup
-import com.neurotube.app.ui.components.shared.FlowChoice
+import com.neurotube.app.ui.components.shared.NeuroTubeChoice
 import com.neurotube.app.ui.components.shared.FlowChoiceDialog
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.screens.settings.index.DestinationIndex
 import com.neurotube.app.ui.screens.settings.index.DownloadsIndex
 import com.neurotube.app.ui.screens.settings.quality.MusicQualities
@@ -158,8 +158,8 @@ internal fun DownloadSettingsScreen(
         stringResource(if (access.allFiles) R.string.files_access_granted_subtitle else R.string.files_access_denied_subtitle)
     val menuStyles =
         listOf(
-            FlowToggleOption(DownloadDialogStyle.FULL, stringResource(R.string.download_menu_style_classic)),
-            FlowToggleOption(DownloadDialogStyle.COMPACT, stringResource(R.string.download_menu_style_compact)),
+            NeuroTubeToggleOption(DownloadDialogStyle.FULL, stringResource(R.string.download_menu_style_classic)),
+            NeuroTubeToggleOption(DownloadDialogStyle.COMPACT, stringResource(R.string.download_menu_style_compact)),
         )
 
     SettingsPage(
@@ -287,7 +287,7 @@ internal fun DownloadSettingsScreen(
         DownloadPicker.QUALITY -> {
             FlowChoiceDialog(
                 title = stringResource(R.string.settings_quick_download_quality),
-                options = VideoQualities.drop(1).map { FlowChoice(it, stringResource(videoQualityLabel(it))) },
+                options = VideoQualities.drop(1).map { NeuroTubeChoice(it, stringResource(videoQualityLabel(it))) },
                 selected = quickQuality,
                 onSelect = viewModel::setQuickQuality,
                 onDismiss = { picker = null },
@@ -299,7 +299,7 @@ internal fun DownloadSettingsScreen(
                 title = stringResource(R.string.default_download_codec_label),
                 options =
                     VideoCodec.entries.map { codecOption ->
-                        FlowChoice(
+                        NeuroTubeChoice(
                             codecOption,
                             codecLabel(codecOption),
                             if (codecOption == VideoCodec.AUTO) stringResource(R.string.default_download_codec_auto_subtitle) else null,
@@ -316,7 +316,7 @@ internal fun DownloadSettingsScreen(
                 title = stringResource(R.string.settings_music_download_quality),
                 options =
                     MusicQualities.filter { it != MusicAudioQuality.AUTO }.map {
-                        FlowChoice(
+                        NeuroTubeChoice(
                             it,
                             stringResource(musicQualityLabel(it)),
                         )
@@ -330,7 +330,7 @@ internal fun DownloadSettingsScreen(
         DownloadPicker.AUTO_DOWNLOAD -> {
             FlowChoiceDialog(
                 title = stringResource(R.string.settings_auto_download_opened_title),
-                options = AutoDownloadMode.entries.map { FlowChoice(it, stringResource(autoDownloadLabel(it))) },
+                options = AutoDownloadMode.entries.map { NeuroTubeChoice(it, stringResource(autoDownloadLabel(it))) },
                 selected = autoDownloadOpened,
                 onSelect = viewModel::setAutoDownloadOpened,
                 onDismiss = { picker = null },

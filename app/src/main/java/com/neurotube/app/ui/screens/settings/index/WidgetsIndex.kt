@@ -3,11 +3,11 @@ package com.neurotube.app.ui.screens.settings.index
 import com.neurotube.app.R
 import com.neurotube.app.ui.components.settings.SettingEntry
 import com.neurotube.app.ui.components.settings.SettingsDestination
-import com.neurotube.app.widget.core.FlowWidgetEntry
-import com.neurotube.app.widget.core.FlowWidgets
+import com.neurotube.app.widget.core.NeuroTubeWidgetEntry
+import com.neurotube.app.widget.core.NeuroTubeWidgets
 
 internal object WidgetsIndex {
-    fun entryFor(widget: FlowWidgetEntry) =
+    fun entryFor(widget: NeuroTubeWidgetEntry) =
         SettingEntry(
             key = "widgets.${widget.id}",
             title = widget.label,
@@ -17,5 +17,5 @@ internal object WidgetsIndex {
             destination = SettingsDestination.WIDGETS,
         )
 
-    val all = FlowWidgets.catalog.map(::entryFor)
+    val all = NeuroTubeWidgets.catalog.map(::entryFor)
 }

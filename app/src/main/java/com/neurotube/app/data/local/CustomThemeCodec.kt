@@ -3,7 +3,7 @@ package com.neurotube.app.data.local
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.neurotube.app.ui.theme.CustomTheme
-import com.neurotube.app.ui.theme.FlowPalettes
+import com.neurotube.app.ui.theme.NeuroTubePalettes
 import com.neurotube.app.ui.theme.PaletteColors
 import com.neurotube.app.ui.theme.ThemeVariant
 import com.neurotube.app.ui.theme.mixColors
@@ -207,7 +207,7 @@ internal fun legacyCustomTheme(
     name: String,
 ): CustomTheme {
     fun palette(variant: ThemeVariant): PaletteColors {
-        val fallback = FlowPalettes.default.colorsFor(variant)
+        val fallback = NeuroTubePalettes.default.colorsFor(variant)
         val roles = stored[variant].orEmpty()
 
         fun role(

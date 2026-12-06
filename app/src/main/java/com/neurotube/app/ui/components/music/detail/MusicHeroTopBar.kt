@@ -31,7 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBarDefaults
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBarDefaults
 import com.neurotube.app.ui.theme.ArtworkScrimAffordance
 import com.neurotube.app.ui.theme.ArtworkScrimContent
 
@@ -66,7 +66,7 @@ fun MusicHeroTopBar(
             AnimatedVisibility(visible = showTitle, enter = fadeIn(), exit = fadeOut()) {
                 Text(
                     text = title,
-                    style = FlowTopBarDefaults.titleStyle,
+                    style = NeuroTubeTopBarDefaults.titleStyle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

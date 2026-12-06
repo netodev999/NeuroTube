@@ -210,10 +210,10 @@ fun MediaDownloadDialogCompact(
             Column(
                 modifier =
                     Modifier.padding(
-                        start = FlowDialogDefaults.ContentPadding,
-                        top = FlowDialogDefaults.ContentPadding,
-                        end = FlowDialogDefaults.ContentPadding,
-                        bottom = FlowDialogDefaults.BottomPadding,
+                        start = NeuroTubeDialogDefaults.ContentPadding,
+                        top = NeuroTubeDialogDefaults.ContentPadding,
+                        end = NeuroTubeDialogDefaults.ContentPadding,
+                        bottom = NeuroTubeDialogDefaults.BottomPadding,
                     ),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -245,12 +245,12 @@ fun MediaDownloadDialogCompact(
                     FlowConnectedToggleGroup(
                         options =
                             listOf(
-                                FlowToggleOption(
+                                NeuroTubeToggleOption(
                                     value = false,
                                     label = stringResource(R.string.video),
                                     icon = Icons.Outlined.VideoLibrary,
                                 ),
-                                FlowToggleOption(
+                                NeuroTubeToggleOption(
                                     value = true,
                                     label = stringResource(R.string.download_audio),
                                     icon = Icons.Outlined.MusicNote,
@@ -345,7 +345,7 @@ fun MediaDownloadDialogCompact(
                     }
                 }
 
-                Spacer(Modifier.height(FlowDialogDefaults.ActionsSpacing))
+                Spacer(Modifier.height(NeuroTubeDialogDefaults.ActionsSpacing))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

@@ -17,7 +17,7 @@ class SplashThemesTest {
     @Test
     fun `aliases with their own art get their own splash`() {
         assertThat(splashThemeFor(".IconAmoled", SplashTone.BLACK)).isEqualTo(R.style.Theme_NeuroTube_Starting_Black_Amoled)
-        assertThat(splashThemeFor(".IconFlowRed", SplashTone.DARK)).isEqualTo(R.style.Theme_NeuroTube_Starting_Dark)
+        assertThat(splashThemeFor(".IconNeuroTubeRed", SplashTone.DARK)).isEqualTo(R.style.Theme_NeuroTube_Starting_Dark)
     }
 
     @Test

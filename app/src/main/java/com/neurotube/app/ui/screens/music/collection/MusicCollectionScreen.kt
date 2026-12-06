@@ -31,15 +31,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.R
 import com.neurotube.app.data.music.model.MusicTrack
 import com.neurotube.app.data.music.model.PlaylistDetails
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.music.common.rememberMusicCollectionColorScheme
 import com.neurotube.app.ui.components.music.sheet.LocalMusicMenus
 import com.neurotube.app.ui.components.music.sheet.musicCollectionShareUrl
 import com.neurotube.app.ui.components.music.sheet.toCollectionActionItem
-import com.neurotube.app.ui.components.shared.FlowErrorState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowSelectionToolbar
-import com.neurotube.app.ui.components.shared.FlowSidePanes
+import com.neurotube.app.ui.components.shared.NeuroTubeErrorState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionToolbar
+import com.neurotube.app.ui.components.shared.NeuroTubeSidePanes
 import com.neurotube.app.ui.components.shared.FlowSortChip
 import com.neurotube.app.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import com.neurotube.app.ui.components.shared.rememberFlowPaneState
@@ -89,16 +89,16 @@ fun MusicCollectionScreen(
         }
 
         state.isLoading -> {
-            FlowLoadingIndicator()
+            NeuroTubeLoadingIndicator()
         }
 
         else -> {
             Scaffold(
-                topBar = { FlowTopBar(title = "", onBack = callbacks.onBackClick) },
+                topBar = { NeuroTubeTopBar(title = "", onBack = callbacks.onBackClick) },
                 contentWindowInsets = WindowInsets(0.dp),
                 containerColor = MaterialTheme.colorScheme.background,
             ) { padding ->
-                FlowErrorState(
+                NeuroTubeErrorState(
                     error = stringResource(R.string.error_failed_to_load_playlist),
                     onRetry = viewModel::retry,
                     modifier = Modifier.padding(padding),
@@ -316,7 +316,7 @@ private fun CollectionContent(
                         onReachedEnd = { if (state.showsSuggestions && !isSearching) viewModel.requestSuggestions() },
                     )
                 }
-                FlowSidePanes(
+                NeuroTubeSidePanes(
                     panes = panes,
                     sidePaneWidth = HeaderPaneWidth,
                     sidePane = { MusicCollectionHeaderPane(headerState, headerActions) },
@@ -339,7 +339,7 @@ private fun CollectionContent(
                         }
                     },
                 )
-                FlowSelectionToolbar(
+                NeuroTubeSelectionToolbar(
                     visible = selected != null && selected.isNotEmpty(),
                     summary = pluralStringResource(R.plurals.selected_count_template, selected?.size ?: 0, selected?.size ?: 0),
                     actions =

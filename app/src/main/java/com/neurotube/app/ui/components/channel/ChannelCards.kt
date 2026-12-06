@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.neurotube.app.data.model.Channel
 import com.neurotube.app.data.model.Video
-import com.neurotube.app.ui.components.shared.FlowSubscribeButton
-import com.neurotube.app.ui.components.shared.FlowSubscribeButtonSize
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButton
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButtonSize
 import com.neurotube.app.ui.components.shared.ShortWatchedIndicator
 import com.neurotube.app.ui.theme.extendedColors
 import com.neurotube.app.utils.formatSubscriberCount
@@ -78,11 +78,11 @@ internal fun ChannelRow(
             }
         }
         if (isSubscribed != null) {
-            FlowSubscribeButton(
+            NeuroTubeSubscribeButton(
                 isSubscribed = isSubscribed,
                 onSubscribeClick = onSubscribeClick,
                 onUnsubscribeClick = onUnsubscribeClick,
-                size = FlowSubscribeButtonSize.Compact,
+                size = NeuroTubeSubscribeButtonSize.Compact,
             )
         }
     }

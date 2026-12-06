@@ -301,7 +301,7 @@ object Paxsenix {
                 Request
                     .Builder()
                     .url(url)
-                    .header("User-Agent", "FlowTube/$appVersion")
+                    .header("User-Agent", "NeuroTube/$appVersion")
                     .build()
 
             val response = client.newCall(request).execute()

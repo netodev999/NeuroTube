@@ -11,7 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.R
 import com.neurotube.app.ui.components.library.LibraryNavigationRow
-import com.neurotube.app.ui.components.shared.FlowMaxContentWidth
+import com.neurotube.app.ui.components.shared.NeuroTubeMaxContentWidth
 import com.neurotube.app.ui.components.shared.MediaKind
 
 @Composable
@@ -26,7 +26,7 @@ internal fun LibrarySectionList(
     onNavigateToSavedShorts: () -> Unit,
     onNavigateToDownloads: () -> Unit,
 ) {
-    Column(modifier = Modifier.widthIn(max = FlowMaxContentWidth).padding(horizontal = 16.dp)) {
+    Column(modifier = Modifier.widthIn(max = NeuroTubeMaxContentWidth).padding(horizontal = 16.dp)) {
         LibrarySectionHeader(stringResource(R.string.library_section_header))
         LibrarySectionRow(LibrarySection.HISTORY, counts, onNavigateToHistory)
         if (separatePlaylistKinds) {

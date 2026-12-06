@@ -71,7 +71,7 @@ internal fun AboutScreen(
     val open = { url: String -> runCatching { uriHandler.openUri(url) } }
 
     SettingsPage(
-        title = stringResource(R.string.settings_item_about_flow),
+        title = stringResource(R.string.settings_item_about_neurotube),
         onBack = onBack,
         highlight = highlight,
     ) {

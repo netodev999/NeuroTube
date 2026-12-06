@@ -24,7 +24,7 @@ import com.neurotube.app.data.local.SearchFilter
 import com.neurotube.app.data.local.SortType
 import com.neurotube.app.data.model.Channel
 import com.neurotube.app.ui.components.shared.FeedPagingFooter
-import com.neurotube.app.ui.components.shared.FlowSuggestionRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSuggestionRow
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -188,7 +188,7 @@ class SearchComponentsTest {
         var submitted = false
         var filled = false
         show {
-            FlowSuggestionRow(
+            NeuroTubeSuggestionRow(
                 text = "sam sulek bulking",
                 leadingIcon = Icons.Rounded.History,
                 onClick = { submitted = true },

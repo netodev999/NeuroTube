@@ -40,10 +40,10 @@ import com.neurotube.app.data.notes.NoteMoments
 import com.neurotube.app.ui.components.layout.flowContentPadding
 import com.neurotube.app.ui.components.shared.ChannelAvatarImage
 import com.neurotube.app.ui.components.shared.FlowConnectedToggleGroup
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowSearchField
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeSearchField
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.components.shared.MediaThumbnail
 import com.neurotube.app.utils.formatDurationMillis
 
@@ -73,7 +73,7 @@ internal fun NotesListPane(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        FlowSearchField(
+        NeuroTubeSearchField(
             query = state.query,
             onQueryChange = onQueryChange,
             placeholder = stringResource(R.string.notes_search_placeholder),
@@ -87,9 +87,9 @@ internal fun NotesListPane(
         FlowConnectedToggleGroup(
             options =
                 listOf(
-                    FlowToggleOption(NotesFilter.All, stringResource(R.string.notes_filter_all)),
-                    FlowToggleOption(NotesFilter.Videos, stringResource(R.string.notes_filter_videos)),
-                    FlowToggleOption(NotesFilter.Channels, stringResource(R.string.notes_filter_channels)),
+                    NeuroTubeToggleOption(NotesFilter.All, stringResource(R.string.notes_filter_all)),
+                    NeuroTubeToggleOption(NotesFilter.Videos, stringResource(R.string.notes_filter_videos)),
+                    NeuroTubeToggleOption(NotesFilter.Channels, stringResource(R.string.notes_filter_channels)),
                 ),
             selected = state.filter,
             onSelected = onFilterChange,
@@ -98,11 +98,11 @@ internal fun NotesListPane(
 
         when {
             state.all == null -> {
-                FlowLoadingIndicator()
+                NeuroTubeLoadingIndicator()
             }
 
             state.all.isEmpty() -> {
-                FlowEmptyState(
+                NeuroTubeEmptyState(
                     title = stringResource(R.string.notes_empty_title),
                     subtitle = stringResource(R.string.notes_empty_body),
                     icon = Icons.Outlined.StickyNote2,
@@ -110,7 +110,7 @@ internal fun NotesListPane(
             }
 
             state.visible.isEmpty() -> {
-                FlowEmptyState(
+                NeuroTubeEmptyState(
                     title = stringResource(R.string.notes_no_match_title),
                     subtitle = stringResource(R.string.notes_no_match_body),
                     icon = Icons.Default.Search,

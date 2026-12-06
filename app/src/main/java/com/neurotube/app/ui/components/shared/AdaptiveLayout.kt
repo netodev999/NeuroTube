@@ -17,7 +17,7 @@ import com.neurotube.app.ui.utils.isExpandedWidth
 import com.neurotube.app.ui.utils.isMediumWidth
 
 /** Widest a single column of rows grows, so it stays readable on a tablet or an unfolded foldable. */
-val FlowMaxContentWidth: Dp = 720.dp
+val NeuroTubeMaxContentWidth: Dp = 720.dp
 
 private val MinLaneItemWidth = 240.dp
 private val MinHeroArtworkSize = 180.dp

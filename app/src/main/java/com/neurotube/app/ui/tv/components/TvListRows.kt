@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.neurotube.app.ui.components.shared.FlowSwitch
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitch
 
 /** Selectable option row for TV pickers (quality, speed, tracks, chapters, …). */
 @Composable
@@ -96,7 +96,7 @@ fun TvToggleRow(
                     )
                 }
             }
-            FlowSwitch(checked = checked, onCheckedChange = null)
+            NeuroTubeSwitch(checked = checked, onCheckedChange = null)
         }
     }
 }

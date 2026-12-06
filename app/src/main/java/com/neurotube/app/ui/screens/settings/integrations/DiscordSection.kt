@@ -23,9 +23,9 @@ import com.neurotube.app.discord.DiscordSettingsState
 import com.neurotube.app.discord.DiscordSettingsSummary
 import com.neurotube.app.ui.components.settings.SettingsListScope
 import com.neurotube.app.ui.components.settings.notice
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
 import com.neurotube.app.ui.screens.settings.index.IntegrationsIndex
 
 internal fun SettingsListScope.discordSection(
@@ -41,7 +41,7 @@ internal fun SettingsListScope.discordSection(
         footer = R.string.discord_presence_description,
     ) {
         row(IntegrationsIndex.discord.key) { shape ->
-            FlowSwitchRow(
+            NeuroTubeSwitchRow(
                 title = stringResource(IntegrationsIndex.discord.title),
                 supportingText = stringResource(R.string.discord_presence_enable_description),
                 checked = state.isEnabled,
@@ -56,7 +56,7 @@ internal fun SettingsListScope.discordSection(
         }
         if (state.summary == DiscordSettingsSummary.ERROR && state.isAvailable) {
             row("integrations.discord.retry") { shape ->
-                FlowNavRow(
+                NeuroTubeNavRow(
                     title = stringResource(R.string.discord_presence_retry),
                     supportingText = state.errorMessage,
                     leadingIcon = Icons.Outlined.Refresh,
@@ -102,7 +102,7 @@ private fun DiscordAccountRow(
         trailingContent = {
             when {
                 pending -> {
-                    FlowLoadingIndicator()
+                    NeuroTubeLoadingIndicator()
                 }
 
                 state.accountName != null -> {

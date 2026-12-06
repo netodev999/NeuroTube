@@ -28,8 +28,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import com.neurotube.app.R
 import com.neurotube.app.data.newmusic.InnertubeMusicService
 import com.neurotube.app.innertube.models.MediaInfo
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
 import com.neurotube.app.ui.components.shared.rememberDateDisplaySettings
 import com.neurotube.app.utils.DateContext
 import com.neurotube.app.utils.formatDuration
@@ -101,7 +101,7 @@ fun MediaDetailsPage(
     MediaDetailRows(details = mediaDetailLines(subject, state), quickActions = quickActions)
     if (state.isLoading) {
         Box(modifier = Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-            FlowLoadingIndicator()
+            NeuroTubeLoadingIndicator()
         }
     }
 }
@@ -119,7 +119,7 @@ fun MediaDetailRows(
         rows =
             details.map { (label, value) ->
                 QuickActionRow(key = label) { shape ->
-                    FlowNavRow(
+                    NeuroTubeNavRow(
                         title = value,
                         supportingText = label,
                         onClick = {

@@ -73,9 +73,9 @@ import com.neurotube.app.R
 import com.neurotube.app.data.recognition.RecognitionResult
 import com.neurotube.app.data.recognition.RecognitionStatus
 import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.music.common.rememberMusicArtworkColors
-import com.neurotube.app.ui.components.shared.FlowStateIcon
+import com.neurotube.app.ui.components.shared.NeuroTubeStateIcon
 import com.neurotube.app.ui.components.shared.flowActionShape
 import com.neurotube.app.ui.components.shared.flowHeroArtworkSize
 
@@ -121,7 +121,7 @@ fun RecognitionScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = stringResource(R.string.recognize_music),
                 onBack = onBackClick,
                 actions = {
@@ -423,7 +423,7 @@ private fun RecognitionResultCard(
                 )
                 Spacer(modifier = Modifier.width(ButtonDefaults.iconSpacingFor(buttonHeight)))
                 Text(
-                    text = stringResource(R.string.search_in_flow),
+                    text = stringResource(R.string.search_in_neurotube),
                     style = ButtonDefaults.textStyleFor(buttonHeight),
                 )
             }
@@ -476,7 +476,7 @@ private fun RecognitionMessage(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        FlowStateIcon(icon = icon, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        NeuroTubeStateIcon(icon = icon, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(
             text = title,
             style = MaterialTheme.typography.titleLargeEmphasized,

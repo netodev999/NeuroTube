@@ -25,8 +25,8 @@ import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.model.VideoCollaborator
 import com.neurotube.app.ui.components.shared.ChannelAvatarStack
 import com.neurotube.app.ui.components.shared.CollaboratorsBottomSheet
-import com.neurotube.app.ui.components.shared.FlowSubscribeButton
-import com.neurotube.app.ui.components.shared.FlowSubscribeButtonSize
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButton
+import com.neurotube.app.ui.components.shared.NeuroTubeSubscribeButtonSize
 import com.neurotube.app.ui.components.shared.card.rememberCollaboratorChannelDisplayName
 import com.neurotube.app.ui.components.shared.rememberDateDisplaySettings
 import com.neurotube.app.ui.theme.extendedColors
@@ -236,15 +236,15 @@ internal fun VideoInfoSection(
 
             if (!isDeviceFile && collaborators.size > 1) {
                 // One button cannot name which channel it follows, so it opens the list that can (#1160).
-                FlowSubscribeButton(
-                    size = FlowSubscribeButtonSize.Compact,
+                NeuroTubeSubscribeButton(
+                    size = NeuroTubeSubscribeButtonSize.Compact,
                     isSubscribed = collaborators.any { it.channelId in subscribedCollaboratorIds },
                     onSubscribeClick = { showCollaborators = true },
                     onSubscribedClick = { showCollaborators = true },
                 )
             } else if (!isDeviceFile) {
-                FlowSubscribeButton(
-                    size = FlowSubscribeButtonSize.Compact,
+                NeuroTubeSubscribeButton(
+                    size = NeuroTubeSubscribeButtonSize.Compact,
                     isSubscribed = isSubscribed,
                     isNotificationsEnabled = isNotificationsEnabled,
                     onSubscribeClick = onSubscribeClick,

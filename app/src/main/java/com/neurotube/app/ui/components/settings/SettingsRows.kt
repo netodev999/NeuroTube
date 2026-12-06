@@ -15,10 +15,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowSelectionRow
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionRow
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -34,7 +34,7 @@ fun SettingsGroupScope.switch(
     icon: ImageVector? = null,
     @DrawableRes iconRes: Int? = null,
 ) = row(entry.key) { shape ->
-    FlowSwitchRow(
+    NeuroTubeSwitchRow(
         title = stringResource(entry.title),
         supportingText = summary ?: entry.summaryText(),
         checked = checked,
@@ -59,7 +59,7 @@ fun SettingsGroupScope.switch(
     @DrawableRes iconRes: Int? = null,
 ) = row(entry.key) { shape ->
     val checked by state.collectAsStateWithLifecycle()
-    FlowSwitchRow(
+    NeuroTubeSwitchRow(
         title = stringResource(entry.title),
         supportingText = entry.summaryText(),
         checked = checked,
@@ -82,7 +82,7 @@ fun SettingsGroupScope.choice(
     icon: ImageVector? = null,
     valueText: @Composable () -> String?,
 ) = row(entry.key) { shape ->
-    FlowNavRow(
+    NeuroTubeNavRow(
         title = stringResource(entry.title),
         supportingText = valueText() ?: entry.summaryText(),
         onClick = onClick,
@@ -107,7 +107,7 @@ fun SettingsGroupScope.nav(
     icon: ImageVector? = null,
     @DrawableRes iconRes: Int? = null,
 ) = row(entry.key) { shape ->
-    FlowNavRow(
+    NeuroTubeNavRow(
         title = stringResource(entry.title),
         supportingText = value ?: entry.summaryText(),
         onClick = onClick,
@@ -163,7 +163,7 @@ fun SettingsGroupScope.option(
     supportingText: String? = null,
     enabled: Boolean = true,
 ) = row(key) { shape ->
-    FlowSelectionRow(
+    NeuroTubeSelectionRow(
         title = label,
         supportingText = supportingText,
         selected = selected,
@@ -176,7 +176,7 @@ fun SettingsGroupScope.option(
 /** A choice between two to four values, answered in place with a connected toggle group. */
 fun <T> SettingsGroupScope.toggleGroup(
     entry: SettingEntry,
-    options: List<FlowToggleOption<T>>,
+    options: List<NeuroTubeToggleOption<T>>,
     selected: T,
     onSelected: (T) -> Unit,
     enabled: Boolean = true,
@@ -198,7 +198,7 @@ fun <T> SettingsGroupScope.toggleGroup(
 /** A toggle group that collects its own [state]; see the state-backed [switch]. */
 fun <T> SettingsGroupScope.toggleGroup(
     entry: SettingEntry,
-    options: List<FlowToggleOption<T>>,
+    options: List<NeuroTubeToggleOption<T>>,
     state: StateFlow<T>,
     onSelected: (T) -> Unit,
     enabled: Boolean = true,

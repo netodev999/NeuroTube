@@ -38,12 +38,12 @@ import com.neurotube.app.data.model.ShortVideo
 import com.neurotube.app.data.shorts.ShortVideoQuality
 import com.neurotube.app.player.shorts.ShortsPlayerPool
 import com.neurotube.app.player.stream.VideoCodecUtils
-import com.neurotube.app.ui.components.shared.FlowBottomSheet
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowRowGroup
-import com.neurotube.app.ui.components.shared.FlowSectionHeader
-import com.neurotube.app.ui.components.shared.FlowSheetHeader
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeBottomSheet
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeRowGroup
+import com.neurotube.app.ui.components.shared.NeuroTubeSectionHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSheetHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
 import com.neurotube.app.ui.components.shared.MediaAudioTrackRow
 import com.neurotube.app.ui.components.shared.MediaPlaybackSpeedPicker
 import com.neurotube.app.ui.components.shared.audioTrackBitrateLabel
@@ -134,7 +134,7 @@ internal fun ShortsSettingsSheet(
         withStreams { state.availableAudioTracks = viewModel.availableAudioTracks(short.id) }
     }
 
-    FlowBottomSheet(
+    NeuroTubeBottomSheet(
         onDismiss = onDismiss,
         state = sheetState,
         expandedHeight = expandedHeight ?: defaultSheetExpandedHeight(),
@@ -144,7 +144,7 @@ internal fun ShortsSettingsSheet(
         onBack = backPage?.let { page -> { state.page = page } },
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
-            FlowSheetHeader(
+            NeuroTubeSheetHeader(
                 title = title,
                 onClose = { sheetState.dismiss() },
                 modifier = dragModifier,
@@ -243,28 +243,28 @@ private fun ShortsSettingsMainPage(
     onAudio: () -> Unit,
     onAmbientModeToggle: (Boolean) -> Unit,
 ) {
-    FlowSectionHeader(stringResource(R.string.shorts_settings_this_short))
-    FlowRowGroup {
-        FlowNavRow(
+    NeuroTubeSectionHeader(stringResource(R.string.shorts_settings_this_short))
+    NeuroTubeRowGroup {
+        NeuroTubeNavRow(
             leadingIcon = Icons.Rounded.ThumbUp,
             title = stringResource(R.string.action_want_more),
             shape = flowRowGroupShape(0, THIS_SHORT_ROWS),
             onClick = onWantMore,
         )
-        FlowNavRow(
+        NeuroTubeNavRow(
             leadingIcon = Icons.Rounded.NotInterested,
             title = stringResource(R.string.action_not_interested),
             shape = flowRowGroupShape(1, THIS_SHORT_ROWS),
             onClick = onNotInterested,
         )
-        FlowNavRow(
+        NeuroTubeNavRow(
             leadingIcon = Icons.Rounded.Block,
             title = stringResource(R.string.dont_show_channel),
             supportingText = stringResource(R.string.dont_show_channel_desc),
             shape = flowRowGroupShape(2, THIS_SHORT_ROWS),
             onClick = onBlockChannel,
         )
-        FlowNavRow(
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.Download,
             title = stringResource(R.string.download_video),
             shape = flowRowGroupShape(3, THIS_SHORT_ROWS),
@@ -272,9 +272,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.video))
-    FlowRowGroup {
-        FlowNavRow(
+    NeuroTubeSectionHeader(stringResource(R.string.video))
+    NeuroTubeRowGroup {
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.HighQuality,
             title = stringResource(R.string.shorts_quality),
             shape = flowRowGroupShape(0, 1),
@@ -282,9 +282,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.playback_header))
-    FlowRowGroup {
-        FlowNavRow(
+    NeuroTubeSectionHeader(stringResource(R.string.playback_header))
+    NeuroTubeRowGroup {
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.Speed,
             title = stringResource(R.string.shorts_playback_speed),
             trailingText = playbackSpeedLabel(settings.playbackSpeed),
@@ -293,9 +293,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.audio_settings_title))
-    FlowRowGroup {
-        FlowNavRow(
+    NeuroTubeSectionHeader(stringResource(R.string.audio_settings_title))
+    NeuroTubeRowGroup {
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.AudioFile,
             title = stringResource(R.string.shorts_audio_track),
             shape = flowRowGroupShape(0, 1),
@@ -303,9 +303,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.player_settings_display))
-    FlowRowGroup {
-        FlowSwitchRow(
+    NeuroTubeSectionHeader(stringResource(R.string.player_settings_display))
+    NeuroTubeRowGroup {
+        NeuroTubeSwitchRow(
             leadingIcon = ImageVector.vectorResource(R.drawable.ic_ambient_mode),
             title = stringResource(R.string.player_settings_ambient_mode),
             checked = settings.ambientModeEnabled,
@@ -356,7 +356,7 @@ private fun ShortsAudioPage(
         )
         return
     }
-    FlowRowGroup {
+    NeuroTubeRowGroup {
         tracks.forEachIndexed { index, track ->
             MediaAudioTrackRow(
                 label = track.label.ifBlank { audioTrackFallbackLabel(index) },

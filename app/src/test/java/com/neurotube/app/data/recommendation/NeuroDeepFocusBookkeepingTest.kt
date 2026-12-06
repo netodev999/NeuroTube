@@ -27,7 +27,7 @@ class NeuroDeepFocusBookkeepingTest {
             }
         }
     private val engine =
-        FlowNeuroEngine(mockk(relaxed = true), storage, mockk<NeuroContentStore>(relaxed = true), learningPaused = { deepFocus })
+        NeuroEngine(mockk(relaxed = true), storage, mockk<NeuroContentStore>(relaxed = true), learningPaused = { deepFocus })
 
     @Test
     fun `Deep Focus impressions stay in memory and never reach a save`() =

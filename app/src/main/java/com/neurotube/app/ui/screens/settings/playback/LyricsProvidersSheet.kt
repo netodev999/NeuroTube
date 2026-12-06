@@ -35,8 +35,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowSheetHeader
-import com.neurotube.app.ui.components.shared.FlowSwitch
+import com.neurotube.app.ui.components.shared.NeuroTubeSheetHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitch
 import com.neurotube.app.ui.components.shared.ReorderHandle
 import com.neurotube.app.ui.components.shared.rememberFlowSheetState
 import sh.calvin.reorderable.ReorderableColumn
@@ -74,7 +74,7 @@ internal fun LyricsProvidersSheet(
         sheetState = rememberFlowSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(
+        NeuroTubeSheetHeader(
             title = stringResource(R.string.lyrics_provider_title),
             subtitle = stringResource(R.string.settings_lyrics_provider_order_description),
             onClose = onDismiss,
@@ -136,7 +136,7 @@ internal fun LyricsProvidersSheet(
                                 style = MaterialTheme.typography.bodyLarge,
                                 modifier = Modifier.weight(1f),
                             )
-                            FlowSwitch(
+                            NeuroTubeSwitch(
                                 checked = provider.enabled,
                                 onCheckedChange = { viewModel.setLyricsProviderEnabled(provider.name, it) },
                             )

@@ -23,9 +23,9 @@ import com.neurotube.app.player.EnhancedPlayerManager
 import com.neurotube.app.player.EnhancedPlayerState
 import com.neurotube.app.player.SleepTimerManager
 import com.neurotube.app.ui.components.shared.CommentSortFilter
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowCommentsBottomSheet
-import com.neurotube.app.ui.components.videoplayer.sheet.FlowLiveChatBottomSheet
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeCommentsBottomSheet
+import com.neurotube.app.ui.components.videoplayer.sheet.NeuroTubeLiveChatBottomSheet
 import com.neurotube.app.ui.screens.player.VideoPlayerViewModel
 import com.neurotube.app.ui.screens.player.state.PlayerCommentsUiState
 import com.neurotube.app.ui.screens.player.state.PlayerScreenState
@@ -83,7 +83,7 @@ internal fun PlayerBottomSheetsContainer(
 
     // Comments Bottom Sheet
     if (screenState.activeSheet == PlayerSheet.Comments() && commentsEnabled && !hostedInSidePanel) {
-        FlowCommentsBottomSheet(
+        NeuroTubeCommentsBottomSheet(
             comments = visibleComments,
             isLoading = commentsUiState.isLoading,
             selectedFilter = screenState.commentSortFilter,
@@ -110,7 +110,7 @@ internal fun PlayerBottomSheetsContainer(
     }
 
     if (screenState.activeSheet == PlayerSheet.LiveChat() && uiState.isLiveChatAvailable) {
-        FlowLiveChatBottomSheet(
+        NeuroTubeLiveChatBottomSheet(
             messages = uiState.liveChatMessages,
             isLoading = uiState.isLiveChatLoading,
             expandedHeight = mediaSheetExpandedHeight,
@@ -211,7 +211,7 @@ private fun ShortsSuggestionDialog(
     onPlayAsShort: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Outlined.SmartDisplay, null) },
         title = {

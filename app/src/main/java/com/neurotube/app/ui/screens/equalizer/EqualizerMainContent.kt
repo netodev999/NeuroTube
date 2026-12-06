@@ -49,15 +49,15 @@ import com.neurotube.app.ui.components.equalizer.activePresetName
 import com.neurotube.app.ui.components.equalizer.formatGain
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
 import com.neurotube.app.ui.components.shared.FlowConnectedToggleGroup
-import com.neurotube.app.ui.components.shared.FlowMaxContentWidth
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowPaneState
-import com.neurotube.app.ui.components.shared.FlowRowGroup
-import com.neurotube.app.ui.components.shared.FlowSectionHeader
-import com.neurotube.app.ui.components.shared.FlowSegmentedGap
-import com.neurotube.app.ui.components.shared.FlowSidePanes
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeMaxContentWidth
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubePaneState
+import com.neurotube.app.ui.components.shared.NeuroTubeRowGroup
+import com.neurotube.app.ui.components.shared.NeuroTubeSectionHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSegmentedGap
+import com.neurotube.app.ui.components.shared.NeuroTubeSidePanes
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.components.shared.flowRowGroupShape
 
 private val ItemInset = 12.dp
@@ -78,7 +78,7 @@ internal fun EqualizerMainContent(
     viewModel: EqualizerViewModel,
     selectedBand: Int?,
     onSelectBand: (Int?) -> Unit,
-    panes: FlowPaneState,
+    panes: NeuroTubePaneState,
     twoPane: Boolean,
     onOpenPresets: () -> Unit,
     onSaveAs: () -> Unit,
@@ -89,7 +89,7 @@ internal fun EqualizerMainContent(
     val list: @Composable (LazyListScope.() -> Unit) -> Unit = { content ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap),
+            verticalArrangement = Arrangement.spacedBy(NeuroTubeSegmentedGap),
             contentPadding = PaddingValues(bottom = bottom),
             content = content,
         )
@@ -111,7 +111,7 @@ internal fun EqualizerMainContent(
         }
         return
     }
-    FlowSidePanes(
+    NeuroTubeSidePanes(
         panes = panes,
         sidePaneWidth = SidePaneWidth,
         modifier = modifier,
@@ -157,8 +157,8 @@ private class EqSections(
     fun LazyListScope.header() {
         item("header") {
             EqFramed(Modifier.padding(top = 8.dp)) {
-                FlowRowGroup {
-                    FlowSwitchRow(
+                NeuroTubeRowGroup {
+                    NeuroTubeSwitchRow(
                         title = stringResource(R.string.equalizer),
                         checked = state.enabled,
                         onCheckedChange = viewModel::setEnabled,
@@ -166,7 +166,7 @@ private class EqSections(
                         shape = flowRowGroupShape(0, 2),
                     )
                     val edited = state.isEdited
-                    FlowNavRow(
+                    NeuroTubeNavRow(
                         title = activePresetName(state),
                         supportingText = stringResource(if (edited) R.string.eq_edited else R.string.eq_presets),
                         onClick = onOpenPresets,
@@ -230,8 +230,8 @@ private class EqSections(
                 FlowConnectedToggleGroup(
                     options =
                         listOf(
-                            FlowToggleOption(EqMode.PARAMETRIC, stringResource(R.string.eq_mode_parametric), Icons.Rounded.Tune),
-                            FlowToggleOption(EqMode.GRAPHIC, stringResource(R.string.eq_mode_graphic), Icons.Rounded.Equalizer),
+                            NeuroTubeToggleOption(EqMode.PARAMETRIC, stringResource(R.string.eq_mode_parametric), Icons.Rounded.Tune),
+                            NeuroTubeToggleOption(EqMode.GRAPHIC, stringResource(R.string.eq_mode_graphic), Icons.Rounded.Equalizer),
                         ),
                     selected = state.mode,
                     onSelected = viewModel::setMode,
@@ -244,7 +244,7 @@ private class EqSections(
         item("bands-header") {
             EqFramed {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    FlowSectionHeader(stringResource(R.string.eq_bands), Modifier.weight(1f))
+                    NeuroTubeSectionHeader(stringResource(R.string.eq_bands), Modifier.weight(1f))
                     Text(
                         text = stringResource(R.string.eq_band_count, bandList.size, EqLimits.MAX_BANDS),
                         style = MaterialTheme.typography.labelMedium,
@@ -268,7 +268,7 @@ private class EqSections(
         }
         item("add-band") {
             EqFramed(Modifier.padding(horizontal = ItemInset)) {
-                FlowNavRow(
+                NeuroTubeNavRow(
                     title = stringResource(R.string.eq_add_band),
                     onClick = { viewModel.addBand()?.let(onSelectBand) },
                     leadingIcon = Icons.Rounded.Add,
@@ -321,10 +321,10 @@ private class EqSections(
         item("sound") {
             EqFramed {
                 Column {
-                    FlowSectionHeader(stringResource(R.string.eq_settings_section))
+                    NeuroTubeSectionHeader(stringResource(R.string.eq_settings_section))
                     val rows = if (state.autoPreamp) 2 else 3
-                    FlowRowGroup {
-                        FlowSwitchRow(
+                    NeuroTubeRowGroup {
+                        NeuroTubeSwitchRow(
                             title = stringResource(R.string.eq_auto_preamp),
                             supportingText = autoPreampSummary(state),
                             checked = state.autoPreamp,
@@ -353,8 +353,8 @@ private class EqSections(
         val open = onSystemEqualizer ?: return
         item("system") {
             EqFramed(Modifier.padding(top = 16.dp)) {
-                FlowRowGroup {
-                    FlowNavRow(
+                NeuroTubeRowGroup {
+                    NeuroTubeNavRow(
                         title = stringResource(R.string.eq_system),
                         supportingText = stringResource(R.string.eq_system_desc),
                         onClick = open,
@@ -406,7 +406,7 @@ internal fun EqFramed(
     content: @Composable () -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-        Box(modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth().then(modifier)) { content() }
+        Box(modifier = Modifier.widthIn(max = NeuroTubeMaxContentWidth).fillMaxWidth().then(modifier)) { content() }
     }
 }
 

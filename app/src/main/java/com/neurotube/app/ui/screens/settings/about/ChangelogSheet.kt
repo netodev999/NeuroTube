@@ -55,10 +55,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.neurotube.app.BuildConfig
 import com.neurotube.app.R
-import com.neurotube.app.ui.components.shared.FlowEmptyState
-import com.neurotube.app.ui.components.shared.FlowLoadingIndicator
-import com.neurotube.app.ui.components.shared.FlowSegmentedGap
-import com.neurotube.app.ui.components.shared.FlowSheetHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
+import com.neurotube.app.ui.components.shared.NeuroTubeLoadingIndicator
+import com.neurotube.app.ui.components.shared.NeuroTubeSegmentedGap
+import com.neurotube.app.ui.components.shared.NeuroTubeSheetHeader
 import com.neurotube.app.ui.components.shared.flowSegmentShape
 import com.neurotube.app.ui.components.shared.rememberFlowSheetState
 import kotlinx.coroutines.Dispatchers
@@ -105,21 +105,21 @@ internal fun ChangelogSheet(onDismiss: () -> Unit) {
         sheetState = rememberFlowSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(
+        NeuroTubeSheetHeader(
             title = stringResource(R.string.about_changelog),
-            subtitle = stringResource(R.string.whats_new_in_flow),
+            subtitle = stringResource(R.string.whats_new_in_neurotube),
             onClose = onDismiss,
             showDragHandle = false,
         )
         val loaded = releases
         when {
             loaded == null -> {
-                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { NeuroTubeLoadingIndicator() }
             }
 
             loaded.isEmpty() -> {
                 Box(Modifier.fillMaxWidth().height(StateHeight)) {
-                    FlowEmptyState(title = stringResource(R.string.no_changelog_found_message))
+                    NeuroTubeEmptyState(title = stringResource(R.string.no_changelog_found_message))
                 }
             }
 
@@ -191,7 +191,7 @@ private fun LazyListScope.releaseItems(
             expanded = expanded,
             shape = if (expanded) shape.withoutBottomCorners() else shape,
             onToggle = onToggle,
-            modifier = Modifier.animateItem().padding(top = if (first) 0.dp else FlowSegmentedGap),
+            modifier = Modifier.animateItem().padding(top = if (first) 0.dp else NeuroTubeSegmentedGap),
         )
     }
     if (!expanded) return

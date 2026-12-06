@@ -8,7 +8,7 @@ import com.neurotube.app.data.localmedia.LocalMediaDetails
 import com.neurotube.app.data.localmedia.LocalMediaIds
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.recommendation.FeedExclusions
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.video.AutoDownloadResolution
 import com.neurotube.app.data.video.AutoDownloadTrigger
 import com.neurotube.app.player.EnhancedPlayerManager
@@ -279,7 +279,7 @@ internal class PlaybackLoadController(
 
     private fun refreshFeedExclusions() {
         scope.launch(ioDispatcher) {
-            runCatching { FlowNeuroEngine.getInstance(context).feedExclusions() }.onSuccess { exclusions = it }
+            runCatching { NeuroEngine.getInstance(context).feedExclusions() }.onSuccess { exclusions = it }
         }
     }
 }

@@ -6,8 +6,8 @@ import androidx.compose.ui.text.font.FontFamily
 import com.neurotube.app.data.local.AppFontPreferences
 import com.neurotube.app.data.local.LocalDataManager
 import com.neurotube.app.ui.theme.CustomTheme
-import com.neurotube.app.ui.theme.FlowFontFamily
-import com.neurotube.app.ui.theme.FlowTheme
+import com.neurotube.app.ui.theme.NeuroTubeFontFamily
+import com.neurotube.app.ui.theme.NeuroTubeTheme
 import com.neurotube.app.ui.theme.ThemeMode
 import com.neurotube.app.ui.theme.ThemeVariant
 import kotlinx.coroutines.flow.Flow
@@ -22,7 +22,7 @@ data class ThemeSettings(
     val systemLightThemeMode: ThemeMode = ThemeMode.DARK,
     val systemDarkThemeMode: ThemeMode = ThemeMode.DARK,
     val systemDarkThemeVariant: ThemeVariant = ThemeVariant.DARK,
-    val fontFamily: FontFamily = FlowFontFamily,
+    val fontFamily: FontFamily = NeuroTubeFontFamily,
 )
 
 fun LocalDataManager.themeSettings(fonts: AppFontPreferences): Flow<ThemeSettings> =
@@ -32,10 +32,10 @@ fun LocalDataManager.themeSettings(fonts: AppFontPreferences): Flow<ThemeSetting
         .combine(fonts.fontFamily) { settings, family -> settings.copy(fontFamily = family) }
 
 @Composable
-fun FlowTheme(
+fun NeuroTubeTheme(
     settings: ThemeSettings,
     content: @Composable () -> Unit,
-) = FlowTheme(
+) = NeuroTubeTheme(
     themeMode = settings.themeMode,
     themeVariant = settings.themeVariant,
     customTheme = settings.customTheme,

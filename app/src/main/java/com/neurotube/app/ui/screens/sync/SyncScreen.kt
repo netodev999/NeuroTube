@@ -33,8 +33,8 @@ import com.neurotube.app.R
 import com.neurotube.app.sync.SyncState
 import com.neurotube.app.sync.protocol.SyncRole
 import com.neurotube.app.ui.components.layout.LocalFlowBottomInsets
-import com.neurotube.app.ui.components.layout.topbar.FlowGlobalActionsMode
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeGlobalActionsMode
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 
 /** Where the user is in the pre-session setup. Once a session starts, [SyncState] drives the UI. */
 private enum class Step {
@@ -149,10 +149,10 @@ fun SyncScreen(
         contentWindowInsets = WindowInsets(0.dp),
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title = state.title(step),
                 onBack = if (atStart && onBack == null) null else ::goBack,
-                globalActions = FlowGlobalActionsMode.None,
+                globalActions = NeuroTubeGlobalActionsMode.None,
             )
         },
     ) { padding ->

@@ -21,7 +21,7 @@ import com.neurotube.app.R
 import com.neurotube.app.ui.components.settings.SettingsPage
 import com.neurotube.app.ui.components.settings.option
 import com.neurotube.app.ui.components.settings.toggleGroup
-import com.neurotube.app.ui.components.shared.FlowToggleOption
+import com.neurotube.app.ui.components.shared.NeuroTubeToggleOption
 import com.neurotube.app.ui.screens.settings.index.DateTimeIndex
 import com.neurotube.app.utils.DateContext
 import com.neurotube.app.utils.DateContextMode
@@ -82,10 +82,10 @@ internal fun DateTimeScreen(
         }
     val overrideOptions =
         listOf(
-            FlowToggleOption(DateContextMode.DEFAULT, stringResource(R.string.datetime_override_default)),
-            FlowToggleOption(DateContextMode.RELATIVE, stringResource(R.string.datetime_override_relative)),
-            FlowToggleOption(DateContextMode.EXACT, stringResource(R.string.datetime_override_exact)),
-            FlowToggleOption(DateContextMode.BOTH, stringResource(R.string.datetime_override_both)),
+            NeuroTubeToggleOption(DateContextMode.DEFAULT, stringResource(R.string.datetime_override_default)),
+            NeuroTubeToggleOption(DateContextMode.RELATIVE, stringResource(R.string.datetime_override_relative)),
+            NeuroTubeToggleOption(DateContextMode.EXACT, stringResource(R.string.datetime_override_exact)),
+            NeuroTubeToggleOption(DateContextMode.BOTH, stringResource(R.string.datetime_override_both)),
         )
 
     SettingsPage(

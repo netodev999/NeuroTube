@@ -36,7 +36,7 @@ import kotlinx.coroutines.sync.withLock
  * scope move, not a re-authentication, which is why the stored list keeps every cookie.
  *
  * [initialize] must run before any request needs a session — it is called from
- * `FlowTubeApplication.onCreate`.
+ * `NeuroTubeApplication.onCreate`.
  */
 object YouTubeAccountRepository {
     private const val TAG = "YouTubeAccount"

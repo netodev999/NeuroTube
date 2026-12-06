@@ -31,7 +31,7 @@ import com.neurotube.app.data.local.SponsorBlockAction
 import com.neurotube.app.data.model.SponsorBlockCategories
 import com.neurotube.app.ui.components.settings.SettingsListScope
 import com.neurotube.app.ui.components.settings.switch
-import com.neurotube.app.ui.components.shared.FlowNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
 import com.neurotube.app.ui.screens.settings.index.IntegrationsIndex
 import com.neurotube.app.ui.theme.defaultSponsorBlockColor
 import com.neurotube.app.utils.sponsorCategoryLabelRes
@@ -54,7 +54,7 @@ internal fun SettingsListScope.sponsorBlockSection(
         switch(IntegrationsIndex.contribute, viewModel.submitButton, viewModel::setSubmitButton, enabled = enabled)
         if (submitButton) {
             row(IntegrationsIndex.userId.key) { shape ->
-                FlowNavRow(
+                NeuroTubeNavRow(
                     title = stringResource(IntegrationsIndex.userId.title),
                     supportingText =
                         userId?.let { stringResource(R.string.settings_truncated, it.take(USER_ID_PREVIEW_LENGTH)) }

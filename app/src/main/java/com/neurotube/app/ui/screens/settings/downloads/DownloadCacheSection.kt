@@ -41,9 +41,9 @@ import com.neurotube.app.data.local.MediaCacheSizes
 import com.neurotube.app.data.repository.MediaCacheType
 import com.neurotube.app.data.repository.MediaCacheUsage
 import com.neurotube.app.ui.components.settings.SettingsListScope
-import com.neurotube.app.ui.components.shared.FlowChoice
+import com.neurotube.app.ui.components.shared.NeuroTubeChoice
 import com.neurotube.app.ui.components.shared.FlowChoiceDialog
-import com.neurotube.app.ui.components.shared.FlowNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
 import com.neurotube.app.ui.screens.settings.index.DownloadsIndex
 
 private val UsageSpacing = 8.dp
@@ -107,7 +107,7 @@ internal fun DownloadCacheLimitDialog(
     FlowChoiceDialog(
         title = stringResource(type.sizeTitle()),
         description = stringResource(R.string.cache_size_applies_on_restart),
-        options = options.map { FlowChoice(it, stringResource(cacheSizeLabel(it, artwork))) },
+        options = options.map { NeuroTubeChoice(it, stringResource(cacheSizeLabel(it, artwork))) },
         selected = selected,
         onSelect = { viewModel.setLimit(type, it) },
         onDismiss = onDismiss,
@@ -232,7 +232,7 @@ private fun CacheRow(
         TextButton(onClick = { viewModel.clear(type) }) { Text(stringResource(R.string.clear)) }
     }
     if (onClick != null) {
-        FlowNavRow(
+        NeuroTubeNavRow(
             title = stringResource(type.title()),
             supportingText = summary,
             onClick = onClick,

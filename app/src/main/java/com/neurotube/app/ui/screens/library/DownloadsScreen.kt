@@ -51,7 +51,7 @@ import com.neurotube.app.data.local.dao.DownloadCollectionSummary
 import com.neurotube.app.data.music.DownloadedTrack
 import com.neurotube.app.data.video.DownloadedVideo
 import com.neurotube.app.data.video.storage.StorageAccess
-import com.neurotube.app.ui.components.layout.topbar.FlowTopBar
+import com.neurotube.app.ui.components.layout.topbar.NeuroTubeTopBar
 import com.neurotube.app.ui.components.library.ActiveDownloadActions
 import com.neurotube.app.ui.components.library.DownloadCollectionsShelf
 import com.neurotube.app.ui.components.library.DownloadsRecoveryCard
@@ -62,9 +62,9 @@ import com.neurotube.app.ui.components.library.MusicDownloadsList
 import com.neurotube.app.ui.components.library.RemoveDownloadCollectionDialog
 import com.neurotube.app.ui.components.library.VideosDownloadsList
 import com.neurotube.app.ui.components.library.libraryHeaderIsOneRow
-import com.neurotube.app.ui.components.shared.FlowAlertDialog
-import com.neurotube.app.ui.components.shared.FlowSelectionAction
-import com.neurotube.app.ui.components.shared.FlowSelectionToolbar
+import com.neurotube.app.ui.components.shared.NeuroTubeAlertDialog
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionAction
+import com.neurotube.app.ui.components.shared.NeuroTubeSelectionToolbar
 import com.neurotube.app.ui.components.shared.FlowSortChip
 import com.neurotube.app.ui.components.shared.MediaKind
 import com.neurotube.app.ui.components.shared.dismissKeyboardOnPress
@@ -171,7 +171,7 @@ fun DownloadsScreen(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            NeuroTubeTopBar(
                 title =
                     if (selectionMode) {
                         pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size)
@@ -273,12 +273,12 @@ fun DownloadsScreen(
                     }
                 }
             }
-            FlowSelectionToolbar(
+            NeuroTubeSelectionToolbar(
                 visible = selectionMode && selectedIds.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) {
+                        NeuroTubeSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) {
                             pendingDeletion = PendingDeletion(selectedIds, title = null)
                         },
                     ),
@@ -315,7 +315,7 @@ fun DownloadsScreen(
 
     removeIncompleteOf?.let { kind ->
         val count = if (kind == MediaKind.Videos) uiState.incompleteVideoDownloads.size else uiState.incompleteMusicDownloads.size
-        FlowAlertDialog(
+        NeuroTubeAlertDialog(
             onDismissRequest = { removeIncompleteOf = null },
             title = { Text(stringResource(R.string.remove_incomplete_downloads)) },
             text = { Text(pluralStringResource(R.plurals.remove_incomplete_downloads_message, count, count)) },
@@ -338,7 +338,7 @@ private fun DeleteDownloadsDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-    FlowAlertDialog(
+    NeuroTubeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.delete_download_dialog_title)) },
         text = {

@@ -2,7 +2,7 @@ package com.neurotube.app.sync.apply
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.NeuroKeySpec
 import com.neurotube.app.data.recommendation.music.MusicBrainEngine
 import com.neurotube.app.data.recommendation.music.MusicBrainStorage
@@ -43,7 +43,7 @@ class BrainSyncAccess
         private val musicBrainCrdtStore: MusicBrainCrdtStore,
         private val musicBrainEngine: MusicBrainEngine,
     ) {
-        private val neuroEngine: FlowNeuroEngine by lazy { FlowNeuroEngine.getInstance(context) }
+        private val neuroEngine: NeuroEngine by lazy { NeuroEngine.getInstance(context) }
 
         // --- FlowNeuro ---
 

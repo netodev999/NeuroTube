@@ -3,7 +3,7 @@ package com.neurotube.app.ui.screens.home
 import com.neurotube.app.BuildConfig
 import com.neurotube.app.data.local.PlayerPreferences
 import com.neurotube.app.data.model.Video
-import com.neurotube.app.data.recommendation.FlowNeuroEngine
+import com.neurotube.app.data.recommendation.NeuroEngine
 import com.neurotube.app.data.recommendation.NeuroKeySpec
 import com.neurotube.app.data.recommendation.RankTrace
 import com.neurotube.app.data.recommendation.snapshot.HomeSnapshot
@@ -40,7 +40,7 @@ class HomeSnapshotRecorder
             sourceOf: (String) -> FeedSource?,
             trace: RankTrace,
         ) {
-            val state = runCatching { FlowNeuroEngine.diagnosticState() }.getOrNull() ?: return
+            val state = runCatching { NeuroEngine.diagnosticState() }.getOrNull() ?: return
             val snapshot =
                 HomeSnapshot(
                     appVersion = BuildConfig.VERSION_NAME,

@@ -23,10 +23,10 @@ import androidx.compose.ui.res.vectorResource
 import com.neurotube.app.R
 import com.neurotube.app.player.EnhancedPlayerState
 import com.neurotube.app.ui.components.equalizer.equalizerSummary
-import com.neurotube.app.ui.components.shared.FlowNavRow
-import com.neurotube.app.ui.components.shared.FlowRowGroup
-import com.neurotube.app.ui.components.shared.FlowSectionHeader
-import com.neurotube.app.ui.components.shared.FlowSwitchRow
+import com.neurotube.app.ui.components.shared.NeuroTubeNavRow
+import com.neurotube.app.ui.components.shared.NeuroTubeRowGroup
+import com.neurotube.app.ui.components.shared.NeuroTubeSectionHeader
+import com.neurotube.app.ui.components.shared.NeuroTubeSwitchRow
 import com.neurotube.app.ui.components.shared.flowRowGroupShape
 import com.neurotube.app.ui.components.shared.playbackSpeedLabel
 import com.neurotube.app.utils.formatDurationMillis
@@ -62,9 +62,9 @@ internal fun PlayerSettingsMainPage(
     onAddNote: () -> Unit = {},
 ) {
     val playbackRows = if (sponsorBlockSegmentCount > 0) PLAYBACK_ROWS + 1 else PLAYBACK_ROWS
-    FlowSectionHeader(stringResource(R.string.video))
-    FlowRowGroup {
-        FlowNavRow(
+    NeuroTubeSectionHeader(stringResource(R.string.video))
+    NeuroTubeRowGroup {
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.HighQuality,
             title = stringResource(R.string.quality),
             trailingText =
@@ -78,23 +78,23 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.playback_header))
-    FlowRowGroup {
-        FlowNavRow(
+    NeuroTubeSectionHeader(stringResource(R.string.playback_header))
+    NeuroTubeRowGroup {
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.Speed,
             title = stringResource(R.string.playback_speed),
             trailingText = playbackSpeedLabel(playerState.playbackSpeed),
             shape = flowRowGroupShape(0, playbackRows),
             onClick = { onNavigateToPage(PlayerSettingsPage.Speed) },
         )
-        FlowSwitchRow(
+        NeuroTubeSwitchRow(
             leadingIcon = Icons.Rounded.Repeat,
             title = stringResource(R.string.loop_video),
             checked = playerState.isLooping,
             shape = flowRowGroupShape(1, playbackRows),
             onCheckedChange = onLoopToggle,
         )
-        FlowSwitchRow(
+        NeuroTubeSwitchRow(
             leadingIcon = Icons.Filled.SkipNext,
             title = stringResource(R.string.autoplay_next),
             checked = autoplayEnabled,
@@ -103,7 +103,7 @@ internal fun PlayerSettingsMainPage(
             onCheckedChange = onAutoplayToggle,
         )
         if (sponsorBlockSegmentCount > 0) {
-            FlowSwitchRow(
+            NeuroTubeSwitchRow(
                 leadingIcon = ImageVector.vectorResource(R.drawable.ic_block),
                 title = stringResource(R.string.player_settings_sponsorblock_video),
                 supportingText =
@@ -116,9 +116,9 @@ internal fun PlayerSettingsMainPage(
     }
 
     if (notePositionMs != null) {
-        FlowSectionHeader(stringResource(R.string.note_title))
-        FlowRowGroup {
-            FlowNavRow(
+        NeuroTubeSectionHeader(stringResource(R.string.note_title))
+        NeuroTubeRowGroup {
+            NeuroTubeNavRow(
                 leadingIcon = Icons.Outlined.MoreTime,
                 title = stringResource(R.string.note_at_time, formatDurationMillis(notePositionMs)),
                 shape = flowRowGroupShape(0, 1),
@@ -127,9 +127,9 @@ internal fun PlayerSettingsMainPage(
         }
     }
 
-    FlowSectionHeader(stringResource(R.string.audio_settings_title))
-    FlowRowGroup {
-        FlowNavRow(
+    NeuroTubeSectionHeader(stringResource(R.string.audio_settings_title))
+    NeuroTubeRowGroup {
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.AudioFile,
             title = stringResource(R.string.audio_track),
             trailingText =
@@ -142,9 +142,9 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.captions))
-    FlowRowGroup {
-        FlowNavRow(
+    NeuroTubeSectionHeader(stringResource(R.string.captions))
+    NeuroTubeRowGroup {
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.Subtitles,
             title = stringResource(R.string.filter_subtitles),
             trailingText =
@@ -152,7 +152,7 @@ internal fun PlayerSettingsMainPage(
             shape = flowRowGroupShape(0, CAPTION_ROWS),
             onClick = { onNavigateToPage(PlayerSettingsPage.Subtitles) },
         )
-        FlowNavRow(
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.Tune,
             title = stringResource(R.string.subtitle_style),
             shape = flowRowGroupShape(1, CAPTION_ROWS),
@@ -160,21 +160,21 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.player_settings_overlay_controls))
-    FlowRowGroup {
-        FlowNavRow(
+    NeuroTubeSectionHeader(stringResource(R.string.player_settings_overlay_controls))
+    NeuroTubeRowGroup {
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.Cast,
             title = stringResource(R.string.cast_to_tv),
             shape = flowRowGroupShape(0, OVERLAY_ROWS),
             onClick = onCastClick,
         )
-        FlowNavRow(
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.PictureInPicture,
             title = stringResource(R.string.pip_mode),
             shape = flowRowGroupShape(1, OVERLAY_ROWS),
             onClick = onPipClick,
         )
-        FlowNavRow(
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.Bedtime,
             title = stringResource(R.string.sleep_timer),
             shape = flowRowGroupShape(2, OVERLAY_ROWS),
@@ -182,23 +182,23 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.audio_effects))
-    FlowRowGroup {
-        FlowNavRow(
+    NeuroTubeSectionHeader(stringResource(R.string.audio_effects))
+    NeuroTubeRowGroup {
+        NeuroTubeNavRow(
             leadingIcon = Icons.Filled.Equalizer,
             title = stringResource(R.string.equalizer),
             trailingText = equalizerSummary(),
             shape = flowRowGroupShape(0, EFFECT_ROWS),
             onClick = { onNavigateToPage(PlayerSettingsPage.Equalizer) },
         )
-        FlowSwitchRow(
+        NeuroTubeSwitchRow(
             leadingIcon = Icons.Rounded.GraphicEq,
             title = stringResource(R.string.player_settings_skip_silence),
             checked = playerState.isSkipSilenceEnabled,
             shape = flowRowGroupShape(1, EFFECT_ROWS),
             onCheckedChange = onSkipSilenceToggle,
         )
-        FlowSwitchRow(
+        NeuroTubeSwitchRow(
             leadingIcon = Icons.AutoMirrored.Rounded.VolumeUp,
             title = stringResource(R.string.player_settings_stable_voice),
             checked = playerState.isStableVolumeEnabled,
@@ -207,9 +207,9 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.player_settings_display))
-    FlowRowGroup {
-        FlowSwitchRow(
+    NeuroTubeSectionHeader(stringResource(R.string.player_settings_display))
+    NeuroTubeRowGroup {
+        NeuroTubeSwitchRow(
             leadingIcon = ImageVector.vectorResource(R.drawable.ic_ambient_mode),
             title = stringResource(R.string.player_settings_ambient_mode),
             checked = ambientModeEnabled,
