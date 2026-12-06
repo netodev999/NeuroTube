@@ -1,15 +1,10 @@
-# NeuroTube v1.6.5
+# NeuroTube v1.6.6
 
-**Release date:** 2026-11-23
+**Release date:** 2026-12-06
 
-Shows imported songs and videos together in the full Likes list and retries the account import with all supported liked-song sources.
+Completes the full internal and branding rename to **NeuroTube** (`NeuroEngine`, `NeuroTubeApplication`, UI components, resources, and launcher icon aliases).
 
-## Fixes
+## Changes
 
-- **YouTube Music liked songs:** Read the special `LM`/`VLLM` song playlist through the music playlist parser, with the library parser as a fallback. Both song and video likes remain in one Likes list.
-- **Refresh existing song records:** If a song ID was already stored from the video likes list, account import updates its song classification and metadata without changing its local like date or order.
-- **Complete song paging:** Follow every continuation until exhausted, record partial failures, and retry incomplete account imports on a later launch.
-- **Existing accounts:** The account-import version is bumped so current users receive the corrected songs import automatically.
-- **Build fix:** Corrects the importer function scope so account-library import compiles and can run.
-- **Unified Likes detail:** Tapping Likes now opens the full mixed list, including imported music likes; playback queues use the matching media type.
-- **More complete song import:** When the primary playlist is incomplete, merge distinct songs from both music-library fallbacks instead of choosing only the largest source. Existing accounts rerun import.
+- **Full NeuroTube branding & code refactor:** Renamed remaining internal `Flow` / `FlowTube` / `FlowNeuroEngine` classes, UI components, resource keys, drawable/mipmap assets, and manifest aliases to `NeuroTube` / `NeuroEngine`.
+- **Compatibility preserved:** Keeps existing sync and backup compatibility intact while updating internal service wakelocks and User-Agent strings.
