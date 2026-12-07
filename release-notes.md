@@ -1,3 +1,17 @@
+# NeuroTube v1.6.9
+
+**Release date:** 2026-12-07
+
+Removes the NeuroTube Recap card from Library and The Explorer persona card from Settings.
+
+## Changes
+
+- **Removed NeuroTube Recap from Library:** Deleted the `RecapEntryCard` recap card and `RecapPeriod`/recap-readiness wiring from `LibraryScreen`, plus `onOpenRecap` navigation argument.
+- **Removed The Explorer persona from Settings:** Deleted the `persona` entry from `HomeIndex`, `PersonaEntryCard` from the settings home list, `persona` state from `SettingsHomeState`/`SettingsHomeViewModel`, and the `refreshPersona`/`NeuroEngine.getPersona` call.
+- **Bumped version to v1.6.9.**
+
+---
+
 # NeuroTube v1.6.8
 
 **Release date:** 2026-12-06

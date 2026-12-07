@@ -30,7 +30,6 @@ import com.neurotube.app.R
 import com.neurotube.app.data.model.Video
 import com.neurotube.app.data.music.DownloadedTrack
 import com.neurotube.app.data.music.model.MusicTrack
-import com.neurotube.app.data.stats.RecapPeriod
 import com.neurotube.app.data.video.DownloadedVideo
 import com.neurotube.app.ui.OnTabReselected
 import com.neurotube.app.ui.components.layout.flowBottomContentPadding
@@ -40,12 +39,9 @@ import com.neurotube.app.ui.components.library.LibraryNavigationRow
 import com.neurotube.app.ui.components.shared.NeuroTubeEmptyState
 import com.neurotube.app.ui.components.shared.NeuroTubeMaxContentWidth
 import com.neurotube.app.ui.components.shared.MediaKind
-import com.neurotube.app.ui.components.stats.RecapEntryCard
-import java.time.format.TextStyle
 
 private val ListVerticalPadding = 12.dp
 private val ShelfSpacing = 24.dp
-private val RecapCardPadding = 16.dp
 
 @Composable
 fun LibraryScreen(
@@ -58,7 +54,6 @@ fun LibraryScreen(
     onNavigateToLocalMedia: () -> Unit,
     onNavigateToNotes: () -> Unit,
     onManageData: () -> Unit,
-    onOpenRecap: (RecapPeriod?) -> Unit,
     onVideoClick: (Video) -> Unit,
     onMusicClick: (MusicTrack, List<MusicTrack>, String) -> Unit,
     onPlaylistClick: (String) -> Unit,
@@ -73,7 +68,6 @@ fun LibraryScreen(
     val shelfPreviewsEnabled by viewModel.shelfPreviewsEnabled.collectAsStateWithLifecycle()
     val separatePlaylistKinds by viewModel.separatePlaylistKinds.collectAsStateWithLifecycle()
     val isLibraryEmpty by viewModel.isLibraryEmpty.collectAsStateWithLifecycle()
-    val recapReady by viewModel.recapReady.collectAsStateWithLifecycle()
     val notesCount by viewModel.notesCount.collectAsStateWithLifecycle()
     val locale = LocalConfiguration.current.locales[0]
     val listState = rememberLazyListState()
@@ -93,28 +87,6 @@ fun LibraryScreen(
             contentPadding = PaddingValues(top = ListVerticalPadding, bottom = flowBottomContentPadding(ListVerticalPadding)),
             verticalArrangement = Arrangement.spacedBy(ShelfSpacing),
         ) {
-            item(key = "recap", contentType = "recap") {
-                RecapEntryCard(
-                    readyLabel =
-                        when (val ready = recapReady) {
-                            is RecapPeriod.Month -> "${ready.month.month.getDisplayName(
-                                TextStyle.FULL_STANDALONE,
-                                locale,
-                            )} ${ready.month.year}"
-
-                            is RecapPeriod.Year -> ready.year.toString()
-
-                            else -> null
-                        },
-                    onOpen = {
-                        val period = recapReady
-                        viewModel.onRecapHandled()
-                        onOpenRecap(period)
-                    },
-                    onDismiss = viewModel::onRecapHandled,
-                    modifier = Modifier.padding(horizontal = RecapCardPadding),
-                )
-            }
             if (shelfPreviewsEnabled && isLibraryEmpty) {
                 item(key = "library-empty", contentType = "empty") {
                     NeuroTubeEmptyState(

@@ -4,7 +4,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.stringResource
 import com.neurotube.app.BuildConfig
 import com.neurotube.app.R
-import com.neurotube.app.data.recommendation.NeuroPersona
 import com.neurotube.app.ui.components.settings.SettingsDestination
 import com.neurotube.app.ui.components.settings.SettingsGroupScope
 import com.neurotube.app.ui.components.settings.SettingsListScope
@@ -19,7 +18,6 @@ import com.neurotube.app.ui.screens.settings.index.HomeIndex
 @Immutable
 internal data class SettingsHomeState(
     val selected: SettingsDestination?,
-    val persona: NeuroPersona?,
     val deepFocus: DeepFocusState,
     /** Name of the signed-in YouTube account, or null when signed out. */
     val accountName: String?,
@@ -42,14 +40,6 @@ internal fun SettingsListScope.homeContent(
     state: SettingsHomeState,
     actions: SettingsHomeActions,
 ) {
-    item(HomeIndex.persona.key) {
-        PersonaEntryCard(
-            persona = state.persona,
-            selected = state.selected == SettingsDestination.TASTE,
-            onOpen = { actions.onOpen(SettingsTarget(SettingsDestination.TASTE)) },
-        )
-    }
-
     fun SettingsGroupScope.page(destination: SettingsDestination) =
         nav(
             entry = DestinationIndex.entry(destination),

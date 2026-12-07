@@ -9,14 +9,6 @@ import com.neurotube.app.ui.components.settings.SettingsDestination
 internal object HomeIndex {
     private val home = SettingsDestination.HOME
 
-    val persona =
-        SettingEntry(
-            key = "home.persona",
-            title = R.string.taste_title,
-            summary = R.string.taste_summary,
-            section = R.string.settings_neurotube_engine_header,
-            destination = home,
-        )
     val deepFocus =
         SettingEntry(
             key = "home.deep_focus",

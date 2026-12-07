@@ -55,7 +55,6 @@ internal fun SettingsHomeScreen(
 ) {
     val context = LocalContext.current
     val deepFocus by viewModel.deepFocus.collectAsStateWithLifecycle()
-    val persona by viewModel.persona.collectAsStateWithLifecycle()
     val updateCheck by viewModel.updateCheck.collectAsStateWithLifecycle()
     val accountName by viewModel.signedInAccountName.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -67,7 +66,6 @@ internal fun SettingsHomeScreen(
     val checkingLabel = stringResource(R.string.checking_for_updates)
     val searchable = rememberSearchableSettings()
     LifecycleResumeEffect(selected) {
-        viewModel.refreshPersona()
         onPauseOrDispose {}
     }
     val results = remember(query, searchable) { SettingsSearch.search(query, searchable) }
@@ -116,7 +114,6 @@ internal fun SettingsHomeScreen(
                 state =
                     SettingsHomeState(
                         selected = selected,
-                        persona = persona,
                         deepFocus = deepFocus,
                         accountName = accountName,
                         updateCheckingLabel = checkingLabel.takeIf { updateCheck == UpdateCheckState.Checking },
